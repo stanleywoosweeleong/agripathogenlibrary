@@ -59,6 +59,10 @@ The library is organised by pathogen, never by crop, so no crop ends up with a t
 
 `dist/pathogens.js` folds records written for single crops into their pathogen (`MERGES`). Old record ids redirect through `ALIASES`, so links and saved bookmarks keep working. A test fails if two entries share a scientific name, so new research cannot split a pathogen again. `PART_MAP` records where each pathogen attacks and where its signs show; a test fails if an entry is missing it. To add a crop to a pathogen, add a cited host record; do not add crops without a source.
 
+## Sources are credited, not linked
+
+The app credits every source by name next to the information it supports, but never links growers out to other websites. The Sources & coverage page lists all citations with their addresses as plain text for checking. Citation URLs and supporting quotes stay in the data files for maintainers (`scripts/audit-citations.py`).
+
 ## No referrals to government agencies
 
 The app never tells growers to seek help from the Department of Agriculture (DOA) or MARDI. Confirmation steps point to a plant diagnostic lab, and response steps use actions growers control themselves (removing plants, warning neighbours, sanitation). DOA documents may still be cited as sources.
