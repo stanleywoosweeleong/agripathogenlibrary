@@ -29,7 +29,7 @@ There is no crop directory or crop filter: crops appear only as the list of crop
 - Ten sourced handling guides, one per pathogen type.
 - Crops include tropical fruits, vegetables, roots and culinary crops, plus black pepper, cocoa, oil palm, sugarcane and coffee.
 
-Known gaps: local and dialect disease names (only 5 sourced so far), photos, and recognition notes for the 25 newest entries.
+Known gaps: local and dialect disease names (only 5 sourced so far) and recognition notes for the 25 newest entries.
 
 Records can represent species complexes, genera or disease complexes rather than single species. Symptom tags are illustrative.
 
