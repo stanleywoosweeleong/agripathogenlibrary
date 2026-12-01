@@ -34,6 +34,8 @@ assert.equal(check("GROUP_ORDER.every(g=>['works','doesNot','confirm'].every(k=>
 assert.equal(check("Object.values(PLAYBOOKS).flatMap(p=>Object.values(p).flat()).every(b=>['en','zh','ms'].every(l=>b[l]?.length>10)&&b.sources.length&&b.sources.every(s=>/^https:\\/\\//.test(s.url)&&s.quote.length>10))"),true);
 check("lang='en';sickness='wilt';render()");assert.ok(element('#main').innerHTML.includes('Common advice that does not work'));
 check("sickness=''");
+// Never send growers to DOA or MARDI for help (they may still be cited as sources).
+assert.equal(check("JSON.stringify([DB.map(d=>[d.prevent,d.action,d.spread,d.sign]),PLAYBOOKS,T])").match(/report (it |suspected cases |outbreaks )?to the Department|agricultural officer|pegawai pertanian|农业官员|农业局|extension advice|crop adviser/gi),null);
 check("lang='en';openDetail('bacterial-wilt')");assert.ok(element('#detail').innerHTML.includes('data-sick-open="wilt"'));
 check("route='library';shell()");assert.ok(!element('#main').innerHTML.includes('id="crop"'));
 check("openDetail('coconut-bud-rot')");for(const id of ['p-palmivora','breadfruit-rot'])assert.ok(element('#detail').innerHTML.includes(`data-detail="${id}"`));

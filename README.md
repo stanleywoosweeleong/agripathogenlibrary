@@ -51,6 +51,10 @@ Known gaps: several Malaysian university catalogues (UniSZA, USM) could not be r
 
 Records with the same scientific name are linked, and each record's detail view links to the others. To record a new host, add it to the record that has a source for it, with the citation and quote; do not add hosts without a source.
 
+## No referrals to government agencies
+
+The app never tells growers to seek help from the Department of Agriculture (DOA) or MARDI. Confirmation steps point to a plant diagnostic lab, and response steps use actions growers control themselves (removing plants, warning neighbours, sanitation). DOA documents may still be cited as sources, and the DOA pesticide-registration database is linked for checking product registration.
+
 ## Evidence policy
 
 `dist/data.js` contains the original catalogue. `dist/tropical.js` adds crop metadata used by citations, educational summaries and references. `dist/app.js` renders both datasets.
