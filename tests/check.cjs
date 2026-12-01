@@ -29,7 +29,7 @@ check("crop=''");
 check("lang='en';cropQuery='芒果';cropSection=cropCoverage=''");
 assert.ok(check('cropCards()').includes('Mango'));
 assert.ok(!check('cropCards()').includes('Guava'));
-check("cropQuery='salak';cropCoverage='pending'");
+check("cropQuery='sugar apple';cropCoverage='pending'");
 assert.ok(check('cropCards()').includes('Research pending'));
 check("cropQuery='mango';cropCoverage='guidance'");
 assert.ok(check('cropCards()').includes('data-crop-open=\"mango\"'));

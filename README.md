@@ -8,13 +8,34 @@ The library prioritizes crop-specific disease prevention and response. It is an 
 
 ## Current coverage
 
-- 57 named crops in a searchable directory: tropical fruits, vegetables, roots, tubers and culinary crops.
-- 41 directory crops currently linked to disease records; 16 explicitly marked as research pending or reference-only.
-- 72 disease/pathogen records across eight categories.
-- 32 source-linked management summaries, including 22 new crop-specific records and three upgraded records in this expansion.
+- 65 named crops in a searchable directory: tropical fruits, vegetables, roots, tubers and culinary crops common in Malaysia.
+- 64 directory crops linked to disease records; sugar apple is still research pending.
+- 121 disease/pathogen records across eight categories.
+- 83 source-linked management summaries, including 51 source-verified records added for Malaysian growers (`dist/malaysia.js`).
+- 82 additional crop–pathogen host links, each with its own citation.
+- 23 records carry a second source showing the disease has been reported in Malaysia.
 - Six method references spanning seeds, soil, water, sanitation, compost and integrated management.
 
 Counts are computed in the app from the dataset. A crop with one or more records is **not** claimed to have complete disease coverage. Records can represent species complexes, genera or disease complexes rather than single species. Host lists and symptom tags are illustrative.
+
+## Malaysian expansion and citation checks
+
+`dist/malaysia.js` adds records for diseases that matter to Malaysian growers: papaya dieback, banana blood disease, Moko and Fusarium wilt TR4, pineapple bacterial heart rot, durian *Phytophthora heterospora* stem canker, citrus greening, rambutan, langsat, salak and cempedak diseases, chilli, cucurbit, legume and okra viruses, leafy-vegetable rusts and mildews, and sweet corn, lemongrass and highland crop diseases. It also adds eight crops: sweet corn, sweet pepper, cauliflower, carrot, lemongrass, pomelo, strawberry and pulasan.
+
+Rules applied to every entry:
+
+1. The cited page names both the crop and the pathogen. A short supporting quote is stored next to each URL.
+2. Each quote was re-found on the downloaded page by an independent check. Pages that block scripts were read through Europe PMC or Crossref, or checked by hand (listed in `scripts/audit-citations.py`).
+3. "Reported in Malaysia" appears only when a second, verified source shows the disease in Malaysia. Some Malaysian reports are decades old; occurrence does not mean the disease is common today.
+4. No product names, doses or spray schedules. Chemical steps point to products registered in Malaysia and their labels.
+
+Re-audit before each release (needs network access and `pdftotext`):
+
+```sh
+python3 scripts/audit-citations.py
+```
+
+Known gaps: sugar apple has no crop-specific record; several Malaysian university catalogues (UniSZA, USM) could not be reached during checking, so some records lack Malaysian evidence that probably exists; DOA and MARDI technical packages were rarely available online in a citable form.
 
 ## Pathogens that attack many crops
 
