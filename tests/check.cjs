@@ -38,6 +38,14 @@ check("sickness=''");
 assert.equal(check("JSON.stringify([DB.map(d=>[d.prevent,d.action,d.spread,d.sign]),PLAYBOOKS,T])").match(/report (it |suspected cases |outbreaks )?to the Department|agricultural officer|pegawai pertanian|农业官员|农业局|extension advice|crop adviser/gi),null);
 check("lang='en';openDetail('bacterial-wilt')");assert.ok(element('#detail').innerHTML.includes('data-sick-open="wilt"'));
 check("route='library';shell()");assert.ok(!element('#main').innerHTML.includes('id="crop"'));
+// Plant parts: every entry says where it attacks and where signs show; the filter finds hidden root causes from leaf signs.
+assert.equal(check("DB.every(d=>d.attacks?.length&&d.shows?.length&&[...d.attacks,...d.shows].every(p=>PLANT_PARTS[p]))"),true,'every entry needs attacks|shows in PART_MAP');
+check("lang='en';route='library';q='';sickness='';part='leaf';shell()");let pm=element('#main').innerHTML;
+assert.ok(pm.includes('data-plant-part="root"')&&pm.includes('id="cards"'));check("updateCards()");
+assert.ok(check("filterRecords().some(d=>d.id==='p-cinnamomi')"),'root rot must show up when the grower sees leaf signs');
+assert.ok(element('#cards').innerHTML.includes('Starts in the roots'));
+check("part='root'");assert.ok(check("filterRecords().every(d=>partMatches(d,'root'))&&filterRecords().some(d=>d.id==='root-knot')"));
+check("part=''");check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('cut the stem near the base'));
 // One entry per pathogen: crop-specific records are folded in, listed crops carry sources, old ids still open the entry.
 const dupes=JSON.parse(check("JSON.stringify(Object.entries(DB.reduce((a,d)=>{const k=d.sci.replace(/\\(.*?\\)/g,'').replace(/species complex/i,'').replace(/\\s+/g,' ').trim().toLowerCase();(a[k]=a[k]||[]).push(d.id);return a},{})).filter(([k,v])=>v.length>1))"));
 assert.deepEqual(dupes,[],'pathogen split across entries; add it to MERGES in pathogens.js: '+JSON.stringify(dupes));
