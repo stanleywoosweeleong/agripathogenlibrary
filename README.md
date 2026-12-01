@@ -1,31 +1,63 @@
-# Fieldwise · Crop Health
+# Fieldwise · Tropical Crop Health Library
 
-An initial static PWA supporting English, Simplified Chinese and Malay. It contains 50 catalogue records across eight pathogen categories, seven source-linked educational summaries and six management-method cards. It is an expandable initial reference, not a complete agricultural disease database or independently validated diagnostic product.
+A static PWA in **English, Simplified Chinese and Malay**, published at:
 
-## Features
+https://stanleywoosweeleong.github.io/agripathogenlibrary/
 
-- Multilingual search across scientific names, common names and crops.
-- Crop, category and guidance-summary filters; symptom-based candidate matching without probability claims.
-- Source-linked detail records and transparent review status.
-- Bookmarks and field notes in browser localStorage; validated JSON backup import/export.
-- Web app manifest and service worker caching the local library for offline access after an initial successful online load.
+The library prioritizes crop-specific disease prevention and response. It is an educational reference under development, not an independently reviewed diagnostic service or pesticide prescribing system. Existing agricultural information systems are cited; no claim of being the world's first disease library is made.
 
-## Content model
+## Current coverage
 
-`dist/data.js` separates pathogen records, multilingual labels, sources and treatment-method evidence. Records include stable ID, scientific name, group, illustrative hosts, investigation symptom tags, source reference and review state. `catalogue` records are not reviewed management guides. `summary` means an educational synthesis, not independent expert approval. Expansion should add source-specific experimental records (matrix, organism stage, moisture, temperature, duration, outcome, detection limit, study design, citation and reviewer) instead of a single lethal-temperature field.
+- 57 named crops in a searchable directory: tropical fruits, vegetables, roots, tubers and culinary crops.
+- 39 directory crops currently linked to disease records; 18 explicitly marked as research pending or reference-only.
+- 72 disease/pathogen records across eight categories.
+- 32 source-linked management summaries, including 22 new crop-specific records and three upgraded records in this expansion.
+- Six method references spanning seeds, soil, water, sanitation, compost and integrated management.
 
-Some sources support names and hosts only. The input compost table has not been validated or promoted into treatment prescriptions. Chemical doses, pesticide registration decisions, live disease alerts, photo diagnosis, expert-reviewed translations and species-level thermal trial extraction remain future work.
+Counts are computed in the app from the dataset. A crop with one or more records is **not** claimed to have complete disease coverage. Records can represent species complexes, genera or disease complexes rather than single species. Host lists and symptom tags are illustrative.
 
-## Checks
+## Grower workflows
 
-Run `node tests/check.cjs`. The check exercises logic and rendering with a small DOM stub; it does not replace browser tests. `node --check dist/app.js`, `dist/data.js` and `dist/sw.js` check syntax.
+- Start with a crop, see its current coverage, and browse associated disease records.
+- Search across scientific names and English, Chinese and Malay crop/disease names.
+- Read prevention and response before symptom descriptions; expanded profiles distinguish protection, pressure reduction and containment.
+- Narrow possible causes using crop and symptom filters. Results are not diagnoses or probability estimates.
+- Save bookmarks and offline field notes; export/import JSON backups.
+- Install as a PWA and cache the library after the first successful online load. Source pages need internet.
 
-The managed preview relay failed to become ready in this environment, so browser layout, installation and offline operation have not been independently exercised. Service worker activation requires HTTPS (or localhost). Source pages are external and unavailable offline. Notes do not synchronize across devices; clearing browser data can remove them.
+## Evidence policy
 
-## Development
+`dist/data.js` contains the original catalogue. `dist/tropical.js` adds crop metadata, crop-specific educational summaries, references and coverage calculation. `dist/app.js` renders both datasets.
 
-Buildless HTML/CSS/JavaScript; no dependency installation required. Host `dist/` over HTTPS. Bump the service-worker cache version whenever releasing changed offline assets. Site identity is in `.openai/hosting.json`.
+Every expanded summary has a source URL, an editorial checking date, and explicit flags showing that independent expert review and local pesticide-label verification remain pending. Source links are not institutional endorsements. Some underlying sources have older taxonomy or recommendations developed for other countries.
 
-## GitHub Pages
+A treatment entry should separate:
 
-GitHub Pages serves `main` at the repository root: https://stanleywoosweeleong.github.io/agripathogenlibrary/ . Root app files mirror `dist/` so the existing Pages configuration loads `index.html` directly. After editing `dist/`, copy its files to the repository root before pushing. The `.nojekyll` file disables Jekyll processing.
+1. crop, disease, pathogen and identification limits;
+2. prevention, spread and response;
+3. intended outcome (protect healthy tissue, reduce pressure, or contain spread);
+4. source and geographic scope;
+5. expert review and local registration status.
+
+Chemical instructions must be checked against the current local crop/product label, including rate, personal protective equipment, pre-harvest interval, re-entry interval and resistance group. This edition does not import overseas product registrations as Malaysian approvals or give unverified pesticide doses. Biological products also require crop- and pathogen-specific evidence.
+
+The supplied compost temperature table has not been validated. Future thermal records must store material, moisture, organism stage, exposure conditions, detection limit, outcome, study design and citation. Compost results cannot automatically be applied to live plants, seed, tools or water.
+
+## Development and publication
+
+No build or dependency installation is required. Maintain the static app under `dist/`, then run:
+
+```sh
+node scripts/sync-pages.cjs
+node tests/check.cjs
+```
+
+The sync script mirrors the maintained app to the repository root, where GitHub Pages serves `main`. `.nojekyll` disables Jekyll processing. Commit both source and mirrored files. The tests enforce their equality. Bump the service-worker cache version when releasing changed offline assets.
+
+The original private Sites identity is retained in `.openai/hosting.json`; GitHub Pages is the user-requested public deployment. Publishing to GitHub does not automatically update that separate private Site.
+
+## Verification and limitations
+
+Automated checks cover data integrity, translations, search/filter logic, crop coverage, detail states, HTML escaping, backup record validation, PWA assets and Pages mirror parity. They use a small DOM stub and do not replace browser testing. Expert review, complete crop coverage, images, regional occurrence, current product registrations, and specialist translation review remain unfinished.
+
+Notes stay in the current browser. They do not synchronize across devices, and clearing browser data may remove them. Export backups regularly.
