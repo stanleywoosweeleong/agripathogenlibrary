@@ -35,7 +35,7 @@ assert.equal(check("Object.values(PLAYBOOKS).flatMap(p=>Object.values(p).flat())
 check("lang='en';sickness='wilt';render()");assert.ok(element('#main').innerHTML.includes('Common advice that does not work'));
 check("sickness=''");
 // Never send growers to DOA or MARDI for help (they may still be cited as sources).
-assert.equal(check("JSON.stringify([DB.map(d=>[d.prevent,d.action,d.spread,d.sign]),PLAYBOOKS,T])").match(/report (it |suspected cases |outbreaks )?to the Department|agricultural officer|pegawai pertanian|农业官员|农业局|extension advice|crop adviser/gi),null);
+assert.equal(check("JSON.stringify([DB.map(d=>[d.prevent,d.action,d.spread,d.sign,d.recognise,d.tellApart,d.notes]),PLAYBOOKS,T,LOOKALIKES.map(l=>[l.signs,l.tellApart,l.action])])").match(/report (it |suspected cases |outbreaks )?to the Department|agricultural officer|pegawai pertanian|农业官员|农业局|extension advice|crop adviser/gi),null);
 check("lang='en';openDetail('bacterial-wilt')");assert.ok(element('#detail').innerHTML.includes('data-sick-open="wilt"'));
 check("route='library';shell()");assert.ok(!element('#main').innerHTML.includes('id="crop"'));
 // Plant parts: every entry says where it attacks and where signs show; the filter finds hidden root causes from leaf signs.
