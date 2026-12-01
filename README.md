@@ -23,8 +23,8 @@ There is no crop directory or crop filter: crops appear only as the list of crop
 ## Current content
 
 - 156 pathogen entries across eight pathogen types, each listing the crops it affects and the plant parts it attacks.
-- 121 entries with prevention and response guidance; the remaining catalogue entries are being upgraded with sourced guidance.
-- 40 entries carry a second source showing the disease has been reported in Malaysia.
+- 155 entries with prevention and response guidance; one (rice stem nematode) is still a catalogue entry awaiting a source that supports guidance.
+- 68 entries carry a second source showing the disease has been reported in Malaysia.
 - Eight sourced handling guides, one per pathogen type.
 - Six method references spanning seeds, soil, water, sanitation, compost and integrated management.
 
