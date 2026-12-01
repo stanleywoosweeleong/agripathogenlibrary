@@ -47,7 +47,11 @@ let fuzzyUsed=false;
 function filterRecords(){const terms=fold(q).trim().split(/\s+/).filter(Boolean);const base=d=>(!part||partMatches(d,part))&&(!sickness||d.symptoms.includes(sickness))&&(!group||d.group===group)&&(!review||d.review===review);
  let r=DB.filter(d=>base(d)&&terms.every(x=>searchText(d).includes(x)));fuzzyUsed=false;
  if(!r.length&&terms.length){r=DB.filter(d=>base(d)&&terms.every(x=>near(x,d)));fuzzyUsed=r.length>0}
- return r.sort(byRank)}
+ if(!terms.length)return r.sort(byRank);
+ // Rank name matches first: the whole phrase in a name, then every word in a name, then matches elsewhere in the text.
+ const phrase=terms.join(' '),tier=d=>{const n=nameText(d);return n.includes(phrase)?0:terms.every(x=>n.includes(x))?1:2};
+ return r.sort((a,b)=>tier(a)-tier(b)||byRank(a,b))}
+const nameCache=new Map();const nameText=d=>{if(!nameCache.has(d.id))nameCache.set(d.id,fold([d.name.en,d.name.zh,d.name.ms,d.sci||'',...(d.localNames||[]).map(n=>n.name)].join(' | ')));return nameCache.get(d.id)};
 let sickness='',part='',noteDraft='';
 const partChips=()=>`<div class="part-filter"><span class="small muted">${t('whereSee')}</span><div class="filter-row">${[['',L('Any part','任何部位','Semua bahagian')],...Object.entries(PLANT_PARTS).filter(([k])=>k!=='whole')].map(([k,v])=>`<button class="chip ${part===k?'selected':''}" data-plant-part="${k}" aria-pressed="${part===k}">${esc(t(v))}</button>`).join('')}</div></div>`;
 function playbook(g,open=false){const p=PLAYBOOKS[g];if(!p)return '';const list=(k,cls)=>p[k]?.length?`<h4>${t(k==='works'?'pbWorks':k==='doesNot'?'pbNot':'pbConfirm')}</h4><ul class="${cls}">${p[k].map(b=>`<li>${esc(t(b))}${[...new Map(b.sources.map(s=>[s.url,s])).values()].map(s=>` <span class="cite">[${esc(s.label.split(' · ')[0])}]</span>`).join('')}</li>`).join('')}</ul>`:'';return `<details class="playbook" ${open?'open':''}><summary>${t('pbTitle')} · ${t(GROUPS[g])}</summary>${list('works','pb-works')}${list('doesNot','pb-not')}${list('confirm','pb-confirm')}</details>`}
