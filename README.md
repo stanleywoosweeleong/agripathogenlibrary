@@ -8,12 +8,15 @@ The app is problem-first: a grower starts from what they see on the plant, not f
 
 ## How growers use it
 
-1. **What's wrong?** (home screen): choose where the problem is (leaves, stem or trunk, roots or base, fruit/flowers/grain, seedlings, whole plant), then what it looks like. The app lists possible causes, with fully guided and Malaysia-reported causes first. Results are possibilities, not a diagnosis.
-2. Open a cause to read prevention and response before symptom detail, its sources, and other guides for the same pathogen.
-3. Search the library by disease or scientific name in English, Chinese or Malay.
-4. Save records, keep offline field notes (with a free-text plant/block field), and export or import JSON backups.
+Farmers know their crops. What they lack is reliable information about the disease name they were given by a friend, a photo app or an AI chatbot.
 
-There is no crop directory, crop filter or crop coverage count in the interface. Crop data stays inside each record because citations depend on it.
+1. **Pathogen library** (home): type the name you were told, in English, Malay or Chinese, common or scientific, including old names. If nothing matches, the app says the name may not be a real disease name.
+2. **Browse by type of sickness**: root or crown rot, wilt, leaf spot, mildew and rust, fruit rot, canker, mosaic, yellowing, root galls, seedling collapse. Each sickness is grouped by the kind of pathogen behind it, because that decides what works.
+3. **Handling guide per pathogen type** (`dist/sickness.js`): for oomycetes, fungi, bacteria, viruses, viroids, phytoplasmas, nematodes and clubroot: what works, common advice that does not work, and how to confirm before acting. Every point cites an extension source with a supporting quote.
+4. **Disease page**: prevention and response first, the handling guide for its pathogen type, and links to the same sickness caused by other kinds of pathogen (look-alikes that are handled differently).
+5. Save records, keep offline field notes, and export or import JSON backups.
+
+There is no crop directory or crop filter. Crop data stays inside each record because citations depend on it.
 
 ## Current content
 
@@ -36,7 +39,7 @@ Rules applied to every entry:
 3. "Reported in Malaysia" appears only when a second, verified source shows the disease in Malaysia. Some Malaysian reports are decades old; occurrence does not mean the disease is common today.
 4. No product names, doses or spray schedules. Chemical steps point to products registered in Malaysia and their labels.
 
-Re-audit before each release (needs network access and `pdftotext`):
+Re-audit records and handling guides before each release (needs network access and `pdftotext`):
 
 ```sh
 python3 scripts/audit-citations.py

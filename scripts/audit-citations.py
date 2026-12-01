@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-audit the citations in dist/malaysia.js.
+"""Re-audit the citations in dist/malaysia.js and the handling guides in dist/sickness.js.
 
 For every record source, Malaysian report and added host, download the cited page and
 check that the stored quote still appears in it. Needs network access; PDFs need
@@ -14,7 +14,8 @@ import html, json, re, shutil, subprocess, sys, tempfile, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parent.parent / 'dist' / 'malaysia.js'
+DIST = Path(__file__).resolve().parent.parent / 'dist'
+SRC = DIST / 'malaysia.js'
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
 
 
@@ -63,6 +64,9 @@ MANUAL = {
     'starfruit-thread-blight source': 'DOA carambola pest fact sheet: Marasmiellus scandens, white thread blight, Sarawak',
     'starfruit-thread-blight malaysia': 'same DOA document',
     'botrytis + lettuce': 'UC IPM lettuce Botrytis crown rot page names Botrytis cinerea',
+    'pb bacterium.works.2': 'NC State bacterial spot page: bacteria move by rain, irrigation and handling wet plants',
+    'pb phytoplasma.works.0': 'UMN aster yellows: infected plants should be removed and destroyed',
+    'pb protist.works.1': 'NC State clubroot: drainage and raised beds reduce severity',
     'chilli-cercospora source': 'Pacific Pests sheet: Cercospora capsici; hosts Capsicum annuum and C. frutescens',
 }
 
@@ -86,6 +90,13 @@ def main():
         items.append((f"{r['id']} source", r['source']['url'], r['source']['quote']))
         if r.get('malaysia'):
             items.append((f"{r['id']} malaysia", r['malaysia']['url'], r['malaysia']['quote']))
+    pb = (DIST / 'sickness.js').read_text(encoding='utf8').split('const PLAYBOOKS={\n', 1)[1].split('\n};', 1)[0]
+    for line in pb.splitlines():
+        g, _, body = line.strip().rstrip(',').partition(':')
+        for k, bullets in json.loads(body).items():
+            for i, b in enumerate(bullets):
+                for src in b['sources']:
+                    items.append((f"pb {json.loads(g)}.{k}.{i}", src['url'], src['quote']))
     for h in block(js, 'MY_HOSTS'):
         items.append((f"{h['record']} + {h['crop']}", h['url'], h['quote']))
     with ThreadPoolExecutor(8) as pool:

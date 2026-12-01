@@ -29,6 +29,11 @@ for(const [term,id] of [['karah','blast'],['稻瘟','blast'],['Sclerotium rolfsi
 const ranked=JSON.parse(check("q='rot';JSON.stringify(filterRecords().map(rankCause))"));assert.deepEqual(ranked,[...ranked].sort((a,b)=>a-b));
 check("q='zzqq-not-real';shell()");assert.ok(element('#main').innerHTML.includes('id="cards"'));check("updateCards()");assert.ok(element('#cards').innerHTML.includes('may not be a real disease name'));
 check("q='';sickness=''");
+// Handling guides: every pathogen type has works / does-not-work / confirm points, each cited with a quote, in all three languages.
+assert.equal(check("GROUP_ORDER.every(g=>['works','doesNot','confirm'].every(k=>PLAYBOOKS[g]?.[k]?.length>0))"),true);
+assert.equal(check("Object.values(PLAYBOOKS).flatMap(p=>Object.values(p).flat()).every(b=>['en','zh','ms'].every(l=>b[l]?.length>10)&&b.sources.length&&b.sources.every(s=>/^https:\\/\\//.test(s.url)&&s.quote.length>10))"),true);
+check("lang='en';sickness='wilt';render()");assert.ok(element('#main').innerHTML.includes('Common advice that does not work'));
+check("sickness=''");
 check("lang='en';openDetail('bacterial-wilt')");assert.ok(element('#detail').innerHTML.includes('data-sick-open="wilt"'));
 check("route='library';shell()");assert.ok(!element('#main').innerHTML.includes('id="crop"'));
 check("openDetail('coconut-bud-rot')");for(const id of ['p-palmivora','breadfruit-rot'])assert.ok(element('#detail').innerHTML.includes(`data-detail="${id}"`));
