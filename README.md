@@ -39,7 +39,7 @@ Rules applied to every entry:
 1. The cited page names both the crop and the pathogen. A short supporting quote is stored next to each URL.
 2. Each quote was re-found on the downloaded page by an independent check. Pages that block scripts were read through Europe PMC or Crossref, or checked by hand (listed in `scripts/audit-citations.py`).
 3. "Reported in Malaysia" appears only when a second, verified source shows the disease in Malaysia. Some Malaysian reports are decades old; occurrence does not mean the disease is common today.
-4. No product names, doses or spray schedules. Chemical steps point to products registered in Malaysia and their labels.
+4. No product names, doses or spray schedules. The app does not include a product-registration checker: it cannot control what chemicals growers use.
 
 Re-audit records and handling guides before each release (needs network access and `pdftotext`):
 
@@ -61,7 +61,7 @@ The library is organised by pathogen, never by crop, so no crop ends up with a t
 
 ## No referrals to government agencies
 
-The app never tells growers to seek help from the Department of Agriculture (DOA) or MARDI. Confirmation steps point to a plant diagnostic lab, and response steps use actions growers control themselves (removing plants, warning neighbours, sanitation). DOA documents may still be cited as sources, and the DOA pesticide-registration database is linked for checking product registration.
+The app never tells growers to seek help from the Department of Agriculture (DOA) or MARDI. Confirmation steps point to a plant diagnostic lab, and response steps use actions growers control themselves (removing plants, warning neighbours, sanitation). DOA documents may still be cited as sources.
 
 ## Evidence policy
 

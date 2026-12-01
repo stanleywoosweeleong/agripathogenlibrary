@@ -14,7 +14,6 @@ const SOURCES={
  seed:['Cornell · Seed treatment','https://www.vegetables.cornell.edu/pest-management/disease-factsheets/treatments-for-managing-bacterial-pathogens-in-vegetable-seed/'],
  tools:['PNW Handbooks · Disinfestants','https://pnwhandbooks.org/plantdisease/pesticide-articles/use-disinfestants-control-plant-pathogens'],
  heat:['Noble & Roberts (2004) · Review','https://doi.org/10.1111/j.0032-0862.2004.01059.x'],
- register:['Malaysia DOA · SISMARP','https://epengembangan.doa.gov.my/teknologi/aplikasi-mudah-alih/sismarp/'],
  soft:['UC IPM · Bacterial spot','https://ipm.ucanr.edu/agriculture/tomato/bacterial-spot/'],
  speck:['UC IPM · Bacterial speck','https://ipm.ucanr.edu/agriculture/tomato/bacterial-speck/'],
  early:['UC IPM · Early blight','https://ipm.ucanr.edu/agriculture/tomato/early-blight/']

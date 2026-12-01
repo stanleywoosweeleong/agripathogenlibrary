@@ -46,6 +46,9 @@ assert.ok(check("filterRecords().some(d=>d.id==='p-cinnamomi')"),'root rot must 
 assert.ok(element('#cards').innerHTML.includes('Starts in the roots'));
 check("part='root'");assert.ok(check("filterRecords().every(d=>partMatches(d,'root'))&&filterRecords().some(d=>d.id==='root-knot')"));
 check("part=''");check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('cut the stem near the base'));
+// No product-registration section: the app does not try to police chemical use.
+for(const language of ['en','zh','ms']){check(`lang='${language}';openDetail('p-palmivora')`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#detail').innerHTML));check(`route='methods';shell()`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#main').innerHTML))}
+check("lang='en';route='library'");
 // Typo-tolerant search: misspelt names from voice or chatbots still find the right pathogen.
 for(const [w,id] of [['phytopthora','p-palmivora'],['antracnose','anthracnose'],['pythuim','pythium'],['fusarim','fusarium']]){check(`q='${w}';sickness=part=''`);assert.ok(check(`filterRecords().some(d=>d.id==='${id}')&&fuzzyUsed`),w)}
 check("q='xyz123'");assert.equal(check('filterRecords().length'),0);check("q='durian'");assert.equal(check('(filterRecords(),fuzzyUsed)'),false);check("q=''");
