@@ -25,3 +25,7 @@ The managed preview relay failed to become ready in this environment, so browser
 ## Development
 
 Buildless HTML/CSS/JavaScript; no dependency installation required. Host `dist/` over HTTPS. Bump the service-worker cache version whenever releasing changed offline assets. Site identity is in `.openai/hosting.json`.
+
+## GitHub Pages
+
+GitHub Pages serves `main` at the repository root: https://stanleywoosweeleong.github.io/agripathogenlibrary/ . Root app files mirror `dist/` so the existing Pages configuration loads `index.html` directly. After editing `dist/`, copy its files to the repository root before pushing. The `.nojekyll` file disables Jekyll processing.
