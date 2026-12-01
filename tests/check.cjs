@@ -53,7 +53,7 @@ check("lang='en';route='library'");
 for(const language of ['en','zh','ms']){check(`lang='${language}'`);for(const r of ['library','methods','notes','saved','sources']){check(`route='${r}';q=sickness=part='';shell()`);assert.ok(!/href="https?:/.test(element('#main').innerHTML),`external link on ${r}`)}
  for(const id of ['p-palmivora','fusarium','bacterial-wilt','papaya-dieback','pythium']){check(`openDetail('${id}')`);assert.ok(!/href="https?:/.test(element('#detail').innerHTML),`external link in ${id}`)}}
 check("lang='en';route='sources';shell()");assert.ok(element('#main').innerHTML.includes('Citations')&&element('#main').innerHTML.includes('cite-url'));
-assert.ok(check("allCitations().length")>150);check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('UC IPM'));check("route='library'");
+assert.ok(check("allCitations().length")>150);assert.equal(check("allCitations().filter(c=>/extension reference/i.test(c.label)).length"),0,'every credit must name its publisher');check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('UC IPM'));check("route='library'");
 // Prevention page: plain language, no repeated library button, no kill-time notice.
 check("lang='en';route='methods';shell()");{const m=element('#main').innerHTML;assert.ok(!m.includes('data-route="library"')&&!/kill time|灭杀时间|masa bunuh/.test(m)&&m.includes('Hot-water seed treatment'))}
 assert.equal(check("METHODS.every(m=>SOURCES[m.source])"),true);check("route='library'");

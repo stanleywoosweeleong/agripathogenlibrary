@@ -11,8 +11,11 @@ for(const id of ['tomato','chilli'])CROP_META[id]={section:'vegetable'};
 CROP_META.potato={section:'root'};
 for(const id of Object.keys(CROPS))if(!CROP_META[id])CROP_META[id]={section:'other'};
 const CARE_OUTCOMES={protect:L('Protect healthy growth; damaged tissue does not recover','保护健康组织；受损组织不会恢复','Lindungi pertumbuhan sihat; tisu rosak tidak pulih'),contain:L('Contain spread; no curative treatment provided','控制传播；无治愈性处理方案','Bendung penyebaran; tiada rawatan penyembuhan disediakan'),reduce:L('Reduce disease pressure through integrated management','综合管理以降低病害压力','Kurangkan tekanan penyakit melalui pengurusan bersepadu')};
+// Credit the organisation that published each source (the app shows credits by name, without links).
+const PUBLISHERS=[[/lucidcentral\.org/,'Pacific Pests, Pathogens & Weeds'],[/ifas\.ufl\.edu/,'UF/IFAS Extension'],[/ctahr\.hawaii\.edu/,'University of Hawaii CTAHR'],[/ipm\.ucanr\.edu/,'UC IPM'],[/ontario\.ca/,'Ontario Ministry of Agriculture'],[/itfnet\.org/,'International Tropical Fruits Network'],[/cornell\.edu/,'Cornell Vegetable Program'],[/ncsu\.edu/,'NC State Extension']];
+const publisherOf=url=>(PUBLISHERS.find(([re])=>re.test(url))||[0,'Extension reference'])[1];
 function tropical(id,sci,name,group,crops,slug,url,sign,prevent,action,spread,outcome='reduce'){
- SOURCES[slug]=[name.en+' · extension reference',url];
+ SOURCES[slug]=[publisherOf(url)+' · '+name.en,url];
  if(!DB.some(d=>d.id===id))add(id,sci,name.en,name.zh,name.ms,group,crops,slug,[]);
  const d=DB.find(d=>d.id===id);Object.assign(d,{source:slug,crops:crops.split(','),sign,prevent,action,spread,review:'summary',outcome,provenance:{kind:'Extension synthesis',checked:'2026-12-01',expertReviewed:false,localLabelVerified:false}});
 }
