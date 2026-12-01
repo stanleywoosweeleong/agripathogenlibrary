@@ -11,7 +11,17 @@ const manifest=JSON.parse(fs.readFileSync('dist/manifest.webmanifest'));for(cons
 check("DB.forEach(d=>{if(!SOURCES[d.source]||!GROUPS[d.group]||!d.crops.every(c=>CROPS[c])||!d.symptoms.every(s=>SYMPTOMS[s]))throw Error(d.id)})");
 
 assert.equal(check('COVERAGE().crops'),57);
-assert.equal(check('COVERAGE().covered'),39);
+assert.equal(check('COVERAGE().covered'),41);
+// Host linking: crop groups reach member crops, shared pathogens are linked, broad-host records stay unconfirmed.
+check("q='';group=review='';crop='luffa'");assert.ok(check("filterRecords().some(d=>d.id==='p-capsici')"));
+check("crop='cucurbit'");assert.ok(check("filterRecords().some(d=>d.id==='cucurbit-powdery')"));
+assert.ok(check("unconfirmedBroadHost('salak').some(d=>d.id==='fusarium')"));
+assert.ok(!check("unconfirmedBroadHost('mango').some(d=>d.id==='anthracnose')"));
+assert.equal(check("DB.filter(d=>d.crops.includes('multiple')).every(d=>!cropMatches(d,'salak'))"),true);
+check("lang='en';route='library';crop='salak';shell()");assert.ok(element('#broadHost').innerHTML.includes('not confirmed on this crop'));
+check("openDetail('coconut-bud-rot')");assert.ok(element('#detail').innerHTML.includes('Same pathogen on other crops'));
+for(const id of ['p-palmivora','breadfruit-rot'])assert.ok(element('#detail').innerHTML.includes(`data-detail="${id}"`));
+check("crop=''");
 check("lang='en';cropQuery='芒果';cropSection=cropCoverage=''");
 assert.ok(check('cropCards()').includes('Mango'));
 assert.ok(!check('cropCards()').includes('Guava'));
@@ -32,4 +42,4 @@ const html=fs.readFileSync('dist/index.html','utf8'),sw=fs.readFileSync('dist/sw
 assert.ok(html.indexOf('data.js')<html.indexOf('tropical.js')&&html.indexOf('tropical.js')<html.indexOf('app.js'));
 assert.ok(sw.includes("'./tropical.js'"));
 for(const name of fs.readdirSync('dist'))if(fs.statSync('dist/'+name).isFile())assert.equal(fs.readFileSync(name).equals(fs.readFileSync('dist/'+name)),true,`Pages mirror differs: ${name}`);
-console.log('PASS: catalogue integrity, all three language dictionaries, search and filters, seven page renders, crop directory filtering, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');
+console.log('PASS: catalogue integrity, all three language dictionaries, search and filters, seven page renders, crop directory filtering, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets, cross-crop host linking. Browser/offline behavior requires browser QA.');

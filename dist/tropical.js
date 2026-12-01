@@ -49,4 +49,15 @@ for(const [id,symptoms]of Object.entries(symptomLinks))DB.find(d=>d.id===id).sym
 // Specific crop reference links are also available when detailed records are still pending.
 const CROP_REFERENCES={
 rambutan:['Northern Territory · Rambutan','https://nt.gov.au/industry/agriculture/food-crops-plants-and-quarantine/fruit-crops/rambutan'],longan:['UF/IFAS · Longan','https://ask.ifas.ufl.edu/publication/MG049'],lychee:['UF/IFAS · Lychee','https://ask.ifas.ufl.edu/publication/MG051'],starfruit:['UF/IFAS · Carambola','https://ask.ifas.ufl.edu/publication/MG269'],soursop:['PROSEA · Soursop','https://prosea.prota4u.org/view.aspx?id=1472'],okra:['UF/IFAS · Okra disease management','https://ask.ifas.ufl.edu/publication/HS1514']};
-const COVERAGE=()=>({records:DB.length,summaries:DB.filter(d=>d.review==='summary').length,crops:Object.keys(CROP_META).filter(k=>CROP_META[k].section!=='other').length,covered:Object.keys(CROP_META).filter(k=>CROP_META[k].section!=='other'&&DB.some(d=>d.crops.includes(k))).length});
+// Host linking. One pathogen often attacks many crops, but each record lists only the crops it was written for.
+// 1) A record tagged with a crop group applies to every member crop (and a group filter includes member records).
+// 2) Records sharing a pathogen are linked so every documented host is visible from any one record.
+// 3) Records tagged 'multiple' are broad-host pathogens: shown per crop as "not confirmed", never counted as coverage.
+const CROP_GROUPS={cucurbit:['cucumber','watermelon','melon','pumpkin','bittergourd','bottlegourd','luffa','wintermelon'],brassica:['cabbage','bokchoy','mustard','kailan']};
+const cropMatches=(d,id)=>d.crops.includes(id)||Object.entries(CROP_GROUPS).some(([g,m])=>m.includes(id)&&d.crops.includes(g))||(CROP_GROUPS[id]||[]).some(m=>d.crops.includes(m));
+const broadHost=d=>d.crops.includes('multiple');
+const pathogenKey=d=>d.sci.replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+const relatedRecords=d=>DB.filter(x=>x!==d&&pathogenKey(x)===pathogenKey(d));
+const pathogenHosts=d=>[...new Set([d,...relatedRecords(d)].flatMap(x=>x.crops))].filter(c=>c!=='multiple');
+const unconfirmedBroadHost=id=>id&&id!=='multiple'?DB.filter(d=>broadHost(d)&&![d,...relatedRecords(d)].some(x=>cropMatches(x,id))):[];
+const COVERAGE=()=>({records:DB.length,summaries:DB.filter(d=>d.review==='summary').length,crops:Object.keys(CROP_META).filter(k=>CROP_META[k].section!=='other').length,covered:Object.keys(CROP_META).filter(k=>CROP_META[k].section!=='other'&&DB.some(d=>cropMatches(d,k))).length});

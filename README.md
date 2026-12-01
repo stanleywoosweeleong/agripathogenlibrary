@@ -9,12 +9,22 @@ The library prioritizes crop-specific disease prevention and response. It is an 
 ## Current coverage
 
 - 57 named crops in a searchable directory: tropical fruits, vegetables, roots, tubers and culinary crops.
-- 39 directory crops currently linked to disease records; 18 explicitly marked as research pending or reference-only.
+- 41 directory crops currently linked to disease records; 16 explicitly marked as research pending or reference-only.
 - 72 disease/pathogen records across eight categories.
 - 32 source-linked management summaries, including 22 new crop-specific records and three upgraded records in this expansion.
 - Six method references spanning seeds, soil, water, sanitation, compost and integrated management.
 
 Counts are computed in the app from the dataset. A crop with one or more records is **not** claimed to have complete disease coverage. Records can represent species complexes, genera or disease complexes rather than single species. Host lists and symptom tags are illustrative.
+
+## Pathogens that attack many crops
+
+Each record lists only the crops it was written for, so host lists are deliberately incomplete. The app links records in three ways (`dist/tropical.js`):
+
+- **Crop groups.** A record tagged `cucurbit` or `brassica` applies to each member crop (for example, cucumber, luffa, cabbage), and filtering by a group includes its members' records.
+- **Same pathogen.** Records with the same scientific name are linked. A record's detail view lists every host recorded across those records and links to their crop-specific guidance.
+- **Broad-host pathogens.** Records tagged `multiple` appear under every crop in a separate "not confirmed on this crop" section. They never count toward crop coverage.
+
+To record a new host, add the crop to the record that has a source for it, or add a crop-specific record with the same scientific name. Do not add hosts without a source.
 
 ## Grower workflows
 
