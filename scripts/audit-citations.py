@@ -20,7 +20,7 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 
 
 def block(js, name):
-    body = js.split(f'const {name}=[\n', 1)[1].split('\n];', 1)[0]
+    body = js.split(f'const {name}=[\n', 1)[1].split('\n];', 1)[0] if f'const {name}=[\n' in js else ''
     return [json.loads(line.rstrip(',')) for line in body.splitlines() if line.strip()]
 
 
@@ -92,6 +92,28 @@ def main():
             items.append((f"{r['id']} malaysia", r['malaysia']['url'], r['malaysia']['quote']))
     pb = (DIST / 'sickness.js').read_text(encoding='utf8').split('const PLAYBOOKS={\n', 1)[1].split('\n};', 1)[0]
     for line in pb.splitlines():
+        g, _, body = line.strip().rstrip(',').partition(':')
+        for k, bullets in json.loads(body).items():
+            for i, b in enumerate(bullets):
+                for src in b['sources']:
+                    items.append((f"pb {json.loads(g)}.{k}.{i}", src['url'], src['quote']))
+    ej = (DIST / 'enrich.js').read_text(encoding='utf8')
+    for e in block(ej, 'ENRICH'):
+        for src in e.get('sources', []):
+            items.append((f"{e['id']} recognise", src['url'], src['quote']))
+        if e.get('malaysia'):
+            items.append((f"{e['id']} malaysia", e['malaysia']['url'], e['malaysia']['quote']))
+        for h in e.get('hostAdditions', []):
+            items.append((f"{e['id']} + {h['crop']}", h['url'], h['quote']))
+        for n in e.get('localNames', []):
+            items.append((f"{e['id']} name {n['name']}", n['source']['url'], n['source']['quote']))
+    for l in block(ej, 'LOOKALIKES'):
+        for src in l['sources']:
+            items.append((f"{l['id']} look-alike", src['url'], src['quote']))
+    extra = ej.split('Object.assign(PLAYBOOKS,{\n', 1)[1].split('\n});', 1)[0]
+    for line in extra.splitlines():
+        if not line.strip():
+            continue
         g, _, body = line.strip().rstrip(',').partition(':')
         for k, bullets in json.loads(body).items():
             for i, b in enumerate(bullets):
