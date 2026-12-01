@@ -8,3 +8,4 @@
 .part-filter{margin:16px 0 4px}.part-filter .filter-row{margin:8px 0}.hint-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.hint{font-size:12px;font-weight:600;padding:3px 8px;border-radius:5px;background:#fff4e4;color:#745122}.where p{margin:6px 0 10px}
 .part-head{grid-column:1/-1;margin:18px 0 0;font-size:20px}.part-sub{grid-column:1/-1;margin:0 0 4px}
 .cite{font-size:12px;color:var(--muted);white-space:nowrap}.source{font-size:14px;color:var(--muted)}.citations{padding-left:22px}.citations li{margin:10px 0}.cite-url{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.badge.look{background:#fdeee8;color:#8a4a2e}.look-card{border-style:dashed}.badge.alga{background:#e6f4ec;color:#2f6b47}.badge.parasitic_plant{background:#f3ecdf;color:#6d5a2e}.recognise{background:#f6faf6;border:1px solid var(--line);border-radius:10px;padding:4px 16px 10px;margin:14px 0}.recognise h4{margin:12px 0 4px;font-size:15px}.also-called{margin:4px 0 10px}

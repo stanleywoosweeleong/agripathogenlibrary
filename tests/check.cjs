@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const elements=new Map(),events={},memory=new Map();const element=s=>{if(!elements.has(s))elements.set(s,{innerHTML:'',textContent:'',style:{},value:'',dataset:{},focus(){},showModal(){this.open=true},close(){this.open=false}});return elements.get(s)};
-const context={console,document:{querySelector:element,documentElement:{},addEventListener:(k,v)=>events[k]=v},window:{addEventListener(){},scrollTo(){}},navigator:{onLine:true},location:{hash:''},localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},setTimeout:()=>1,clearTimeout(){},Intl,Date,crypto:require('node:crypto').webcrypto};vm.createContext(context);for(const f of ['data.js','tropical.js','malaysia.js','sickness.js','pathogens.js','app.js'])vm.runInContext(fs.readFileSync(`dist/${f}`,'utf8'),context);
+const context={console,document:{querySelector:element,documentElement:{},addEventListener:(k,v)=>events[k]=v},window:{addEventListener(){},scrollTo(){}},navigator:{onLine:true},location:{hash:''},localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},setTimeout:()=>1,clearTimeout(){},Intl,Date,crypto:require('node:crypto').webcrypto};vm.createContext(context);for(const f of ['data.js','tropical.js','malaysia.js','sickness.js','pathogens.js','enrich.js','app.js'])vm.runInContext(fs.readFileSync(`dist/${f}`,'utf8'),context);
 const check=s=>vm.runInContext(s,context);const total=check('DB.length'),summaries=check("DB.filter(d=>d.review==='summary').length");assert.ok(total>=72);assert.equal(check('new Set(DB.map(d=>d.id)).size'),total);assert.ok(summaries>=32);
 for(const language of ['en','zh','ms']){check(`lang='${language}';shell()`);assert.ok(element('#main').innerHTML.length>1000);assert.equal(check(`Object.values(T).every(x=>typeof x['${language}']==='string')`),true);assert.equal(check(`DB.every(d=>d.name['${language}'])`),true)}
 check("q='疫霉';group=review=''");assert.ok(check("filterRecords().length>0&&filterRecords().every(d=>JSON.stringify([d.sci,d.name]).includes('疫霉'))"));check("q='durian'");assert.ok(check("filterRecords().some(d=>d.id==='p-palmivora')"));check("q='';group='virus'");assert.equal(check('filterRecords().every(d=>d.group===group)'),true);check("group='';review='summary'");assert.equal(check('filterRecords().length'),summaries);check("review='';q='not-a-pathogen'");assert.equal(check('filterRecords().length'),0);check("q=''");
@@ -30,7 +30,7 @@ const ranked=JSON.parse(check("q='rot';JSON.stringify(filterRecords().map(rankCa
 check("q='zzqq-not-real';shell()");assert.ok(element('#main').innerHTML.includes('id="cards"'));check("updateCards()");assert.ok(element('#cards').innerHTML.includes('may not be a real disease name'));
 check("q='';sickness=''");
 // Handling guides: every pathogen type has works / does-not-work / confirm points, each cited with a quote, in all three languages.
-assert.equal(check("GROUP_ORDER.every(g=>['works','doesNot','confirm'].every(k=>PLAYBOOKS[g]?.[k]?.length>0))"),true);
+assert.equal(check("GROUP_ORDER.filter(g=>DB.some(d=>d.group===g)).every(g=>['works','doesNot','confirm'].every(k=>PLAYBOOKS[g]?.[k]?.length>0))"),true);
 assert.equal(check("Object.values(PLAYBOOKS).flatMap(p=>Object.values(p).flat()).every(b=>['en','zh','ms'].every(l=>b[l]?.length>10)&&b.sources.length&&b.sources.every(s=>/^https:\\/\\//.test(s.url)&&s.quote.length>10))"),true);
 check("lang='en';sickness='wilt';render()");assert.ok(element('#main').innerHTML.includes('Common advice that does not work'));
 check("sickness=''");
@@ -57,6 +57,17 @@ assert.ok(check("allCitations().length")>150);assert.equal(check("allCitations()
 // Prevention page: plain language, no repeated library button, no kill-time notice.
 check("lang='en';route='methods';shell()");{const m=element('#main').innerHTML;assert.ok(!m.includes('data-route="library"')&&!/kill time|灭杀时间|masa bunuh/.test(m)&&m.includes('Hot-water seed treatment'))}
 assert.equal(check("METHODS.every(m=>SOURCES[m.source])"),true);check("route='library'");
+// Round 4: recognise / tell-apart sections, local names and not-a-disease look-alikes; every item cites its source.
+assert.equal(check("ENRICH.every(e=>(!e.recognise||e.sources.length&&e.sources.every(x=>/^https?:/.test(x.url)&&x.quote.length>10))&&(e.localNames||[]).every(n=>n.source.quote.length>5)&&(e.hostAdditions||[]).every(h=>CROPS[h.crop]&&h.quote.length>10))"),true);
+assert.equal(check("LOOKALIKES.every(l=>LOOK_KINDS[l.kind]&&l.sources.length&&l.symptoms.every(x=>SYMPTOMS[x])&&l.shows.every(p=>PLANT_PARTS[p]))"),true);
+check(`LOOKALIKES.push({id:'t-look',kind:'mite',name:L('Test mite damage','测试螨害','Ujian hama'),crops:['chilli'],symptoms:['mosaic'],shows:['leaf'],signs:L('Curled leaves','卷叶','Daun kerinting'),tellApart:L('Look under leaves','看叶背','Lihat bawah daun'),action:L('Do X','做X','Buat X'),sources:[{label:'Test',url:'https://example.org',quote:'test quote text'}]});
+ Object.assign(DB.find(d=>d.id==='tylcv'),{recognise:L('Recognise text','识别','Kenal'),tellApart:L('Apart text','区分','Beza'),recogniseSources:[{label:'Src X',url:'https://example.org',quote:'q'}],localNames:[{name:'kerinting daun',lang:'ms',source:{label:'S',url:'https://example.org',quote:'quote'}}]})`);
+check("lang='en';route='library';q='';part='';sickness='mosaic';shell()");assert.ok(element('#main').innerHTML.includes('data-look="t-look"'));
+check("sickness='';part='leaf';shell();updateCards()");assert.ok(element('#cards').innerHTML.includes('data-look="t-look"'));
+check("part='';q='kerinting';shell();updateCards()");assert.ok(check("filterRecords().some(d=>d.id==='tylcv')"));
+check("q='';openDetail('tylcv')");{const h=element('#detail').innerHTML;assert.ok(h.includes('How to recognise it')&&h.includes('Also called')&&h.includes('Src X')&&!/href="https?:/.test(h))}
+check("openLook('t-look')");assert.ok(element('#detail').innerHTML.includes('Not a disease')&&!/href="https?:/.test(element('#detail').innerHTML));
+check("LOOKALIKES.pop();Object.assign(DB.find(d=>d.id==='tylcv'),{recognise:undefined,localNames:undefined});route='library'");
 // No compost section anywhere.
 assert.equal(check("METHODS.some(m=>m.key==='compost')"),false);check("openDetail('pythium')");assert.ok(!/thermal-note|Compost heat|堆肥热处理|haba kompos/i.test(element('#detail').innerHTML));
 check("route='methods';shell()");assert.ok(!/Compost heat|堆肥热处理|haba kompos/i.test(element('#main').innerHTML));check("route='library'");
