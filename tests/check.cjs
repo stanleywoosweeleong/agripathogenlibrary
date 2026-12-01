@@ -49,6 +49,9 @@ check("part=''");check("openDetail('fusarium')");assert.ok(element('#detail').in
 // No product-registration section: the app does not try to police chemical use.
 for(const language of ['en','zh','ms']){check(`lang='${language}';openDetail('p-palmivora')`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#detail').innerHTML));check(`route='methods';shell()`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#main').innerHTML))}
 check("lang='en';route='library'");
+// No compost section anywhere.
+assert.equal(check("METHODS.some(m=>m.key==='compost')"),false);check("openDetail('pythium')");assert.ok(!/thermal-note|Compost heat|堆肥热处理|haba kompos/i.test(element('#detail').innerHTML));
+check("route='methods';shell()");assert.ok(!/Compost heat|堆肥热处理|haba kompos/i.test(element('#main').innerHTML));check("route='library'");
 // Typo-tolerant search: misspelt names from voice or chatbots still find the right pathogen.
 for(const [w,id] of [['phytopthora','p-palmivora'],['antracnose','anthracnose'],['pythuim','pythium'],['fusarim','fusarium']]){check(`q='${w}';sickness=part=''`);assert.ok(check(`filterRecords().some(d=>d.id==='${id}')&&fuzzyUsed`),w)}
 check("q='xyz123'");assert.equal(check('filterRecords().length'),0);check("q='durian'");assert.equal(check('(filterRecords(),fuzzyUsed)'),false);check("q=''");

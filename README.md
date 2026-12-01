@@ -26,7 +26,7 @@ There is no crop directory or crop filter: crops appear only as the list of crop
 - 155 entries with prevention and response guidance; one (rice stem nematode) is still a catalogue entry awaiting a source that supports guidance.
 - 68 entries carry a second source showing the disease has been reported in Malaysia.
 - Eight sourced handling guides, one per pathogen type.
-- Six method references spanning seeds, soil, water, sanitation, compost and integrated management.
+- Five method references spanning seeds, soil, water, sanitation and integrated management.
 
 Records can represent species complexes, genera or disease complexes rather than single species. Symptom tags are illustrative.
 
@@ -79,7 +79,6 @@ A treatment entry should separate:
 
 Chemical instructions must be checked against the current local crop/product label, including rate, personal protective equipment, pre-harvest interval, re-entry interval and resistance group. This edition does not import overseas product registrations as Malaysian approvals or give unverified pesticide doses. Biological products also require crop- and pathogen-specific evidence.
 
-The supplied compost temperature table has not been validated. Future thermal records must store material, moisture, organism stage, exposure conditions, detection limit, outcome, study design and citation. Compost results cannot automatically be applied to live plants, seed, tools or water.
 
 ## Development and publication
 
