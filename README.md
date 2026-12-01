@@ -11,12 +11,13 @@ The app is problem-first: a grower starts from what they see on the plant, not f
 Farmers know their crops. What they lack is reliable information about the disease name they were given by a friend, a photo app or an AI chatbot.
 
 1. **Pathogen library** (home): type the name you were told, in English, Malay or Chinese, common or scientific, including old names. If nothing matches, the app says the name may not be a real disease name.
-2. **Browse by type of sickness**: root or crown rot, wilt, leaf spot, mildew and rust, fruit rot, canker, mosaic, yellowing, root galls, seedling collapse. Each sickness is grouped by the kind of pathogen behind it, because that decides what works.
-3. **Handling guide per pathogen type** (`dist/sickness.js`): for oomycetes, fungi, bacteria, viruses, viroids, phytoplasmas, nematodes and clubroot: what works, common advice that does not work, and how to confirm before acting. Every point cites an extension source with a supporting quote.
-4. **Disease page**: prevention and response first, the handling guide for its pathogen type, and links to the same sickness caused by other kinds of pathogen (look-alikes that are handled differently).
-5. Save records, keep offline field notes, and export or import JSON backups.
+2. **Search by crop too**: typing a crop name finds every pathogen whose entry lists that crop.
+3. **Browse by type of sickness**: root or crown rot, wilt, leaf spot, mildew and rust, fruit rot, canker, mosaic, yellowing, root galls, seedling collapse. Each sickness is grouped by the kind of pathogen behind it, because that decides what works.
+4. **Handling guide per pathogen type** (`dist/sickness.js`): for oomycetes, fungi, bacteria, viruses, viroids, phytoplasmas, nematodes and clubroot: what works, common advice that does not work, and how to confirm before acting. Every point cites an extension source with a supporting quote.
+5. **Pathogen entry**: prevention and response first, the handling guide for its pathogen type, and links to the same sickness caused by other kinds of pathogen (look-alikes that are handled differently).
+6. Save records, keep offline field notes, and export or import JSON backups.
 
-There is no crop directory or crop filter. Crop data stays inside each record because citations depend on it.
+There is no crop directory or crop filter: crops appear only as the list of crops each pathogen affects.
 
 ## Current content
 
@@ -47,9 +48,15 @@ python3 scripts/audit-citations.py
 
 Known gaps: several Malaysian university catalogues (UniSZA, USM) could not be reached during checking, so some records lack Malaysian evidence that probably exists; DOA and MARDI technical packages were rarely available online in a citable form.
 
-## Records for the same pathogen
+## One entry per pathogen
 
-Records with the same scientific name are linked, and each record's detail view links to the others. To record a new host, add it to the record that has a source for it, with the citation and quote; do not add hosts without a source.
+The library is organised by pathogen, never by crop, so no crop ends up with a thin page. Each entry:
+
+- lists every **crop affected** that a cited source names, each linked to that source (host citations in `dist/malaysia.js`);
+- keeps **crop-specific guidance** as notes inside the entry when handling differs by crop (for example banana Fusarium wilt TR4);
+- is found by searching its name, scientific name, sickness type or any crop it affects.
+
+`dist/pathogens.js` folds records written for single crops into their pathogen (`MERGES`). Old record ids redirect through `ALIASES`, so links and saved bookmarks keep working. A test fails if two entries share a scientific name, so new research cannot split a pathogen again. To add a crop to a pathogen, add a cited host record; do not add crops without a source.
 
 ## No referrals to government agencies
 

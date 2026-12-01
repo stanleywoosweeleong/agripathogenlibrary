@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const elements=new Map(),events={},memory=new Map();const element=s=>{if(!elements.has(s))elements.set(s,{innerHTML:'',textContent:'',style:{},value:'',dataset:{},focus(){},showModal(){this.open=true},close(){this.open=false}});return elements.get(s)};
-const context={console,document:{querySelector:element,documentElement:{},addEventListener:(k,v)=>events[k]=v},window:{addEventListener(){},scrollTo(){}},navigator:{onLine:true},location:{hash:''},localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},setTimeout:()=>1,clearTimeout(){},Intl,Date,crypto:require('node:crypto').webcrypto};vm.createContext(context);for(const f of ['data.js','tropical.js','malaysia.js','sickness.js','app.js'])vm.runInContext(fs.readFileSync(`dist/${f}`,'utf8'),context);
+const context={console,document:{querySelector:element,documentElement:{},addEventListener:(k,v)=>events[k]=v},window:{addEventListener(){},scrollTo(){}},navigator:{onLine:true},location:{hash:''},localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},setTimeout:()=>1,clearTimeout(){},Intl,Date,crypto:require('node:crypto').webcrypto};vm.createContext(context);for(const f of ['data.js','tropical.js','malaysia.js','sickness.js','pathogens.js','app.js'])vm.runInContext(fs.readFileSync(`dist/${f}`,'utf8'),context);
 const check=s=>vm.runInContext(s,context);const total=check('DB.length'),summaries=check("DB.filter(d=>d.review==='summary').length");assert.ok(total>=72);assert.equal(check('new Set(DB.map(d=>d.id)).size'),total);assert.ok(summaries>=32);
 for(const language of ['en','zh','ms']){check(`lang='${language}';shell()`);assert.ok(element('#main').innerHTML.length>1000);assert.equal(check(`Object.values(T).every(x=>typeof x['${language}']==='string')`),true);assert.equal(check(`DB.every(d=>d.name['${language}'])`),true)}
 check("q='疫霉';group=review=''");assert.ok(check("filterRecords().length>0&&filterRecords().every(d=>JSON.stringify([d.sci,d.name]).includes('疫霉'))"));check("q='durian'");assert.ok(check("filterRecords().some(d=>d.id==='p-palmivora')"));check("q='';group='virus'");assert.equal(check('filterRecords().every(d=>d.group===group)'),true);check("group='';review='summary'");assert.equal(check('filterRecords().length'),summaries);check("review='';q='not-a-pathogen'");assert.equal(check('filterRecords().length'),0);check("q=''");
@@ -12,8 +12,8 @@ check("DB.forEach(d=>{if(!SOURCES[d.source]||!GROUPS[d.group]||!d.crops.every(c=
 
 // Citation integrity for the Malaysian expansion: every record and added host carries a URL and a supporting quote.
 assert.equal(check("MY_RECORDS.every(r=>/^https:\\/\\//.test(r.source.url)&&r.source.quote.length>10&&(!r.malaysia||/^https:\\/\\//.test(r.malaysia.url)&&r.malaysia.quote.length>10))"),true);
-assert.equal(check("MY_HOSTS.every(h=>/^https:\\/\\//.test(h.url)&&h.quote.length>10&&CROPS[h.crop]&&DB.some(d=>d.id===h.record&&d.crops.includes(h.crop)))"),true);
-assert.equal(check("MY_RECORDS.every(r=>DB.find(d=>d.id===r.id).review==='summary')"),true);
+assert.equal(check("MY_HOSTS.every(h=>/^https:\\/\\//.test(h.url)&&h.quote.length>10&&CROPS[h.crop]&&DB.some(d=>d.id===resolveId(h.record)&&d.crops.includes(h.crop)))"),true);
+assert.equal(check("MY_RECORDS.every(r=>DB.find(d=>d.id===resolveId(r.id)).review==='summary')"),true);
 // Library-first: look up a name you were told, or browse by type of sickness; handling is grouped by pathogen type.
 check("lang='en';route='library';q='';sickness='';shell()");
 const home=element('#main').innerHTML;assert.ok(home.includes('data-sickness="rot"')&&home.includes('data-sickness="mildew"'));
@@ -38,15 +38,27 @@ check("sickness=''");
 assert.equal(check("JSON.stringify([DB.map(d=>[d.prevent,d.action,d.spread,d.sign]),PLAYBOOKS,T])").match(/report (it |suspected cases |outbreaks )?to the Department|agricultural officer|pegawai pertanian|农业官员|农业局|extension advice|crop adviser/gi),null);
 check("lang='en';openDetail('bacterial-wilt')");assert.ok(element('#detail').innerHTML.includes('data-sick-open="wilt"'));
 check("route='library';shell()");assert.ok(!element('#main').innerHTML.includes('id="crop"'));
-check("openDetail('coconut-bud-rot')");for(const id of ['p-palmivora','breadfruit-rot'])assert.ok(element('#detail').innerHTML.includes(`data-detail="${id}"`));
+// One entry per pathogen: crop-specific records are folded in, listed crops carry sources, old ids still open the entry.
+const dupes=JSON.parse(check("JSON.stringify(Object.entries(DB.reduce((a,d)=>{const k=d.sci.replace(/\\(.*?\\)/g,'').replace(/species complex/i,'').replace(/\\s+/g,' ').trim().toLowerCase();(a[k]=a[k]||[]).push(d.id);return a},{})).filter(([k,v])=>v.length>1))"));
+assert.deepEqual(dupes,[],'pathogen split across entries; add it to MERGES in pathogens.js: '+JSON.stringify(dupes));
+for(const sci of ['Phytophthora palmivora','Verticillium dahliae','Lasiodiplodia theobromae'])assert.equal(check(`DB.filter(d=>d.sci.startsWith(${JSON.stringify(sci)})).length`),1,sci);
+assert.equal(check("DB.filter(d=>d.sci.startsWith('Colletotrichum gloeosporioides')).length"),1);
+assert.equal(check("DB.filter(d=>/Ralstonia solanacearum/.test(d.sci)).length"),1);
+assert.equal(check("MERGES.flatMap(m=>m.members).every(id=>!DB.some(d=>d.id===id)&&DB.some(d=>d.id===resolveId(id)))"),true);
+check("lang='en';openDetail('coconut-bud-rot')");let det=element('#detail').innerHTML;
+assert.equal(element('#detail').dataset.id,'p-palmivora');assert.ok(det.includes('Crops affected')&&det.includes('Coconut')&&det.includes('Breadfruit')&&det.includes('Guidance for'));
+assert.equal(check("[...cropSources(DB.find(d=>d.id==='p-palmivora'))].every(([c,s])=>CROPS[c]&&s&&/^https:/.test(s.url))"),true,'every listed crop of a merged entry has a source');
+check("openDetail('tr4')");assert.ok(element('#detail').innerHTML.includes('does not spread from one crop to unrelated crops'));
+check("q='durian';sickness=''");assert.ok(check("filterRecords().some(d=>d.id==='p-palmivora')&&filterRecords().some(d=>d.id==='durian-heterospora-canker')"));check("q=''");
+assert.ok(check("card(DB.find(d=>d.id==='anthracnose'))").includes('Mango'));
 check("openDetail('ginger-wilt')");
 assert.ok(element('#detail').innerHTML.indexOf('Prevention')<element('#detail').innerHTML.indexOf('What to look for'));
 assert.ok(element('#detail').innerHTML.includes('does not eliminate bacteria inside rhizomes'));
 for(const language of ['en','zh','ms']){
- assert.equal(check(`DB.filter(d=>d.review==='summary').every(d=>['sign','spread','prevent','action'].every(k=>typeof d[k]?.['${language}']==='string'&&d[k]['${language}'].length>0))`),true);
+ assert.equal(check(`DB.filter(d=>d.review==='summary').every(d=>(d.notes?.length?d.notes:[d]).every(n=>['sign','spread','prevent','action'].every(k=>typeof n[k]?.['${language}']==='string'&&n[k]['${language}'].length>0)))`),true);
 }
 const html=fs.readFileSync('dist/index.html','utf8'),sw=fs.readFileSync('dist/sw.js','utf8');
 assert.ok(html.indexOf('data.js')<html.indexOf('tropical.js')&&html.indexOf('tropical.js')<html.indexOf('app.js'));
 assert.ok(sw.includes("'./tropical.js'"));
 for(const name of fs.readdirSync('dist'))if(fs.statSync('dist/'+name).isFile())assert.equal(fs.readFileSync(name).equals(fs.readFileSync('dist/'+name)),true,`Pages mirror differs: ${name}`);
-console.log('PASS: catalogue integrity, all three language dictionaries, search and filters, five page renders, library-first lookup by name and sickness type, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');
+console.log('PASS: catalogue integrity, all three language dictionaries, search and filters, five page renders, library-first lookup by name and sickness type, one entry per pathogen with sourced crop lists, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');
