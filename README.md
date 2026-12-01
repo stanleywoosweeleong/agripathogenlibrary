@@ -11,20 +11,21 @@ The app is problem-first: a grower starts from what they see on the plant, not f
 Farmers know their crops. What they lack is reliable information about the disease name they were given by a friend, a photo app or an AI chatbot.
 
 1. **Pathogen library** (home): type the name you were told, in English, Malay or Chinese, common or scientific, including old names. If nothing matches, the app says the name may not be a real disease name.
-2. **Search by crop too**: typing a crop name finds every pathogen whose entry lists that crop.
-3. **Browse by type of sickness**: root or crown rot, wilt, leaf spot, mildew and rust, fruit rot, canker, mosaic, yellowing, root galls, seedling collapse. Each sickness is grouped by the kind of pathogen behind it, because that decides what works.
-4. **Handling guide per pathogen type** (`dist/sickness.js`): for oomycetes, fungi, bacteria, viruses, viroids, phytoplasmas, nematodes and clubroot: what works, common advice that does not work, and how to confirm before acting. Every point cites an extension source with a supporting quote.
-5. **Pathogen entry**: prevention and response first, the handling guide for its pathogen type, and links to the same sickness caused by other kinds of pathogen (look-alikes that are handled differently).
-6. Save records, keep offline field notes, and export or import JSON backups.
+2. **Search by crop too**: typing a crop name finds every pathogen whose entry lists that crop. Misspelt names ("phytopthora", "pythuim") still find close matches, and the app says so.
+3. **Filter by plant part**: choose where the problem is seen (roots, stem, inside the stem, leaves, flowers, fruit, seedlings). Results are split into hidden causes that attack another part but show signs there (for example root rots seen as yellow leaves) and pathogens attacking that part directly. Each entry says where it attacks, where signs show, and where to look: dig up the roots, cut the stem, or note a whole-plant infection.
+4. **Browse by type of sickness**: root or crown rot, wilt, leaf spot, mildew and rust, fruit rot, canker, mosaic, yellowing, root galls, seedling collapse. Each sickness is grouped by the kind of pathogen behind it, because that decides what works.
+5. **Handling guide per pathogen type** (`dist/sickness.js`): for oomycetes, fungi, bacteria, viruses, viroids, phytoplasmas, nematodes and clubroot: what works, common advice that does not work, and how to confirm before acting. Every point cites an extension source with a supporting quote.
+6. **Pathogen entry**: prevention and response first, the handling guide for its pathogen type, and links to the same sickness caused by other kinds of pathogen (look-alikes that are handled differently).
+7. Save records, start a field note from any pathogen entry, keep offline field notes, and export or import JSON backups.
 
 There is no crop directory or crop filter: crops appear only as the list of crops each pathogen affects.
 
 ## Current content
 
-- 121 disease/pathogen records across eight categories, every one reachable from the problem finder.
-- 83 records with prevention and response guidance, including 51 source-verified records added for Malaysian growers (`dist/malaysia.js`).
-- 82 additional host citations attached to existing records.
-- 23 records carry a second source showing the disease has been reported in Malaysia.
+- 156 pathogen entries across eight pathogen types, each listing the crops it affects and the plant parts it attacks.
+- 121 entries with prevention and response guidance; the remaining catalogue entries are being upgraded with sourced guidance.
+- 40 entries carry a second source showing the disease has been reported in Malaysia.
+- Eight sourced handling guides, one per pathogen type.
 - Six method references spanning seeds, soil, water, sanitation, compost and integrated management.
 
 Records can represent species complexes, genera or disease complexes rather than single species. Symptom tags are illustrative.
@@ -56,7 +57,7 @@ The library is organised by pathogen, never by crop, so no crop ends up with a t
 - keeps **crop-specific guidance** as notes inside the entry when handling differs by crop (for example banana Fusarium wilt TR4);
 - is found by searching its name, scientific name, sickness type or any crop it affects.
 
-`dist/pathogens.js` folds records written for single crops into their pathogen (`MERGES`). Old record ids redirect through `ALIASES`, so links and saved bookmarks keep working. A test fails if two entries share a scientific name, so new research cannot split a pathogen again. To add a crop to a pathogen, add a cited host record; do not add crops without a source.
+`dist/pathogens.js` folds records written for single crops into their pathogen (`MERGES`). Old record ids redirect through `ALIASES`, so links and saved bookmarks keep working. A test fails if two entries share a scientific name, so new research cannot split a pathogen again. `PART_MAP` records where each pathogen attacks and where its signs show; a test fails if an entry is missing it. To add a crop to a pathogen, add a cited host record; do not add crops without a source.
 
 ## No referrals to government agencies
 
