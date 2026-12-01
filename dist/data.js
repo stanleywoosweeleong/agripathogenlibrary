@@ -37,7 +37,7 @@ add('rhizoctonia','Rhizoctonia solani','Rhizoctonia root rot / sheath blight','�
 add('blast','Pyricularia oryzae (Magnaporthe oryzae)','Rice blast','稻瘟病','Penyakit karah padi','fungus','rice','rice',['spot']);
 add('brown-spot','Bipolaris oryzae','Rice brown spot','水稻胡麻叶斑病','Bintik perang padi','fungus','rice','rice',['spot']);
 add('bakanae','Fusarium fujikuroi','Bakanae disease','水稻恶苗病','Penyakit bakanae','fungus','rice','rice',['yellow','damping']);
-add('false-smut','Ustilaginoidea virens','Rice false smut','稻曲病','Smut palsu padi','fungus','rice','rice',[]);
+add('false-smut','Ustilaginoidea virens','Rice false smut','稻曲病','Smut palsu padi','fungus','rice','rice',['fruit']);
 add('sheath-rot','Sarocladium oryzae','Rice sheath rot','水稻鞘腐病','Reput seludang padi','fungus','rice','rice',['spot']);
 add('early-blight','Alternaria solani','Early blight','早疫病','Hawar awal','fungus','tomato,potato','early',['spot']);
 add('botrytis','Botrytis cinerea','Gray mold','灰霉病','Kulapuk kelabu','fungus','tomato,nursery,multiple','tomato',['fruit','spot']);
@@ -52,7 +52,7 @@ add('bacterial-speck','Pseudomonas syringae pv. tomato','Bacterial speck','番�
 add('canker','Clavibacter michiganensis','Tomato bacterial canker','番茄细菌性溃疡病','Kanker bakteria tomato','bacterium','tomato','tomato',['canker','wilt','fruit']);
 add('rice-blight','Xanthomonas oryzae pv. oryzae','Rice bacterial blight','水稻白叶枯病','Hawar daun bakteria padi','bacterium','rice','rice',['spot','yellow']);
 add('rice-streak','Xanthomonas oryzae pv. oryzicola','Rice bacterial leaf streak','水稻细菌性条斑病','Jalur daun bakteria padi','bacterium','rice','rice',['spot']);
-add('rice-panicle','Burkholderia glumae','Rice bacterial panicle blight','水稻细菌性谷枯病','Hawar tangkai bakteria padi','bacterium','rice','rice',[]);
+add('rice-panicle','Burkholderia glumae','Rice bacterial panicle blight','水稻细菌性谷枯病','Hawar tangkai bakteria padi','bacterium','rice','rice',['fruit']);
 add('citrus-canker','Xanthomonas citri subsp. citri','Citrus canker','柑橘溃疡病','Kanker sitrus','bacterium','citrus','citrus',['spot','fruit','canker']);
 add('hlb','Candidatus Liberibacter asiaticus','Huanglongbing / citrus greening','柑橘黄龙病','Huanglongbing / kehijauan sitrus','bacterium','citrus','citrus',['yellow','fruit']);
 add('soft-rot','Pectobacterium spp.','Bacterial soft rot','细菌性软腐病','Reput lembut bakteria','bacterium','potato,brassica,multiple','names',['rot','fruit']);
