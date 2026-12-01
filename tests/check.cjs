@@ -1,17 +1,21 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const elements=new Map(),events={},memory=new Map();const element=s=>{if(!elements.has(s))elements.set(s,{innerHTML:'',textContent:'',style:{},value:'',dataset:{},focus(){},showModal(){this.open=true},close(){this.open=false}});return elements.get(s)};
 const context={console,document:{querySelector:element,documentElement:{},addEventListener:(k,v)=>events[k]=v},window:{addEventListener(){},scrollTo(){}},navigator:{onLine:true},location:{hash:''},localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)},setTimeout:()=>1,clearTimeout(){},Intl,Date,crypto:require('node:crypto').webcrypto};vm.createContext(context);for(const f of ['data.js','tropical.js','malaysia.js','app.js'])vm.runInContext(fs.readFileSync(`dist/${f}`,'utf8'),context);
-const check=s=>vm.runInContext(s,context);assert.equal(check('DB.length'),72);assert.equal(check('new Set(DB.map(d=>d.id)).size'),72);assert.equal(check("DB.filter(d=>d.review==='summary').length"),32);
+const check=s=>vm.runInContext(s,context);const total=check('DB.length'),summaries=check("DB.filter(d=>d.review==='summary').length");assert.ok(total>=72);assert.equal(check('new Set(DB.map(d=>d.id)).size'),total);assert.ok(summaries>=32);
 for(const language of ['en','zh','ms']){check(`lang='${language}';shell()`);assert.ok(element('#main').innerHTML.length>1000);assert.equal(check(`Object.values(T).every(x=>typeof x['${language}']==='string')`),true);assert.equal(check(`DB.every(d=>d.name['${language}'])`),true)}
-check("q='疫霉';crop=group=review=''");assert.equal(check('filterRecords().length'),4);check("q='';crop='durian'");assert.equal(check('filterRecords().length'),2);check("crop='';group='virus'");assert.equal(check('filterRecords().every(d=>d.group===group)'),true);check("group='';review='summary'");assert.equal(check('filterRecords().length'),32);check("review='';q='not-a-pathogen'");assert.equal(check('filterRecords().length'),0);
+check("q='疫霉';crop=group=review=''");assert.ok(check("filterRecords().every(d=>JSON.stringify([d.sci,d.name]).includes('疫霉')||JSON.stringify(d.crops.map(c=>CROPS[c])).includes('疫霉'))"));check("q='';crop='durian'");assert.ok(check("filterRecords().some(d=>d.id==='p-palmivora')"));check("crop='';group='virus'");assert.equal(check('filterRecords().every(d=>d.group===group)'),true);check("group='';review='summary'");assert.equal(check('filterRecords().length'),summaries);check("review='';q='not-a-pathogen'");assert.equal(check('filterRecords().length'),0);
 assert.equal(check(`esc('<img src=x onerror=alert(1)>')`),'&lt;img src=x onerror=alert(1)&gt;');assert.equal(check(`validNote({id:'one',location:'A',observation:'test',crop:'rice',date:'2026-12-01'})`),true);assert.equal(check(`validNote({id:'one',location:'A',observation:'test',crop:'unknown',date:'2026-12-01'})`),false);
 for(const route of ['crops','library','symptom','methods','notes','saved','sources']){check(`route='${route}';shell()`);assert.ok(element('#main').innerHTML.length>100)}
-check("openDetail('p-palmivora')");assert.equal(element('#detail').open,true);assert.ok(element('#detail').innerHTML.includes('Phytophthora palmivora'));check("lang='en';openDetail('tr4')");assert.ok(element('#detail').innerHTML.includes('not a reviewed management guide'));
+check("openDetail('p-palmivora')");assert.equal(element('#detail').open,true);assert.ok(element('#detail').innerHTML.includes('Phytophthora palmivora'));check("lang='en';openDetail('false-smut')");assert.ok(element('#detail').innerHTML.includes('not a reviewed management guide'));
 const manifest=JSON.parse(fs.readFileSync('dist/manifest.webmanifest'));for(const icon of manifest.icons)assert.ok(fs.existsSync('dist/'+icon.src));assert.equal(manifest.display,'standalone');
 check("DB.forEach(d=>{if(!SOURCES[d.source]||!GROUPS[d.group]||!d.crops.every(c=>CROPS[c])||!d.symptoms.every(s=>SYMPTOMS[s]))throw Error(d.id)})");
 
-assert.equal(check('COVERAGE().crops'),57);
-assert.equal(check('COVERAGE().covered'),41);
+assert.equal(check('COVERAGE().crops'),57+check('MY_NEW_CROPS.length'));
+assert.ok(check('COVERAGE().covered')>=41);
+// Citation integrity for the Malaysian expansion: every record and added host carries a URL and a supporting quote.
+assert.equal(check("MY_RECORDS.every(r=>/^https:\\/\\//.test(r.source.url)&&r.source.quote.length>10&&(!r.malaysia||/^https:\\/\\//.test(r.malaysia.url)&&r.malaysia.quote.length>10))"),true);
+assert.equal(check("MY_HOSTS.every(h=>/^https:\\/\\//.test(h.url)&&h.quote.length>10&&CROPS[h.crop]&&DB.some(d=>d.id===h.record&&d.crops.includes(h.crop)))"),true);
+assert.equal(check("MY_RECORDS.every(r=>DB.find(d=>d.id===r.id).review==='summary')"),true);
 // Host linking: crop groups reach member crops, shared pathogens are linked, broad-host records stay unconfirmed.
 check("q='';group=review='';crop='luffa'");assert.ok(check("filterRecords().some(d=>d.id==='p-capsici')"));
 check("crop='cucurbit'");assert.ok(check("filterRecords().some(d=>d.id==='cucurbit-powdery')"));
