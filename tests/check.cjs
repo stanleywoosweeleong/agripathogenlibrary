@@ -46,6 +46,12 @@ assert.ok(check("filterRecords().some(d=>d.id==='p-cinnamomi')"),'root rot must 
 assert.ok(element('#cards').innerHTML.includes('Starts in the roots'));
 check("part='root'");assert.ok(check("filterRecords().every(d=>partMatches(d,'root'))&&filterRecords().some(d=>d.id==='root-knot')"));
 check("part=''");check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('cut the stem near the base'));
+// Typo-tolerant search: misspelt names from voice or chatbots still find the right pathogen.
+for(const [w,id] of [['phytopthora','p-palmivora'],['antracnose','anthracnose'],['pythuim','pythium'],['fusarim','fusarium']]){check(`q='${w}';sickness=part=''`);assert.ok(check(`filterRecords().some(d=>d.id==='${id}')&&fuzzyUsed`),w)}
+check("q='xyz123'");assert.equal(check('filterRecords().length'),0);check("q='durian'");assert.equal(check('(filterRecords(),fuzzyUsed)'),false);check("q=''");
+// A field note can be started from a pathogen entry.
+check("lang='en';openDetail('pythium')");assert.ok(element('#detail').innerHTML.includes('data-note-for="pythium"'));
+check("noteDraft='Pythium test';route='notes';shell()");assert.ok(element('#main').innerHTML.includes('Pythium test</textarea>'));check("noteDraft='';route='library'");
 // One entry per pathogen: crop-specific records are folded in, listed crops carry sources, old ids still open the entry.
 const dupes=JSON.parse(check("JSON.stringify(Object.entries(DB.reduce((a,d)=>{const k=d.sci.replace(/\\(.*?\\)/g,'').replace(/species complex/i,'').replace(/\\s+/g,' ').trim().toLowerCase();(a[k]=a[k]||[]).push(d.id);return a},{})).filter(([k,v])=>v.length>1))"));
 assert.deepEqual(dupes,[],'pathogen split across entries; add it to MERGES in pathogens.js: '+JSON.stringify(dupes));
@@ -69,4 +75,4 @@ const html=fs.readFileSync('dist/index.html','utf8'),sw=fs.readFileSync('dist/sw
 assert.ok(html.indexOf('data.js')<html.indexOf('tropical.js')&&html.indexOf('tropical.js')<html.indexOf('app.js'));
 assert.ok(sw.includes("'./tropical.js'"));
 for(const name of fs.readdirSync('dist'))if(fs.statSync('dist/'+name).isFile())assert.equal(fs.readFileSync(name).equals(fs.readFileSync('dist/'+name)),true,`Pages mirror differs: ${name}`);
-console.log('PASS: catalogue integrity, all three language dictionaries, search and filters, five page renders, library-first lookup by name and sickness type, one entry per pathogen with sourced crop lists, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');
+console.log('PASS: catalogue integrity, all three language dictionaries, search and filters, five page renders, library-first lookup by name and sickness type, one entry per pathogen with sourced crop lists, plant-part filter, typo-tolerant search, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');
