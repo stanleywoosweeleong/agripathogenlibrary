@@ -46,6 +46,17 @@ assert.ok(check("filterRecords().some(d=>d.id==='p-cinnamomi')"),'root rot must 
 assert.ok(element('#cards').innerHTML.includes('Starts in the roots'));
 check("part='root'");assert.ok(check("filterRecords().every(d=>partMatches(d,'root'))&&filterRecords().some(d=>d.id==='root-knot')"));
 check("part=''");check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('cut the stem near the base'));
+// No product-registration section: the app does not try to police chemical use.
+for(const language of ['en','zh','ms']){check(`lang='${language}';openDetail('p-palmivora')`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#detail').innerHTML));check(`route='methods';shell()`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#main').innerHTML))}
+check("lang='en';route='library'");
+// Sources are credited by name; the app never links growers out to other websites.
+for(const language of ['en','zh','ms']){check(`lang='${language}'`);for(const r of ['library','methods','notes','saved','sources']){check(`route='${r}';q=sickness=part='';shell()`);assert.ok(!/href="https?:/.test(element('#main').innerHTML),`external link on ${r}`)}
+ for(const id of ['p-palmivora','fusarium','bacterial-wilt','papaya-dieback','pythium']){check(`openDetail('${id}')`);assert.ok(!/href="https?:/.test(element('#detail').innerHTML),`external link in ${id}`)}}
+check("lang='en';route='sources';shell()");assert.ok(element('#main').innerHTML.includes('Citations')&&element('#main').innerHTML.includes('cite-url'));
+assert.ok(check("allCitations().length")>150);check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('UC IPM'));check("route='library'");
+// No compost section anywhere.
+assert.equal(check("METHODS.some(m=>m.key==='compost')"),false);check("openDetail('pythium')");assert.ok(!/thermal-note|Compost heat|堆肥热处理|haba kompos/i.test(element('#detail').innerHTML));
+check("route='methods';shell()");assert.ok(!/Compost heat|堆肥热处理|haba kompos/i.test(element('#main').innerHTML));check("route='library'");
 // Typo-tolerant search: misspelt names from voice or chatbots still find the right pathogen.
 for(const [w,id] of [['phytopthora','p-palmivora'],['antracnose','anthracnose'],['pythuim','pythium'],['fusarim','fusarium']]){check(`q='${w}';sickness=part=''`);assert.ok(check(`filterRecords().some(d=>d.id==='${id}')&&fuzzyUsed`),w)}
 check("q='xyz123'");assert.equal(check('filterRecords().length'),0);check("q='durian'");assert.equal(check('(filterRecords(),fuzzyUsed)'),false);check("q=''");

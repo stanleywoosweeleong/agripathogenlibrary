@@ -26,7 +26,7 @@ There is no crop directory or crop filter: crops appear only as the list of crop
 - 155 entries with prevention and response guidance; one (rice stem nematode) is still a catalogue entry awaiting a source that supports guidance.
 - 68 entries carry a second source showing the disease has been reported in Malaysia.
 - Eight sourced handling guides, one per pathogen type.
-- Six method references spanning seeds, soil, water, sanitation, compost and integrated management.
+- Five method references spanning seeds, soil, water, sanitation and integrated management.
 
 Records can represent species complexes, genera or disease complexes rather than single species. Symptom tags are illustrative.
 
@@ -39,7 +39,7 @@ Rules applied to every entry:
 1. The cited page names both the crop and the pathogen. A short supporting quote is stored next to each URL.
 2. Each quote was re-found on the downloaded page by an independent check. Pages that block scripts were read through Europe PMC or Crossref, or checked by hand (listed in `scripts/audit-citations.py`).
 3. "Reported in Malaysia" appears only when a second, verified source shows the disease in Malaysia. Some Malaysian reports are decades old; occurrence does not mean the disease is common today.
-4. No product names, doses or spray schedules. Chemical steps point to products registered in Malaysia and their labels.
+4. No product names, doses or spray schedules. The app does not include a product-registration checker: it cannot control what chemicals growers use.
 
 Re-audit records and handling guides before each release (needs network access and `pdftotext`):
 
@@ -59,9 +59,13 @@ The library is organised by pathogen, never by crop, so no crop ends up with a t
 
 `dist/pathogens.js` folds records written for single crops into their pathogen (`MERGES`). Old record ids redirect through `ALIASES`, so links and saved bookmarks keep working. A test fails if two entries share a scientific name, so new research cannot split a pathogen again. `PART_MAP` records where each pathogen attacks and where its signs show; a test fails if an entry is missing it. To add a crop to a pathogen, add a cited host record; do not add crops without a source.
 
+## Sources are credited, not linked
+
+The app credits every source by name next to the information it supports, but never links growers out to other websites. The Sources & coverage page lists all citations with their addresses as plain text for checking. Citation URLs and supporting quotes stay in the data files for maintainers (`scripts/audit-citations.py`).
+
 ## No referrals to government agencies
 
-The app never tells growers to seek help from the Department of Agriculture (DOA) or MARDI. Confirmation steps point to a plant diagnostic lab, and response steps use actions growers control themselves (removing plants, warning neighbours, sanitation). DOA documents may still be cited as sources, and the DOA pesticide-registration database is linked for checking product registration.
+The app never tells growers to seek help from the Department of Agriculture (DOA) or MARDI. Confirmation steps point to a plant diagnostic lab, and response steps use actions growers control themselves (removing plants, warning neighbours, sanitation). DOA documents may still be cited as sources.
 
 ## Evidence policy
 
@@ -79,7 +83,6 @@ A treatment entry should separate:
 
 Chemical instructions must be checked against the current local crop/product label, including rate, personal protective equipment, pre-harvest interval, re-entry interval and resistance group. This edition does not import overseas product registrations as Malaysian approvals or give unverified pesticide doses. Biological products also require crop- and pathogen-specific evidence.
 
-The supplied compost temperature table has not been validated. Future thermal records must store material, moisture, organism stage, exposure conditions, detection limit, outcome, study design and citation. Compost results cannot automatically be applied to live plants, seed, tools or water.
 
 ## Development and publication
 
