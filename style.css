@@ -244,4 +244,6 @@ main,#detail>*:not(.dialog-top){zoom:var(--text-scale,1)}
 :root[data-mode=dark] details.playbook *,:root[data-mode=dark] section.recognise *,:root[data-mode=dark] details.crops-affected li{color:inherit}
 :root[data-mode=dark] .pb-works li::marker{color:#8fd6b9}:root[data-mode=dark] .pb-not li::marker{color:#f0a58c}
 :root[data-mode=dark] .seg.on{background:#1e4d3d;border-color:#8fd6b9;color:#fff}
-#detail[data-settings="1"]>*{zoom:1}
+.setting h2{margin:0 0 10px;font-size:17px}
+.segs{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.panel.setting{margin:0 0 10px}
