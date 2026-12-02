@@ -302,3 +302,9 @@ dialog .actions{justify-content:center;margin-top:6px}
  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
  .rec-tabs{position:static!important}
 }
+/* Steady navigation: the same box on every page. Reserve the scrollbar's space even on pages too short to
+   scroll (otherwise desktop content jumps sideways by the scrollbar width when switching tabs), and give every
+   sidebar item the same height (a label that wraps to two lines made its highlight taller than the others). */
+html{overflow-y:scroll}
+html:has(dialog[open]),html:has(body.picking){overflow:hidden}
+@media(min-width:761px){nav{grid-auto-rows:1fr}nav button{line-height:1.3}}
