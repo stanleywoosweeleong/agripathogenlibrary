@@ -247,3 +247,22 @@ main,#detail>*:not(.dialog-top){zoom:var(--text-scale,1)}
 .setting h2{margin:0 0 10px;font-size:17px}
 .segs{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
 .panel.setting{margin:0 0 10px}
+
+/* Settings: grouped lists like the phone's own settings */
+.settings{max-width:560px}
+.opt-title{margin:18px 4px 6px;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+.opt-group{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.opt-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 16px;border:0;border-radius:0;background:none;text-align:left;font-size:16px;font-weight:600;color:var(--ink)}
+.opt-row+.opt-row{border-top:1px solid var(--line)}
+.opt-row:active{background:var(--mint)}
+.opt-lead{width:26px;display:flex;justify-content:center;align-items:center;color:var(--green)}
+.opt-lead svg,.tick{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.opt-label{flex:1}
+.opt-row.on .opt-label{font-weight:800}
+.tick{color:var(--green);stroke-width:2.6}
+.opt-note{margin:6px 4px 0;font-size:13.5px;color:var(--muted)}
+:root[data-mode=dark] .opt-group{background:#18231f;border-color:#33463f}
+:root[data-mode=dark] .opt-row+.opt-row{border-top-color:#33463f}
+:root[data-mode=dark] .opt-row{color:var(--ink)}
+:root[data-mode=dark] .opt-lead,:root[data-mode=dark] .tick{color:#8fd6b9}
+:root[data-mode=dark] .opt-title,:root[data-mode=dark] .opt-note{color:#c9d6d0}

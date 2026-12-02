@@ -32,10 +32,16 @@ function updateTexts(){const u=$('#update');if(u){const m=u.querySelector?.('spa
 // Settings: language, appearance and text size, each saved on this device.
 const COG_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg>';
 // Settings: language, appearance and text size, each saved on this device. A tab page like the others.
-function settingsPage(){const opt=(attr,val,label,on)=>`<button class="seg ${on?'on':''}" ${attr}="${val}" aria-pressed="${on}">${label}</button>`;
- return heading('settings','settingsIntro')+`<section class="panel setting"><h2>${t('language')}</h2><div class="segs">${opt('data-set-lang','zh','中文',lang==='zh')}${opt('data-set-lang','en','English',lang==='en')}${opt('data-set-lang','ms','Bahasa Melayu',lang==='ms')}</div></section>
- <section class="panel setting"><h2>${t('appearance')}</h2><div class="segs">${opt('data-set-theme','light','☀ '+t('light'),theme==='light')}${opt('data-set-theme','dark','☾ '+t('dark'),theme==='dark')}${opt('data-set-theme','auto',t('auto'),theme==='auto')}</div></section>
- <section class="panel setting"><h2>${t('textSize')}</h2><div class="segs">${opt('data-set-scale','standard','<span class="seg-a" style="font-size:15px">A</span> '+t('standard'),scale==='standard')}${opt('data-set-scale','large','<span class="seg-a" style="font-size:19px">A</span> '+t('large'),scale==='large')}${opt('data-set-scale','xlarge','<span class="seg-a" style="font-size:23px">A</span> '+t('xlarge'),scale==='xlarge')}</div><p class="small muted">${t('textSizeNote')}</p></section>`}
+function settingsPage(){
+ const ico={sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>',phone:'<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>'};
+ const check='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+ const row=(attr,val,label,on,lead='')=>`<button class="opt-row ${on?'on':''}" ${attr}="${val}" aria-pressed="${on}">${lead?`<span class="opt-lead" aria-hidden="true">${lead}</span>`:''}<span class="opt-label">${label}</span>${on?check:''}</button>`;
+ const group=(title,rows,note='')=>`<h2 class="opt-title">${title}</h2><div class="opt-group">${rows}</div>${note?`<p class="opt-note">${note}</p>`:''}`;
+ return heading('settings','settingsIntro')+`<div class="settings">
+ ${group(t('language'),row('data-set-lang','zh','<span lang="zh-Hans">中文</span>',lang==='zh')+row('data-set-lang','en','<span lang="en">English</span>',lang==='en')+row('data-set-lang','ms','<span lang="ms">Bahasa Melayu</span>',lang==='ms'))}
+ ${group(t('appearance'),row('data-set-theme','light',t('light'),theme==='light',ico.sun)+row('data-set-theme','dark',t('dark'),theme==='dark',ico.moon)+row('data-set-theme','auto',t('auto'),theme==='auto',ico.phone))}
+ ${group(t('textSize'),row('data-set-scale','standard',t('standard'),scale==='standard','<b style="font-size:14px">A</b>')+row('data-set-scale','large',t('large'),scale==='large','<b style="font-size:18px">A</b>')+row('data-set-scale','xlarge',t('xlarge'),scale==='xlarge','<b style="font-size:22px">A</b>'),t('textSizeNote'))}
+ </div>`}
 function showLangPick(on){const p=$('#langpick');if(!p)return;p.hidden=!on;document.body?.classList?.toggle('picking',on);for(const s of ['#sidebar','.workspace']){const n=$(s);if(n)n.inert=on}}
 function persist(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast(t('storageError'));return false}}
 function toast(msg){$('#toast').textContent=msg;$('#toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').style.display='none',3500)}
