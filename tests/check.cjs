@@ -4,8 +4,8 @@ const context={console,document:{querySelector:element,documentElement:{},addEve
 const check=s=>vm.runInContext(s,context);const total=check('DB.length'),summaries=check("DB.filter(d=>d.review==='summary').length");assert.ok(total>=72);assert.equal(check('new Set(DB.map(d=>d.id)).size'),total);assert.ok(summaries>=32);
 for(const language of ['en','zh','ms']){check(`lang='${language}';shell()`);assert.ok(element('#main').innerHTML.length>1000);assert.equal(check(`Object.values(T).every(x=>typeof x['${language}']==='string')`),true);assert.equal(check(`DB.every(d=>d.name['${language}'])`),true)}
 check("q='疫霉';group=review=''");assert.ok(check("filterRecords().length>0&&filterRecords().every(d=>JSON.stringify([d.sci,d.name]).includes('疫霉'))"));check("q='durian'");assert.ok(check("filterRecords().some(d=>d.id==='p-palmivora')"));check("q='';group='virus'");assert.equal(check('filterRecords().every(d=>d.group===group)'),true);check("group='';review='summary'");assert.equal(check('filterRecords().length'),summaries);check("review='';q='not-a-pathogen'");assert.equal(check('filterRecords().length'),0);check("q=''");
-assert.equal(check(`esc('<img src=x onerror=alert(1)>')`),'&lt;img src=x onerror=alert(1)&gt;');assert.equal(check(`validNote({id:'one',location:'A',observation:'test',crop:'rice',date:'2026-12-01'})`),true);assert.equal(check(`validNote({id:'one',location:'A',observation:'test',crop:'my durian block',date:'2026-12-01'})`),true);assert.equal(check(`validNote({id:'one',location:'A',observation:'test',crop:'x'.repeat(81),date:'2026-12-01'})`),false);
-for(const route of ['library','methods','notes','saved','sources']){check(`route='${route}';shell()`);assert.ok(element('#main').innerHTML.length>100)}
+assert.equal(check(`esc('<img src=x onerror=alert(1)>')`),'&lt;img src=x onerror=alert(1)&gt;');
+for(const route of ['library','methods','sources']){check(`route='${route}';shell()`);assert.ok(element('#main').innerHTML.length>100)}
 check("openDetail('p-palmivora')");assert.equal(element('#detail').open,true);assert.ok(element('#detail').innerHTML.includes('Phytophthora palmivora'));{const cat=check("DB.find(d=>d.review!=='summary')?.id||''");if(cat){check(`lang='en';openDetail('${cat}')`);assert.ok(element('#detail').innerHTML.includes('not a reviewed management guide'))}}
 const manifest=JSON.parse(fs.readFileSync('dist/manifest.webmanifest'));for(const icon of manifest.icons)assert.ok(fs.existsSync('dist/'+icon.src));assert.equal(manifest.display,'standalone');
 check("DB.forEach(d=>{if(!SOURCES[d.source]||!GROUPS[d.group]||!d.crops.every(c=>CROPS[c])||!d.symptoms.every(s=>SYMPTOMS[s]))throw Error(d.id)})");
@@ -51,7 +51,7 @@ check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes(
 for(const language of ['en','zh','ms']){check(`lang='${language}';openDetail('p-palmivora')`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#detail').innerHTML));check(`route='methods';shell()`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#main').innerHTML))}
 check("lang='en';route='library'");
 // Sources are credited by name; the app never links growers out to other websites.
-for(const language of ['en','zh','ms']){check(`lang='${language}'`);for(const r of ['library','methods','notes','saved','sources']){check(`route='${r}';q=sickness=part='';shell()`);assert.ok(!/href="https?:/.test(element('#main').innerHTML),`external link on ${r}`)}
+for(const language of ['en','zh','ms']){check(`lang='${language}'`);for(const r of ['library','methods','sources']){check(`route='${r}';q=sickness=part='';shell()`);assert.ok(!/href="https?:/.test(element('#main').innerHTML),`external link on ${r}`)}
  for(const id of ['p-palmivora','fusarium','bacterial-wilt','papaya-dieback','pythium']){check(`openDetail('${id}')`);assert.ok(!/href="https?:/.test(element('#detail').innerHTML),`external link in ${id}`)}}
 check("lang='en';route='sources';shell()");assert.ok(element('#main').innerHTML.includes('Citations')&&element('#main').innerHTML.includes('cite-url'));
 assert.ok(check("allCitations().length")>150);assert.equal(check("allCitations().filter(c=>/extension reference/i.test(c.label)).length"),0,'every credit must name its publisher');check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('UC IPM'));check("route='library'");
@@ -76,8 +76,8 @@ check("route='methods';shell()");assert.ok(!/Compost heat|堆肥热处理|haba k
 for(const [w,id] of [['phytopthora','p-palmivora'],['antracnose','anthracnose'],['pythuim','pythium'],['fusarim','fusarium']]){check(`q='${w}';sickness=part=''`);assert.ok(check(`filterRecords().some(d=>d.id==='${id}')&&fuzzyUsed`),w)}
 check("q='xyz123'");assert.equal(check('filterRecords().length'),0);check("q='durian'");assert.equal(check('(filterRecords(),fuzzyUsed)'),false);check("q=''");
 // A field note can be started from a pathogen entry.
-check("lang='en';openDetail('pythium')");assert.ok(element('#detail').innerHTML.includes('data-note-for="pythium"'));
-check("noteDraft='Pythium test';route='notes';shell()");assert.ok(element('#main').innerHTML.includes('Pythium test</textarea>'));check("noteDraft='';route='library'");
+check("lang='en';openDetail('pythium')");assert.ok(!element('#detail').innerHTML.includes('data-note-for')&&!element('#detail').innerHTML.includes('data-save'),'no notebook or save buttons');
+check("route='notes';shell()");assert.equal(check('route'),'library','notebook and saved pages are gone');check("route='saved';shell()");assert.equal(check('route'),'library');
 // One entry per pathogen: crop-specific records are folded in, listed crops carry sources, old ids still open the entry.
 const dupes=JSON.parse(check("JSON.stringify(Object.entries(DB.reduce((a,d)=>{const k=d.sci.replace(/\\(.*?\\)/g,'').replace(/species complex/i,'').replace(/\\s+/g,' ').trim().toLowerCase();(a[k]=a[k]||[]).push(d.id);return a},{})).filter(([k,v])=>v.length>1))"));
 assert.deepEqual(dupes,[],'pathogen split across entries; add it to MERGES in pathogens.js: '+JSON.stringify(dupes));
