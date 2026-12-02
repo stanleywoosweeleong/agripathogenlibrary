@@ -29,7 +29,7 @@ assert.equal(check("DB.filter(d=>d.symptoms.includes('wilt')).length"),(wilt.mat
 assert.ok(check("DB.find(d=>d.id==='downy').symptoms.includes('mildew')"));
 // Names farmers hear: Malay, Chinese, old scientific names and accents all find the record.
 for(const [term,id] of [['karah','blast'],['稻瘟','blast'],['Sclerotium rolfsii','multiple-southern-blight'],['erwinia','papaya-dieback'],['layu bakteria','bacterial-wilt']]){check(`q=${JSON.stringify(term)};sickness=''`);assert.ok(check(`filterRecords().some(d=>d.id==='${id}')`),term)}
-const ranked=JSON.parse(check("q='rot';JSON.stringify(filterRecords().map(d=>(nameText(d).includes(' rot')?0:nameText(d).includes('rot')?5:10)+rankCause(d)))"));assert.deepEqual(ranked,[...ranked].sort((a,b)=>a-b));
+const ranked=JSON.parse(check("q='rot';JSON.stringify(filterRecords().map(d=>((' '+words(t(d.name))+' ').includes(' rot')?0:nameText(d).includes(' rot')?10:nameText(d).includes('rot')?20:30)+rankCause(d)))"));assert.deepEqual(ranked,[...ranked].sort((a,b)=>a-b));
 assert.equal(check("q='coffee leaf rust';filterRecords()[0].id"),'coffee-leaf-rust','exact name matches rank first');
 assert.ok(check("DB.every(d=>['species','species-complex','genus','disease-complex'].includes(d.type))"),'every record has an explicit type');
 assert.equal(check("DB.find(d=>d.id==='chilli-anthracnose').type"),'genus');assert.equal(check("DB.find(d=>d.id==='fusarium').type"),'species-complex');assert.equal(check("DB.find(d=>d.id==='banana-crown-rot').type"),'disease-complex');assert.equal(check("isGroupEntry(DB.find(d=>d.id==='legume-bcmv'))"),false);
@@ -56,6 +56,9 @@ check("lang='en';recTab='do';$('#detail').dataset.id='';openDetail('fusarium')")
  const panel=k=>h.split(`data-panel="${k}"`)[1].split('</section>\n<section')[0];
  assert.ok(panel('rec').includes(check("t(T.recogniseH)"))&&panel('ev').includes('UC IPM'),'recognition and sources sit in their tabs');
  assert.ok(h.includes('id="share"')&&h.includes(check("t(T.notDiagnosis)").slice(0,20)),'share button and not-a-diagnosis note')}
+// A crop word the pathogen is not yet recorded on does not hide the pathogen; the gap is reported.
+check("q='kangkung pythium'");assert.equal(check("filterRecords()[0].id"),'pythium');assert.deepEqual(JSON.parse(check("JSON.stringify(cropGap)")),['kangkung']);
+check("q='durian anthracnose'");assert.equal(check("filterRecords()[0].id+'|'+cropGap.length"),'anthracnose|0');check("q='durian zzzz'");assert.equal(check("filterRecords().length"),0);check("q=''");
 for(const term of ['tr4','panama','tropical race 4'])assert.equal(check(`q='${term}';filterRecords()[0].id`),'fusarium',`merged entries stay findable: ${term}`);
 check("q='zzqq-not-real';shell()");assert.ok(element('#main').innerHTML.includes('id="cards"'));check("updateCards()");assert.ok(element('#cards').innerHTML.includes('No match in this edition')&&!element('#cards').innerHTML.includes('real disease'));
 check("q='';sickness=''");
