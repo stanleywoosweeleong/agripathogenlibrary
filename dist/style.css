@@ -285,3 +285,20 @@ dialog .actions{justify-content:center;margin-top:6px}
 .only-tag{background:#8a3212}
 .hw-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}.hw-table th,.hw-table td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}.hw-table th{font-weight:700;width:52%}.hw-table td{font-weight:700;color:var(--ink)}
 .hw-avoid{background:#fbf3dc;color:#4a300c;border-radius:10px;padding:10px 12px;font-size:14.5px}:root[data-mode=dark] .hw-avoid{background:#2c2312;color:#f3dcae}
+
+/* print: every record section, with headings; no tabs or buttons */
+.print-only{display:none}
+@media print{
+ .rec-panel[hidden]{display:block!important}
+ .print-only{display:block;font-size:20px;margin:22px 0 6px;border-bottom:1px solid #999;padding-bottom:4px}
+ .rec-tabs,#share,#close,dialog .actions{display:none!important}
+ dialog details:not([open])>*:not(summary){display:block!important}
+}
+.rec-panel:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.rec-panel h4{margin:10px 0 2px;font-size:15px}
+@media print{
+ dialog[open]{position:absolute!important;inset:0 auto auto 0!important;width:100%!important;height:auto!important;max-height:none!important;max-width:none!important;overflow:visible!important;margin:0!important;padding:0 4mm!important;border:0!important;transform:none!important}
+ dialog::backdrop{display:none}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+ .rec-tabs{position:static!important}
+}

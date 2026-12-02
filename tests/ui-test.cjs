@@ -24,5 +24,30 @@ let bad=0;const ok=(n,v)=>{console.log(v?'PASS':'FAIL',n);if(!v)bad++};const set
  await p.goto(U+'#part/leaf/spot');await settle(400);
  for(const term of ['C. gloeosporioides','Colletotrichum spp.']){await p.fill('#listFilter',term);await settle(150);
   ok(`filter "${term}" keeps anthracnose`,(await p.$$eval('.row:not([hidden]) strong',x=>x.map(e=>e.textContent))).some(n=>/Anthracnose/.test(n)))}
+ // First launch with a shared link: the language picker comes first, then the record opens.
+ {const c2=await b.newContext({...devices['iPhone 13'],serviceWorkers:'block'});const p2=await c2.newPage();p2.on('pageerror',e=>errs.push(String(e)));await p2.goto(U+'#pathogen/fusarium');await settle(500);
+  ok('first launch + link: picker shown, record not yet open',await p2.$eval('#langpick',e=>!e.hidden)&&!(await p2.$eval('#detail',d=>d.open)));
+  await p2.click('[data-pick-lang=ms]');await settle(400);
+  ok('…after choosing a language the record opens',await p2.$eval('#detail',d=>d.open&&d.dataset.id==='fusarium')&&await p2.evaluate(()=>document.documentElement.lang)==='ms');await c2.close()}
+ // Record tabs: linked tab/panel semantics and keyboard use.
+ p=await page();await p.goto(U+'#pathogen/fusarium');await settle(400);
+ ok('tabs linked to panels',await p.evaluate(()=>[...document.querySelectorAll('[role=tab]')].every(t=>{const pn=document.getElementById(t.getAttribute('aria-controls'));return pn&&pn.getAttribute('role')==='tabpanel'&&pn.getAttribute('aria-labelledby')===t.id})&&!!document.querySelector('[role=tablist]').getAttribute('aria-label')));
+ await p.focus('#tab-do');await p.keyboard.press('ArrowRight');ok('Right Arrow selects Recognise',await p.evaluate(()=>document.activeElement.id==='tab-rec'&&!document.getElementById('panel-rec').hidden));
+ await p.keyboard.press('End');ok('End selects Evidence',await p.evaluate(()=>document.activeElement.id==='tab-ev'));
+ await p.keyboard.press('ArrowRight');ok('Right Arrow wraps to What to do',await p.evaluate(()=>document.activeElement.id==='tab-do'));
+ await p.keyboard.press('ArrowLeft');ok('Left Arrow wraps to Evidence',await p.evaluate(()=>document.activeElement.id==='tab-ev'));
+ await p.keyboard.press('Home');ok('Home selects What to do',await p.evaluate(()=>document.activeElement.id==='tab-do'&&document.querySelectorAll('[role=tab][tabindex="0"]').length===1));
+ // Tab boundaries and a shorter header.
+ ok('What to look for sits under Recognise, not What to do',await p.evaluate(()=>{const lbl=document.querySelector('#panel-rec h3:not(.print-only)')&&[...document.querySelectorAll('#panel-rec h3')].some(h=>/What to look for/.test(h.textContent));return lbl&&![...document.querySelectorAll('#panel-do h3')].some(h=>/What to look for/.test(h.textContent))}));
+ ok('header no longer repeats merged scientific names',await p.evaluate(()=>{const top=document.querySelector('#detail .rec-tabs').previousElementSibling;let n=document.querySelector('#detail h1'),txt='';while(n&&!n.classList?.contains('rec-tabs')){txt+=n.textContent;n=n.nextElementSibling}return !/Tropical Race 4/.test(txt)&&/Tropical Race 4/.test(document.querySelector('#panel-ev').textContent)}));
+ // Printing shows every section with headings, and hides tabs and buttons.
+ await p.emulateMedia({media:'print'});await p.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));await settle(200);
+ ok('print: all three sections visible with headings',await p.evaluate(()=>['do','rec','ev'].every(k=>{const pn=document.getElementById('panel-'+k);return getComputedStyle(pn).display!=='none'&&getComputedStyle(pn.querySelector('.print-only')).display!=='none'})));
+ ok('print: recognition and sources included',await p.evaluate(()=>{const v=e=>e&&e.getClientRects().length>0;return v([...document.querySelectorAll('#panel-rec h3')].find(h=>/recognise/i.test(h.textContent)))&&v([...document.querySelectorAll('#panel-ev .source, #panel-ev .cite')][0])}));
+ ok('print: collapsed sections opened',await p.evaluate(()=>[...document.querySelectorAll('#detail details')].every(d=>d.open)));
+ ok('print: the record is not clipped to a scrolling window',await p.evaluate(()=>{const d=document.querySelector('#detail');const cs=getComputedStyle(d);return cs.overflowY==='visible'&&d.scrollHeight<=d.clientHeight+2}));
+ ok('print: tabs and Share hidden',await p.evaluate(()=>['.rec-tabs','#share','#close'].every(s=>getComputedStyle(document.querySelector(s)).display==='none')));
+ await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')));await p.emulateMedia({media:'screen'});
+ ok('after print: page restored',await p.evaluate(()=>!document.querySelector('#detail details.crops-affected').open&&document.getElementById('panel-rec').hidden));
  ok('no page errors',errs.length===0);if(errs.length)console.log(errs);
  await b.close();srv.close();process.exit(bad?1:0)})();
