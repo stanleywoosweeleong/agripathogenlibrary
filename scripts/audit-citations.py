@@ -182,6 +182,12 @@ def main():
                 items.append((f"{o['id']} on {'+'.join(sec['crops'])}", src['url'], src['quote']))
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(audit, items))
+    # Some servers (e.g. the Sarawak agriculture site) drop connections under parallel load: retry those one at a time.
+    import time
+    for n, r in enumerate(results):
+        if r[0].startswith('UNREACHABLE'):
+            time.sleep(2)
+            results[n] = audit(next(i for i in items if i[0] == r[1] and i[1] == r[2]))
     for status, label, url in sorted(results):
         if status != 'OK':
             print(f'{status:24} {label:40} {url}')
