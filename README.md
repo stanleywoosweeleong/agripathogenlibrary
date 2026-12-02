@@ -104,7 +104,17 @@ The original private Sites identity is retained in `.openai/hosting.json`; GitHu
 
 Automated checks cover data integrity, translations, search/filter logic, the problem finder (every record reachable, ranking), detail states, HTML escaping, backup record validation, PWA assets and Pages mirror parity. They use a small DOM stub and do not replace browser testing. Expert review, complete crop coverage, images, regional occurrence, current product registrations, and specialist translation review remain unfinished.
 
-Notes stay in the current browser. They do not synchronize across devices, and clearing browser data may remove them. Export backups regularly.
+## Coverage audit
+
+Tests can only check what has been entered; they cannot notice what is missing. `audit/` holds a reference list of host–pathogen pairs collected from outside checklists: the EPPO Global Database host pest lists for every crop, plus reviewed APS common-name spot-checks. `node scripts/coverage-audit.cjs` matches each pair to the library and writes `audit/COVERAGE.md`:
+
+- **covered**: a record for the pathogen lists the crop
+- **partial**: the record exists, but the crop is not linked to it
+- **missing**: there is no record for the pathogen
+
+Every pair that is not covered needs a reviewed decision in `audit/decisions.json`: `pending` (still to research) or `excluded` with a reason (e.g. not in the tropics, an old record, a name now in another genus). `tests/check.cjs` fails when a pair has no decision, so a gap cannot go unnoticed. EPPO's experimental, artificial and doubtful host records are tracked but need no decision.
+
+The reference is a research queue, not evidence. A listed pair says only that a checklist links the two; anything added to the library still needs its own verified source and quote, and Malaysian occurrence is checked separately. EPPO concentrates on regulated pests, so the list is not complete either, which is why no overall "percent complete" is given. Rebuild the EPPO part with the collector in the research workspace, then run `--init` to add `pending` decisions for new pairs.
 
 ## Settings and first launch
 
@@ -112,7 +122,7 @@ On the very first launch (no saved language) a full-screen picker asks for 中�
 
 ## Tests
 
-- `node tests/check.cjs` — data integrity, translations, search (including punctuation such as `root-knot`, `(TR4)`, `f. sp.`), citations (every cited URL appears on the Sources page), record types, routes.
+- `node tests/check.cjs` — coverage audit decisions (see above), data integrity, translations, search (including punctuation such as `root-knot`, `(TR4)`, `f. sp.`), citations (every cited URL appears on the Sources page), record types, routes.
 - `node tests/update-test.cjs dist` and `node tests/release-test.cjs dist [old-build-dir ...]` — browser tests (Playwright + Chromium) for the update flow: staged releases, a file failing mid-update, pages pinned to the release they loaded from, an incomplete first install, and upgrades from older builds.
 - `node tests/ui-test.cjs dist` — browser checks for record navigation ("same sickness" links, malformed or unknown record links) and the list filter's punctuation handling.
 

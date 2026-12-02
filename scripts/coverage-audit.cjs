@@ -1,0 +1,135 @@
+// Coverage audit: compares the library with an external reference list of host–pathogen pairs.
+//
+//   node scripts/coverage-audit.cjs            write audit/COVERAGE.md and print a summary
+//   node scripts/coverage-audit.cjs --check    exit 1 if any field-host pair is neither covered nor reviewed (used by tests)
+//   node scripts/coverage-audit.cjs --init     add a "pending" decision for every pair that has none yet
+//
+// audit/reference.json  the baseline: pairs collected from reference checklists (EPPO Global Database host lists,
+//                       plus reviewed APS common-name spot-checks). It is a research queue, not evidence for the app:
+//                       anything added to the library still needs its own verified source and quote.
+// audit/decisions.json  reviewed outcomes for pairs the library does not cover:
+//                       {"<crop>|<pathogen key>": {"status": "pending"|"excluded", "reason": "...", "reviewed": "YYYY-MM-DD"}}
+//
+// Each pair is classed as
+//   covered   a record for this pathogen lists the crop
+//   partial   a record for the pathogen exists, but the crop is not linked to it
+//   missing   no record for this pathogen
+// and pairs that are not covered must carry a decision. Pairs whose only references are experimental, artificial or
+// doubtful host records are tracked as "not a field host" and need no decision.
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const ROOT = path.join(__dirname, '..');
+const AUDIT = path.join(ROOT, 'audit');
+const NON_FIELD = new Set(['Experimental', 'Artificial', 'Doubtful host']);
+// A record listed for a crop group also covers each crop in that group.
+const GROUP = { cucurbit: ['cucumber', 'watermelon', 'melon', 'pumpkin', 'bittergourd', 'bottlegourd', 'luffa', 'wintermelon'],
+  brassica: ['cabbage', 'bokchoy', 'mustard', 'kailan', 'cauliflower'], citrus: ['pomelo'] };
+const groupOf = c => Object.keys(GROUP).filter(g => GROUP[g].includes(c));
+
+function loadDB() {
+  const el = () => new Proxy(function () {}, { get: (t, k) => k === 'length' ? 0 : el(), apply: () => el() });
+  const ctx = { console, document: { querySelector: el, querySelectorAll: () => [], documentElement: {}, addEventListener() {} },
+    window: { addEventListener() {} }, navigator: {}, location: { hash: '' }, localStorage: { getItem() { return null }, setItem() {} } };
+  vm.createContext(ctx);
+  for (const f of ['data', 'tropical', 'malaysia', 'sickness', 'pathogens', 'enrich'])
+    vm.runInContext(fs.readFileSync(path.join(ROOT, 'dist', f + '.js'), 'utf8'), ctx);
+  return { DB: vm.runInContext('DB', ctx), CROPS: vm.runInContext('CROPS', ctx) };
+}
+
+const fold = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  .replace(/\b(f\. ?sp\.|pv\.|subsp\.|var\.)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+const STOP = new Set(['virus', 'disease', 'leaf', 'rot', 'spot', 'blight', 'wilt', 'of', 'the', 'and', 'root', 'fruit', 'stem', 'mosaic', 'canker']);
+
+// Text a record can be matched on: scientific names (its own and merged members') and English names.
+function recordText(d) {
+  const parts = [d.sci, d.name && d.name.en, ...(d.includes || []).flatMap(m => [m.sci, m.name && m.name.en]), ...(d.aliases || [])];
+  return ' ' + parts.map(fold).join(' | ') + ' ';
+}
+// A pathogen name matches when all of it appears as whole words. Single words (a genus) only match genus-level records.
+function matches(DB, names) {
+  const hits = new Map();
+  for (const n of names) {
+    const f = fold(n.replace(/\(.*?\)/g, ''));
+    if (!f || f.split(' ').length < 2 || f.split(' ').every(w => STOP.has(w))) continue;
+    for (const d of DB) if (recordText(d).includes(' ' + f + ' ')) hits.set(d.id, 'name');
+  }
+  for (const n of names) {          // genus-level records (e.g. "Colletotrichum spp.") cover their species
+    const g = fold(n).split(' ')[0];
+    if (!/^[a-z]{4,}$/.test(g) || STOP.has(g)) continue;
+    for (const d of DB) if (d.type === 'genus' && fold(d.sci).split(' ')[0] === g && !hits.has(d.id)) hits.set(d.id, 'genus');
+  }
+  return hits;
+}
+
+function audit() {
+  const { DB, CROPS } = loadDB();
+  const ref = JSON.parse(fs.readFileSync(path.join(AUDIT, 'reference.json'), 'utf8'));
+  const decFile = path.join(AUDIT, 'decisions.json');
+  const decisions = fs.existsSync(decFile) ? JSON.parse(fs.readFileSync(decFile, 'utf8')) : {};
+  const rows = [];
+  for (const p of ref.pairs) {
+    const key = p.crop + '|' + p.key;
+    const field = p.refs.some(r => !NON_FIELD.has(r.type));
+    const hits = matches(DB, p.names);
+    const recs = [...hits.keys()].map(id => DB.find(d => d.id === id));
+    const listed = recs.filter(d => d.crops.includes(p.crop) || groupOf(p.crop).some(g => d.crops.includes(g)));
+    const state = listed.length ? 'covered' : recs.length ? 'partial' : 'missing';
+    rows.push({ ...p, keyFull: key, field, state, records: (listed.length ? listed : recs).map(d => d.id), decision: decisions[key] || null });
+  }
+  const bad = Object.keys(CROPS).filter(c => c !== 'nursery' && c !== 'multiple' && !ref.crops[c]);
+  return { rows, decisions, decFile, ref, CROPS, missingCrops: bad };
+}
+
+function report({ rows, ref, CROPS }) {
+  const field = rows.filter(r => r.field);
+  const count = (xs, f) => xs.filter(f).length;
+  const L = [];
+  L.push('# Coverage audit', '',
+    `Generated by \`node scripts/coverage-audit.cjs\` from \`audit/reference.json\` (collected ${ref.collected}) and \`audit/decisions.json\`.`,
+    'The reference lists are a research queue: a listed pair is a lead to check, not evidence that the disease matters in Malaysia.', '',
+    '| | Pairs |', '|---|---|',
+    `| Field-host pairs in the reference | ${field.length} |`,
+    `| Covered (a record lists the crop) | ${count(field, r => r.state === 'covered')} |`,
+    `| Partial (record exists, crop not linked) | ${count(field, r => r.state === 'partial')} |`,
+    `| Missing (no record for the pathogen) | ${count(field, r => r.state === 'missing')} |`,
+    `| …of these, excluded with a reason | ${count(field, r => r.state !== 'covered' && r.decision && r.decision.status === 'excluded')} |`,
+    `| …of these, pending review | ${count(field, r => r.state !== 'covered' && (!r.decision || r.decision.status === 'pending'))} |`,
+    `| Not field hosts (experimental, artificial or doubtful records only) | ${rows.length - field.length} |`, '',
+    'No overall "percent complete" is given: the reference lists are not complete either, and EPPO concentrates on regulated pests.', '');
+  L.push('## By crop', '', '| Crop | Covered | Partial | Missing | Excluded | Pending |', '|---|---|---|---|---|---|');
+  for (const c of Object.keys(ref.crops)) {
+    const xs = field.filter(r => r.crop === c); if (!xs.length) continue;
+    const open = xs.filter(r => r.state !== 'covered');
+    L.push(`| ${CROPS[c] ? CROPS[c].en : c} | ${count(xs, r => r.state === 'covered')} | ${count(xs, r => r.state === 'partial')} | ${count(xs, r => r.state === 'missing')} | ${count(open, r => r.decision && r.decision.status === 'excluded')} | ${count(open, r => !r.decision || r.decision.status === 'pending')} |`);
+  }
+  const line = r => `| ${CROPS[r.crop] ? CROPS[r.crop].en : r.crop} | *${r.names[0]}* | ${r.records.join(', ') || '—'} | ${[...new Set(r.refs.map(x => x.source + (x.type ? ' (' + x.type + ')' : '')))].join('; ')} | ${r.decision ? r.decision.status + (r.decision.reason ? ': ' + r.decision.reason : '') : 'UNREVIEWED'} |`;
+  for (const [title, f] of [['Partial: the record exists but the crop is not linked', r => r.state === 'partial'], ['Missing: no record for the pathogen', r => r.state === 'missing']]) {
+    const xs = field.filter(f).sort((a, b) => (a.decision?.status || '').localeCompare(b.decision?.status || '') || a.crop.localeCompare(b.crop));
+    L.push('', '## ' + title, '', '| Crop | Pathogen | Record | Reference | Decision |', '|---|---|---|---|---|', ...xs.map(line));
+  }
+  return L.join('\n') + '\n';
+}
+
+if (require.main === module) {
+  const a = audit();
+  const open = a.rows.filter(r => r.field && r.state !== 'covered');
+  const untriaged = open.filter(r => !r.decision);
+  if (process.argv.includes('--init')) {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const r of untriaged) a.decisions[r.keyFull] = { status: 'pending', reason: '', reviewed: today };
+    const sorted = Object.fromEntries(Object.entries(a.decisions).sort(([x], [y]) => x.localeCompare(y)));
+    fs.writeFileSync(a.decFile, JSON.stringify(sorted, null, 1) + '\n');
+    console.log(`added ${untriaged.length} pending decision(s)`); process.exit(0);
+  }
+  if (process.argv.includes('--check')) {
+    if (a.missingCrops.length) console.log('crops with no reference list:', a.missingCrops.join(', '));
+    for (const r of untriaged) console.log('UNREVIEWED', r.keyFull, r.state, r.records.join(','));
+    // a decision for a pair that is now covered is stale but harmless; report it so it can be tidied
+    const stale = a.rows.filter(r => r.state === 'covered' && r.decision).map(r => r.keyFull);
+    if (stale.length) console.log('now covered (decision can be removed):', stale.join(', '));
+    process.exit(untriaged.length || a.missingCrops.length ? 1 : 0);
+  }
+  fs.writeFileSync(path.join(AUDIT, 'COVERAGE.md'), report(a));
+  const f = a.rows.filter(r => r.field);
+  console.log(`field pairs ${f.length}: covered ${f.filter(r => r.state === 'covered').length}, partial ${f.filter(r => r.state === 'partial').length}, missing ${f.filter(r => r.state === 'missing').length}; unreviewed ${untriaged.length}`);
+}
+module.exports = { audit, report };

@@ -133,4 +133,9 @@ const html=fs.readFileSync('dist/index.html','utf8'),sw=fs.readFileSync('dist/sw
 assert.ok(html.indexOf('data.js')<html.indexOf('tropical.js')&&html.indexOf('tropical.js')<html.indexOf('app.js'));
 assert.ok(sw.includes("'./tropical.js'"));
 for(const name of fs.readdirSync('dist'))if(fs.statSync('dist/'+name).isFile())assert.equal(fs.readFileSync(name).equals(fs.readFileSync('dist/'+name)),true,`Pages mirror differs: ${name}`);
-console.log('PASS: catalogue integrity, all three language dictionaries, search and filters, five page renders, library-first lookup by name and sickness type, one entry per pathogen with sourced crop lists, plant-part filter, typo-tolerant search, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');
+// Coverage audit: every reference host–pathogen pair is covered, or has a reviewed decision (pending or excluded).
+{const {audit}=require('../scripts/coverage-audit.cjs');const a=audit();const open=a.rows.filter(r=>r.field&&r.state!=='covered'&&!r.decision);
+ assert.deepEqual(open.map(r=>r.keyFull),[],'reference pairs with no decision: run node scripts/coverage-audit.cjs --init, then review');
+ assert.deepEqual(a.missingCrops,[],'crops with no reference list');
+ for(const [k,d] of Object.entries(a.decisions)){assert.ok(['pending','excluded'].includes(d.status),k);if(d.status==='excluded')assert.ok(d.reason&&d.reason.length>8,'excluded without a reason: '+k)}}
+console.log('PASS: coverage audit, catalogue integrity, all three language dictionaries, search and filters, five page renders, library-first lookup by name and sickness type, one entry per pathogen with sourced crop lists, plant-part filter, typo-tolerant search, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');
