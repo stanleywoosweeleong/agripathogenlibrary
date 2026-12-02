@@ -305,6 +305,6 @@ const LOOKALIKES=[
 ];
 for(const e of ENRICH){const d=DB.find(x=>x.id===resolveId(e.id));if(!d)continue;
  if(e.recognise){d.recognise=e.recognise;d.tellApart=e.tellApart;d.recogniseSources=e.sources;}
- if(e.malaysia)d.malaysia=e.malaysia;
+ if(e.malaysia){if(e.id!==d.id&&d.malaysia)(d.malaysiaAll||(d.malaysiaAll=[])).push({...e.malaysia,record:e.id});else d.malaysia=e.malaysia}  // a merged record's report is kept beside the entry's own
  for(const h of e.hostAdditions||[]){if(!d.crops.includes(h.crop))d.crops.splice(d.crops.includes('multiple')?d.crops.length-1:d.crops.length,0,h.crop);(d.hostSources||(d.hostSources=[])).push({record:d.id,...h});}
  if(e.localNames)d.localNames=e.localNames;}

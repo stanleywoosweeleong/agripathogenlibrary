@@ -31,7 +31,8 @@ assert.ok(check("DB.find(d=>d.id==='downy').symptoms.includes('mildew')"));
 for(const [term,id] of [['karah','blast'],['稻瘟','blast'],['Sclerotium rolfsii','multiple-southern-blight'],['erwinia','papaya-dieback'],['layu bakteria','bacterial-wilt']]){check(`q=${JSON.stringify(term)};sickness=''`);assert.ok(check(`filterRecords().some(d=>d.id==='${id}')`),term)}
 const ranked=JSON.parse(check("q='rot';JSON.stringify(filterRecords().map(d=>(nameText(d).includes(' rot')?0:nameText(d).includes('rot')?5:10)+rankCause(d)))"));assert.deepEqual(ranked,[...ranked].sort((a,b)=>a-b));
 assert.equal(check("q='coffee leaf rust';filterRecords()[0].id"),'coffee-leaf-rust','exact name matches rank first');
-assert.equal(check("isGroupEntry(DB.find(d=>d.id==='chilli-anthracnose'))"),true);assert.equal(check("isGroupEntry(DB.find(d=>d.id==='legume-bcmv'))"),false);
+assert.ok(check("DB.every(d=>['species','species-complex','genus','disease-complex'].includes(d.type))"),'every record has an explicit type');
+assert.equal(check("DB.find(d=>d.id==='chilli-anthracnose').type"),'genus');assert.equal(check("DB.find(d=>d.id==='fusarium').type"),'species-complex');assert.equal(check("DB.find(d=>d.id==='banana-crown-rot').type"),'disease-complex');assert.equal(check("isGroupEntry(DB.find(d=>d.id==='legume-bcmv'))"),false);
 check("route='library';shell()");assert.ok(!element('#topbar').innerHTML.includes('id="install"'),'no install button');
 check("recent=[];lang='en';openDetail('fusarium');openDetail('pythium');openDetail('fusarium')");assert.equal(check("recent.join(',')"),'fusarium,pythium','recently viewed: newest first, no repeats');
 check("route='library';part='';sickness='';q='';shell()");assert.ok(element('#main').innerHTML.includes('class="recent-chip" data-detail="fusarium"'),'home shows recently viewed');check("recent=[]");
@@ -42,8 +43,15 @@ for(const [term,id] of [['root-knot','root-knot'],['root knot','root-knot'],['(T
 check("q='en'");assert.ok(check('filterRecords().length')<40,'short terms match word starts, not every record');check("q=''");
 // Every source URL stored anywhere in the evidence is listed on the Sources page.
 assert.equal(check(`(()=>{const all=new Set();const walk=v=>{if(!v||typeof v!=='object')return;if(Array.isArray(v)){if(v.length===2&&typeof v[1]==='string'&&/^https?:/.test(v[1]))all.add(v[1]);v.forEach(walk);return}if(typeof v.url==='string')all.add(v.url);Object.values(v).forEach(walk)};[DB,LOOKALIKES,PLAYBOOKS,SOURCES,METHODS].forEach(walk);const have=new Set(allCitations().map(c=>c.url));return [...all].filter(u=>!have.has(u)).length})()`),0,'Sources page lists every cited URL');
+// Records have their own address; old ids resolve through ALIASES.
+check("location.hash='#pathogen/tr4';syncRoute()");assert.equal(check("detail.kind+':'+detail.id"),'pathogen:fusarium');
+check("location.hash='#look/lookalike-thrips';syncRoute()");assert.equal(check("detail.id"),'lookalike-thrips');
+check("location.hash='#pathogen/no-such-thing';syncRoute()");assert.equal(check("detail"),null);check("location.hash='';syncRoute()");
+// Merging keeps every member's evidence, tagged with its record.
+assert.ok(check("DB.filter(d=>d.malaysiaAll).every(d=>d.malaysiaAll.every(r=>r.record&&r.url))"),'merged Malaysian evidence keeps its record');
+assert.ok(check("DB.some(d=>myReports(d).length>1)"),'a merged entry shows every Malaysian report it was given');
 for(const term of ['tr4','panama','tropical race 4'])assert.equal(check(`q='${term}';filterRecords()[0].id`),'fusarium',`merged entries stay findable: ${term}`);
-check("q='zzqq-not-real';shell()");assert.ok(element('#main').innerHTML.includes('id="cards"'));check("updateCards()");assert.ok(element('#cards').innerHTML.includes('may not be a real disease name'));
+check("q='zzqq-not-real';shell()");assert.ok(element('#main').innerHTML.includes('id="cards"'));check("updateCards()");assert.ok(element('#cards').innerHTML.includes('No match in this edition')&&!element('#cards').innerHTML.includes('real disease'));
 check("q='';sickness=''");
 // Handling guides: every pathogen type has works / does-not-work / confirm points, each cited with a quote, in all three languages.
 assert.equal(check("GROUP_ORDER.filter(g=>DB.some(d=>d.group===g)).every(g=>['works','doesNot','confirm'].every(k=>PLAYBOOKS[g]?.[k]?.length>0))"),true);

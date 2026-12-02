@@ -109,3 +109,10 @@ Notes stay in the current browser. They do not synchronize across devices, and c
 ## Settings and first launch
 
 On the very first launch (no saved language) a full-screen picker asks for 中文 / English / Bahasa Melayu; the choice is remembered on the device. The Settings cog (bottom bar on phones, sidebar on desktop) changes language, appearance (light, dark, or follow the phone; light is the default for daylight use) and text size (standard, large, extra large). All three are saved in this browser only.
+
+## Tests
+
+- `node tests/check.cjs` — data integrity, translations, search (including punctuation such as `root-knot`, `(TR4)`, `f. sp.`), citations (every cited URL appears on the Sources page), record types, routes.
+- `node tests/update-test.cjs dist` and `node tests/release-test.cjs dist [old-build-dir ...]` — browser tests (Playwright + Chromium) for the update flow: staged releases, a file failing mid-update, an incomplete first install, and upgrades from older builds.
+
+Each pathogen has its own address, e.g. `#pathogen/fusarium` (old ids such as `#pathogen/tr4` resolve to the merged entry), and look-alikes use `#look/<id>`.
