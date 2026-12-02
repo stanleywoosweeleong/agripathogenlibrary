@@ -10,6 +10,7 @@ const MERGES=[
   note:{text:L('Each crop is attacked by its own strain (forma specialis). Fusarium wilt does not spread from one crop to unrelated crops, but those crops can have their own strain.','每种作物受其专属菌株（专化型）侵染。枯萎病菌不会从一种作物传到不相关的作物，但这些作物可能有各自的菌株。','Setiap tanaman diserang oleh strain tersendiri (forma specialis). Layu Fusarium tidak merebak dari satu tanaman ke tanaman yang tidak berkaitan, tetapi tanaman itu mungkin mempunyai strain sendiri.'),
    source:{label:'UC IPM · Fusarium wilt',url:'https://ipm.ucanr.edu/home-and-landscape/fusarium-wilt/',quote:'Fusarium has many special forms (called forma specialis, or f. sp.) or subspecies, each specific to certain plant hosts. Fusarium does not spread from one host to infect plants in other genera.'}}},
  {id:'verticillium',members:['eggplant-verticillium'],name:L('Verticillium wilt (Verticillium dahliae)','黄萎病（大丽轮枝菌）','Layu Verticillium (Verticillium dahliae)')},
+ {id:'rhizoctonia',members:['durian-rhizoctonia'],name:L('Rhizoctonia rot, sheath and leaf blight','丝核菌根腐、纹枯与叶枯病','Reput Rhizoctonia, hawar seludang dan hawar daun')},
  {id:'cucurbit-gummy-stem',members:['watermelon-gummy-stem-blight'],name:L('Gummy stem blight','蔓枯病','Hawar batang bergetah')},
  {id:'multiple-lasiodiplodia',members:['mango-stem-end-rot','waxapple-fruit-rot'],name:L('Lasiodiplodia dieback, stem-end & fruit rot','可可毛色二孢枯梢、蒂腐与果腐病','Mati rosot, reput hujung tangkai & reput buah Lasiodiplodia')}
 ];
@@ -29,7 +30,7 @@ for(const m of MERGES){
   // Keep every merged record's evidence, tagged with the original record and its crops (first one stays the headline).
   malaysia:all.map(d=>d.malaysia).find(Boolean)||null,malaysiaAll:all.filter(d=>d.malaysia).map(d=>({...d.malaysia,record:d.id,crops:ownCrops(d)})),
   hostSources:all.flatMap(d=>d.hostSources||[]),
-  provenance:all.map(d=>d.provenance).find(Boolean),provenanceAll:all.filter(d=>d.provenance).map(d=>({...d.provenance,record:d.id,crops:ownCrops(d)})),entryNote:m.note||null,includes:members.map(d=>({name:d.name,sci:d.sci})),ownSources:all.flatMap(d=>ownCrops(d).map(c=>[c,d.source]))});
+  provenance:all.map(d=>d.provenance).find(Boolean),provenanceAll:all.filter(d=>d.provenance).map(d=>({...d.provenance,record:d.id,crops:ownCrops(d)})),entryNote:m.note||null,includes:members.map(d=>({name:d.name,sci:d.sci})),memberCrops:Object.fromEntries(members.map(d=>[d.id,ownCrops(d)])),ownSources:all.flatMap(d=>ownCrops(d).map(c=>[c,d.source]))});
  for(const d of members){ALIASES[d.id]=primary.id;DB.splice(DB.indexOf(d),1);}
 }
 const resolveId=id=>ALIASES[id]||id;

@@ -59,6 +59,8 @@ check("lang='en';recTab='do';$('#detail').dataset.id='';openDetail('fusarium')")
 // A crop word the pathogen is not yet recorded on does not hide the pathogen; the gap is reported.
 check("q='kangkung pythium'");assert.equal(check("filterRecords()[0].id"),'pythium');assert.deepEqual(JSON.parse(check("JSON.stringify(cropGap)")),['kangkung']);
 check("q='durian anthracnose'");assert.equal(check("filterRecords()[0].id+'|'+cropGap.length"),'anthracnose|0');check("q='durian zzzz'");assert.equal(check("filterRecords().length"),0);check("q=''");
+// Durian is a sourced host of Rhizoctonia solani, with its own guidance, recognition notes and Malaysian report.
+assert.ok(check("(()=>{const d=DB.find(x=>x.id==='rhizoctonia');return d.crops.includes('durian')&&d.notes.some(n=>n.crops.includes('durian'))&&(d.recogniseExtra||[]).some(x=>x.record==='durian-rhizoctonia')&&myReports(d).some(r=>/durian/i.test(r.label))&&resolveId('durian-rhizoctonia')==='rhizoctonia'&&!!d.recognise})()"),'durian Rhizoctonia merged without losing the general notes');
 for(const term of ['tr4','panama','tropical race 4'])assert.equal(check(`q='${term}';filterRecords()[0].id`),'fusarium',`merged entries stay findable: ${term}`);
 check("q='zzqq-not-real';shell()");assert.ok(element('#main').innerHTML.includes('id="cards"'));check("updateCards()");assert.ok(element('#cards').innerHTML.includes('No match in this edition')&&!element('#cards').innerHTML.includes('real disease'));
 check("q='';sickness=''");
