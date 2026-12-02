@@ -173,3 +173,21 @@ footer{color:#3e4d47}
 .choice.sick small{font-size:14px}
 .callout.amber{color:#5a3c12}
 h1,dialog h1{font-weight:700;color:#14251e}
+
+/* ---- Finding things fast: sticky title + filter, sticky group headings, A–Z, top button, recently viewed ---- */
+:root{--hdr:60px;--head:0px}
+.sticky-head{position:sticky;top:var(--hdr);z-index:6;background:var(--bg);margin:0 -12px;padding:6px 12px 8px;box-shadow:0 1px 0 var(--line)}
+.sticky-head .page-head{margin:0}
+.list-filter{width:100%;margin-top:6px;padding:9px 12px;font-size:16px;border:1px solid #b9c7c0;border-radius:10px;background:#fff;color:var(--ink)}
+.list-filter::placeholder{color:#5c6b65;opacity:1}
+details.group-block[open]>summary{position:sticky;top:calc(var(--hdr) + var(--head));z-index:4;background:#fff;margin:0 -10px;padding:9px 10px;box-shadow:0 1px 0 var(--line)}
+.row{scroll-margin-top:calc(var(--hdr) + var(--head) + 56px)}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}
+.az button{min-width:34px;height:34px;padding:0;border-radius:8px;font-weight:700;font-size:14px;color:#14251e;background:#f1f5f2}
+#toTop{position:fixed;right:14px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:25;width:46px;height:46px;border-radius:50%;border:0;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0003;padding:0}
+#toTop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#toTop[hidden]{display:none}
+@media(min-width:761px){#toTop{bottom:24px}.sticky-head{margin:0 -28px;padding:8px 28px 10px}}
+.recent{margin:4px 0 6px}.recent-head{display:flex;align-items:center;justify-content:space-between}.recent-head .section-title{margin:6px 0}
+.recent-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.recent-row::-webkit-scrollbar{display:none}
+.recent-chip{flex:none;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 12px;border-radius:20px;font-size:14px;font-weight:600;background:#fff;color:var(--ink)}

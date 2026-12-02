@@ -33,6 +33,10 @@ const ranked=JSON.parse(check("q='rot';JSON.stringify(filterRecords().map(d=>(na
 assert.equal(check("q='coffee leaf rust';filterRecords()[0].id"),'coffee-leaf-rust','exact name matches rank first');
 assert.equal(check("isGroupEntry(DB.find(d=>d.id==='chilli-anthracnose'))"),true);assert.equal(check("isGroupEntry(DB.find(d=>d.id==='legume-bcmv'))"),false);
 check("route='library';shell()");assert.ok(!element('#topbar').innerHTML.includes('id="install"'),'no install button');
+check("recent=[];lang='en';openDetail('fusarium');openDetail('pythium');openDetail('fusarium')");assert.equal(check("recent.join(',')"),'fusarium,pythium','recently viewed: newest first, no repeats');
+check("route='library';part='';sickness='';q='';shell()");assert.ok(element('#main').innerHTML.includes('class="recent-chip" data-detail="fusarium"'),'home shows recently viewed');check("recent=[]");
+check("part='leaf';sickness='spot';render()");{const h=element('#main').innerHTML;assert.ok(h.includes('id="listFilter"'),'long lists have a filter box');const fungi=h.split('id="g-fungus"')[1].split('</details>')[0];const names=[...fungi.matchAll(/<strong>([^<]+)<\/strong>/g)].map(m=>m[1]);assert.deepEqual(names,[...names].sort((a,b)=>a.localeCompare(b,'en')),'rows are A–Z within a group');assert.ok(fungi.includes('class="az"'),'big groups have a letter index')}
+check("part='';sickness=''");
 for(const term of ['tr4','panama','tropical race 4'])assert.equal(check(`q='${term}';filterRecords()[0].id`),'fusarium',`merged entries stay findable: ${term}`);
 check("q='zzqq-not-real';shell()");assert.ok(element('#main').innerHTML.includes('id="cards"'));check("updateCards()");assert.ok(element('#cards').innerHTML.includes('may not be a real disease name'));
 check("q='';sickness=''");
