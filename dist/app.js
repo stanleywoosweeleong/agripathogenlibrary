@@ -61,24 +61,32 @@ const HINT_SHORT={root:L('Starts in the roots','从根部开始','Bermula di aka
 const cropName=c=>esc(t(CROPS[c]));
 function cropLine(d,max=5){const cs=d.crops.filter(c=>c!=='multiple'),more=cs.length-max;return cs.slice(0,max).map(cropName).join(' · ')+(more>0?` · +${more}`:'')+(d.crops.includes('multiple')?` · ${t('manyPlants')}`:'')}
 const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-const searchText=d=>fold(JSON.stringify([d.sci,d.name,(d.includes||[]).map(m=>[m.name,m.sci]),(d.hostSources||[]).map(h=>h.label.split(' · ').slice(1).join(' ')),d.symptoms.map(s=>SYMPTOMS[s]),GROUPS[d.group],d.crops.map(c=>CROPS[c]),(d.localNames||[]).map(n=>n.name)]).replace(/[().,;/·-]/g,' '));
+// Search: the query and the searchable text are normalised the same way (accents, case, and all punctuation
+// become spaces), so "root-knot", "(TR4)", "f. sp. cubense" and "C. gloeosporioides" match like plain words.
+const words=s=>fold(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const termsOf=s=>words(s).split(' ').filter(Boolean);
+const flat=v=>v==null?[]:Array.isArray(v)?v.flatMap(flat):typeof v==='object'?Object.values(v).flatMap(flat):[String(v)];
+const textCache=new Map();
+const searchText=d=>{if(!textCache.has(d.id))textCache.set(d.id,' '+words(flat([d.sci,d.name,(d.includes||[]).map(m=>[m.name,m.sci]),(d.hostSources||[]).map(h=>h.label.split(' · ').slice(1).join(' ')),d.symptoms.map(s=>SYMPTOMS[s]),GROUPS[d.group],d.crops.map(c=>CROPS[c]),(d.localNames||[]).map(n=>n.name)]).join(' '))+' ');return textCache.get(d.id)};
+// One- and two-letter pieces (C., f. sp., pv.) must start a word; longer pieces may sit inside a word; Chinese matches anywhere.
+const hasTerm=(text,term)=>/[㐀-鿿]/.test(term)||term.length>2?text.includes(term):text.includes(' '+term);
 const rankCause=d=>(d.review==='summary'?0:2)+(d.malaysia?0:1);
 const byRank=(a,b)=>rankCause(a)-rankCause(b)||t(a.name).localeCompare(t(b.name),lang);
 // Typo-tolerant fallback: names heard by voice or from chatbots are often misspelt.
 function editDistance(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?0:j}for(let i=1;i<=a.length;i++){let best=max+1;for(let j=1;j<=b.length;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);best=Math.min(best,d[i][j])}if(best>max)return max+1}return d[a.length][b.length]}
-const tokenCache=new Map();const tokens=d=>{if(!tokenCache.has(d.id))tokenCache.set(d.id,[...new Set(searchText(d).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2))]);return tokenCache.get(d.id)};
-const near=(term,d)=>{if(term.length<4)return searchText(d).includes(term);const max=term.length>=8?2:1;return searchText(d).includes(term)||tokens(d).some(w=>editDistance(term,w.slice(0,term.length+max),max)<=max||editDistance(term,w,max)<=max)};
+const tokenCache=new Map();const tokens=d=>{if(!tokenCache.has(d.id))tokenCache.set(d.id,[...new Set(searchText(d).split(' ').filter(w=>w.length>2))]);return tokenCache.get(d.id)};
+const near=(term,d)=>{if(term.length<4)return hasTerm(searchText(d),term);const max=term.length>=8?2:1;return hasTerm(searchText(d),term)||tokens(d).some(w=>editDistance(term,w.slice(0,term.length+max),max)<=max||editDistance(term,w,max)<=max)};
 let fuzzyUsed=false;
-function filterRecords(){const terms=fold(q).trim().split(/\s+/).filter(Boolean);const base=d=>(!group||d.group===group)&&(!review||d.review===review);
- let r=DB.filter(d=>base(d)&&terms.every(x=>searchText(d).includes(x)));fuzzyUsed=false;
+function filterRecords(){const terms=termsOf(q);const base=d=>(!group||d.group===group)&&(!review||d.review===review);
+ let r=DB.filter(d=>base(d)&&terms.every(x=>hasTerm(searchText(d),x)));fuzzyUsed=false;
  if(!r.length&&terms.length){r=DB.filter(d=>base(d)&&terms.every(x=>near(x,d)));fuzzyUsed=r.length>0}
  if(!terms.length)return r.sort(byRank);
  // Rank name matches first: the whole phrase in a name, then every word in a name, then matches elsewhere in the text.
- const phrase=terms.join(' '),tier=d=>{const n=nameText(d);return n.includes(phrase)?0:terms.every(x=>n.includes(x))?1:2};
+ const phrase=' '+terms.join(' '),tier=d=>{const n=nameText(d);return n.includes(phrase)?0:terms.every(x=>hasTerm(n,x))?1:2};
  return r.sort((a,b)=>tier(a)-tier(b)||byRank(a,b))}
 // Umbrella entries (genus, species complex, disease complex) are labelled so they are not read as one exact pathogen.
 const isGroupEntry=d=>/spp\b|species complex|\band other\b|\band related\b|complex/i.test(d.sci||'');
-const nameCache=new Map();const nameText=d=>{if(!nameCache.has(d.id))nameCache.set(d.id,fold([d.name.en,d.name.zh,d.name.ms,d.sci||'',...(d.localNames||[]).map(n=>n.name),...(d.includes||[]).flatMap(m=>[m.name.en,m.name.zh,m.name.ms,m.sci])].join(' | ')));return nameCache.get(d.id)};
+const nameCache=new Map();const nameText=d=>{if(!nameCache.has(d.id))nameCache.set(d.id,' '+words([d.name.en,d.name.zh,d.name.ms,d.sci||'',...(d.localNames||[]).map(n=>n.name),...(d.includes||[]).flatMap(m=>[m.name.en,m.name.zh,m.name.ms,m.sci])].join(' | '))+' ');return nameCache.get(d.id)};
 let sickness='';
 function playbook(g,open=false){const p=PLAYBOOKS[g];if(!p)return '';const list=(k,cls)=>p[k]?.length?`<h4>${t(k==='works'?'pbWorks':k==='doesNot'?'pbNot':'pbConfirm')}</h4><ul class="${cls}">${p[k].map(b=>`<li>${esc(t(b))}${[...new Map(b.sources.map(s=>[s.url,s])).values()].map(s=>` <span class="cite">[${esc(s.label.split(' · ')[0])}]</span>`).join('')}</li>`).join('')}</ul>`:'';return `<details class="playbook" ${open?'open':''}><summary>${t('pbTitle')} · ${t(GROUPS[g])}</summary>${list('works','pb-works')}${list('doesNot','pb-not')}${list('confirm','pb-confirm')}</details>`}
 // Tap-the-plant entry (same line-drawing style as the DurianIPM app): part → what it looks like → pathogens.
@@ -133,9 +141,11 @@ function methodsPage(){if(guide)return guidePage(guide);
 function guidePage(g){const ds=DB.filter(d=>d.group===g).sort(byName);return `<div class="sticky-head"><div class="page-head"><button class="back" data-route="methods" aria-label="${esc(t('methods'))}">‹</button><h2><span class="badge ${g}">${t(GROUPS[g])}</span></h2></div></div>${playbook(g,true)}<details class="group-block" data-open="false"><summary>${t('pathogensOfType')}<span class="count">${ds.length}</span></summary>${ds.length>8?filterBox():''}${letterIndex(ds,g)}<div class="rows">${ds.map(row).join('')}</div></details>`}
 function today(){return new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 // Every source the app credits, listed once. Plain text: the app credits sources but does not send growers to other sites.
-function allCitations(){const m=new Map();const add=(label,url)=>{if(url&&!m.has(url))m.set(url,{label,url})};
- Object.values(SOURCES).forEach(([l,u])=>add(l,u));DB.forEach(d=>{if(d.malaysia)add(d.malaysia.label,d.malaysia.url);(d.hostSources||[]).forEach(h=>add(h.label,h.url));if(d.entryNote)add(d.entryNote.source.label,d.entryNote.source.url)});
- Object.values(PLAYBOOKS).forEach(p=>Object.values(p).flat().forEach(b=>b.sources.forEach(x=>add(x.label,x.url))));
+function allCitations(){const m=new Map();const add=(label,url)=>{if(typeof url==='string'&&/^https?:/.test(url)&&!m.has(url))m.set(url,{label:typeof label==='string'&&label?label:url,url})};
+ // One collector for every evidence field (records, guidance notes, Malaysian reports, hosts, recognition notes,
+ // local names, handling guides, look-alikes, method cards), so a new kind of source can never be left off this page.
+ const walk=v=>{if(!v||typeof v!=='object')return;if(Array.isArray(v)){if(v.length===2&&typeof v[0]==='string')add(v[0],v[1]);v.forEach(walk);return}if(v.url)add(v.label,v.url);Object.values(v).forEach(walk)};
+ [SOURCES,DB,PLAYBOOKS,typeof LOOKALIKES==='undefined'?[]:LOOKALIKES,METHODS].forEach(walk);
  return [...m.values()].sort((a,b)=>a.label.localeCompare(b.label))}
 function sourcesPage(){return heading('sources','coverageIntro')+`<div class="two-col"><section class="panel"><h2>${t('coverage')}</h2><p>${t('coverageBody')}</p><ul><li>${COVERAGE().records} ${t('records')}</li><li>${COVERAGE().summaries} ${t('guides')}</li></ul></section><section class="panel"><h2>${t('reviewNeeded')}</h2><p>${t('reviewBody')}</p></section></div><div class="callout">${t('sourceScope')}</div><section class="panel"><h2>${t('citations')} · ${allCitations().length}</h2><p class="small muted">${t('citationsNote')}</p><ol class="citations">${allCitations().map(c=>`<li><strong>${esc(c.label)}</strong><br><span class="cite-url">${esc(c.url)}</span></li>`).join('')}</ol><p class="small muted">${t('date')}</p></section>`}
 // Sticky title bar and open group headings sit just under the header; measure both after each render.
@@ -147,7 +157,7 @@ function noteBlock(n,several){const src=SOURCES[n.source];return `<section class
 const LOOK_KINDS={insect:L('Insect damage','虫害','Kerosakan serangga'),mite:L('Mite damage','螨害','Kerosakan hama'),nutrient:L('Nutrient problem','营养问题','Masalah nutrien'),water:L('Water problem','水分问题','Masalah air'),sun:L('Sun or heat damage','日灼或热害','Kerosakan matahari atau haba'),chemical:L('Chemical damage','药害','Kerosakan bahan kimia'),other:L('Growing problem','栽培问题','Masalah penanaman')};
 const LANG_NAMES={ms:'Bahasa Melayu',zh:'中文',hokkien:'Hokkien',cantonese:'Cantonese / 粤语','en-local':'English (local)'};
 const credits=srcs=>{const names=[...new Set((srcs||[]).map(s=>s.label))];return names.length?`<p class="small muted">${t('sourceLbl')}: ${names.map(esc).join('; ')}</p>`:''};
-const lookFor=({sickness:sk,part:pt,query})=>(typeof LOOKALIKES==='undefined'?[]:LOOKALIKES).filter(l=>(!sk||l.symptoms.includes(sk))&&(!pt||l.shows.includes(pt))&&(!query||fold(query).trim().split(/\s+/).every(x=>fold(JSON.stringify([l.name,l.signs,LOOK_KINDS[l.kind]])).includes(x))));
+const lookFor=({sickness:sk,part:pt,query})=>(typeof LOOKALIKES==='undefined'?[]:LOOKALIKES).filter(l=>(!sk||l.symptoms.includes(sk))&&(!pt||l.shows.includes(pt))&&(!query||termsOf(query).every(x=>hasTerm(' '+words(flat([l.name,l.signs,LOOK_KINDS[l.kind]]).join(' '))+' ',x))));
 function openLook(id){const l=LOOKALIKES.find(x=>x.id===id);if(!l)return;const dialog=$('#detail');dialog.innerHTML=`<div class="dialog-top"><span class="badge look">${t('notDisease')} · ${esc(t(LOOK_KINDS[l.kind]))}</span><button id="close" aria-label="${esc(t('close'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><h1>${esc(t(l.name))}</h1>${l.crops.filter(c=>c!=='multiple').length?`<p class="small muted">${l.crops.filter(c=>c!=='multiple').map(cropName).join(' · ')}</p>`:''}<h3>${t('signs')}</h3><p>${esc(t(l.signs))}</p><h3>${t('tellApartH')}</h3><p>${esc(t(l.tellApart))}</p><h3>${t('whatToDo')}</h3><p>${esc(t(l.action))}</p>${credits(l.sources)}<div class="actions"><button id="print">${t('print')}</button></div>`;dialog.dataset.id='';if(!dialog.open)dialog.showModal()}
 function recogniseBlock(d){const names=(d.localNames||[]);return `${names.length?`<p class="also-called"><strong>${t('alsoCalled')}:</strong> ${names.map(n=>`${esc(n.name)} <span class="small muted">(${esc(LANG_NAMES[n.lang]||n.lang)})</span>`).join(' · ')}</p>`:''}${d.recognise?`<section class="recognise"><h3>${t('recogniseH')}</h3><p>${esc(t(d.recognise))}</p><h4>${t('tellApartH')}</h4><p>${esc(t(d.tellApart))}</p>${credits(d.recogniseSources)}</section>`:''}`}
 function whereBlock(d){if(!d.attacks)return '';const names=ps=>ps.map(p=>esc(t(PLANT_PARTS[p]))).join(' · ');return `<section class="where"><h3>${t('whereLook')}</h3><p><strong>${t('attacksLbl')}:</strong> ${names(d.attacks)}<br><strong>${t('showsLbl')}:</strong> ${names(d.shows)}</p>${partHints(d).map(h=>`<div class="callout amber">${esc(t(PART_HINTS[h]))}</div>`).join('')}</section>`}
@@ -168,7 +178,9 @@ window.addEventListener('hashchange',()=>{if($('#detail').open)$('#detail').clos
 // (on launch, whenever the app comes back on screen, and every 30 minutes) and offers a Refresh if anything changed.
 if('serviceWorker'in navigator&&location.protocol!=='file:'){
  const askForUpdate=()=>{if(navigator.onLine===false)return;navigator.serviceWorker.ready.then(reg=>{if(reg.active)reg.active.postMessage('check')}).catch(()=>{})};
- navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='updated'){const u=$('#update');if(u)u.hidden=false}});
- navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>{askForUpdate();return navigator.serviceWorker.ready}).then(()=>{swReady=true;const c=$('#connection');if(c)c.textContent=t(navigator.onLine?'offlineReady':'offline')}).catch(()=>{});
+ const showStatus=ok=>{swReady=!!ok;const c=$('#connection');if(c)c.textContent=t(!navigator.onLine?'offline':swReady?'offlineReady':'online')};
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='updated'){const u=$('#update');if(u)u.hidden=false}else if(e.data?.type==='status')showStatus(e.data.complete)});
+ // "Offline library ready" only when the worker confirms every app file of one release is saved.
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(reg=>{const ch=new MessageChannel();ch.port1.onmessage=e=>showStatus(e.data?.complete);reg.active?.postMessage('status',[ch.port2]);askForUpdate()}).catch(()=>{});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')askForUpdate()});
  setInterval(askForUpdate,30*60*1000);}
