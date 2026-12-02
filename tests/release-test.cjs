@@ -30,6 +30,16 @@ const marker=p=>p.evaluate(()=>[window.__appMark||0,window.__dataMark||0]);
  ok('Refresh: new app.js and new data.js together',JSON.stringify(await marker(p))==='[2,2]');
  ok('one release cache kept',(await p.evaluate(async()=>(await caches.keys()).filter(k=>/^fieldwise-r/.test(k)).length))===1);
  await c.setOffline(true);await p.reload().catch(()=>{});await settle(600);ok('offline: app loads',(await p.$$('.part-tile')).length>0);await c.close();
+ // 1b. A page stays on the release it loaded from, even if a new release becomes current while it is open.
+ serve(NEW);[c,p]=await page(b);await p.goto(U());await p.waitForFunction(()=>navigator.serviceWorker.controller);await settle(1200);
+ edit('data.js',s=>s+'\nwindow.__dataMark=3;');await check(p);await p.waitForSelector('#update:not([hidden])',{timeout:8000}).catch(()=>{});
+ ok('open page keeps its own release after a switch',(await p.evaluate(()=>fetch('./data.js').then(r=>r.text()).then(t=>t.includes('__dataMark=3'))))===false);
+ const p2=await c.newPage();await p2.goto(U());await settle(800);
+ ok('a newly opened page gets the new release',await p2.evaluate(()=>fetch('./data.js').then(r=>r.text()).then(t=>t.includes('__dataMark=3'))));
+ ok('old release kept while a page still uses it',(await p2.evaluate(async()=>(await caches.keys()).filter(k=>/^fieldwise-r/.test(k)).length))===2);
+ await p.close();await check(p2);await settle(1500);
+ ok('old release removed once its page is closed',(await p2.evaluate(async()=>(await caches.keys()).filter(k=>/^fieldwise-r/.test(k)).length))===1);
+ await c.close();
  // 2. First install with a missing file: no worker takes over, and offline-ready is not claimed.
  serve(NEW);fail=new Set(['/enrich.js']);[c,p]=await page(b);await p.goto(U());await settle(3000);
  ok('incomplete first install: offline-ready not shown',!(await p.evaluate(()=>/ready/i.test(document.querySelector('#connection')?.textContent||''))));

@@ -18,6 +18,33 @@ const SHELL = [INDEX, './style.css', './data.js', './tropical.js', './malaysia.j
 
 let current = null;   // name of the current release cache (memoised)
 
+/* Each page stays on the release it was loaded from: a page that opened on release 1 keeps getting release 1
+   files even if release 2 becomes current while it is still loading. Bindings are kept in memory and in the
+   META cache (the browser may restart this worker at any time). */
+const bound = new Map();
+const bindKey = id => './__client/' + encodeURIComponent(id);
+async function bind(clientId, name) {
+  if (!clientId || !name) return;
+  bound.set(clientId, name);
+  await (await caches.open(META)).put(bindKey(clientId), new Response(name));
+}
+async function releaseFor(clientId) {
+  if (clientId) {
+    if (bound.has(clientId)) return bound.get(clientId);
+    const r = await (await caches.open(META)).match(bindKey(clientId));
+    if (r) { const name = await r.text(); if (await caches.has(name)) { bound.set(clientId, name); return name; } }
+    const name = await getCurrent();   // a page this worker has not seen yet: pin it to what it gets now
+    await bind(clientId, name);
+    return name;
+  }
+  return getCurrent();
+}
+// Pages that were open before this worker took over (e.g. the very first install) are pinned at take-over.
+async function bindOpenPages() {
+  const name = await getCurrent();
+  for (const c of await self.clients.matchAll({ type: 'window' })) if (!bound.has(c.id) && !(await (await caches.open(META)).match(bindKey(c.id)))) await bind(c.id, name);
+}
+
 async function getCurrent() {
   if (current) return current;
   const r = await (await caches.open(META)).match(POINTER);
@@ -85,7 +112,16 @@ async function stage() {
 // Delete this app's other caches (old releases, the legacy cache, old fieldwise-vNN caches). Cache Storage is
 // shared by every project page on <user>.github.io, so caches without our prefix belong to other apps and are kept.
 async function dropOldReleases() {
+  const live = new Set((await self.clients.matchAll({ includeUncontrolled: true })).map(c => c.id));
+  const meta = await caches.open(META);
   const keep = new Set([META, await getCurrent()]);
+  for (const req of await meta.keys()) {
+    const m = new URL(req.url).pathname.match(/__client\/(.+)$/);
+    if (!m) continue;
+    const id = decodeURIComponent(m[1]);
+    if (live.has(id)) keep.add(await (await meta.match(req)).text());
+    else { await meta.delete(req); bound.delete(id); }
+  }
   for (const k of await caches.keys()) if (k.startsWith(PREFIX) && !keep.has(k)) await caches.delete(k);
 }
 
@@ -97,7 +133,7 @@ const checkOnce = () => (queue = queue.catch(() => {}).then(stage));
 self.addEventListener('install', e => {
   e.waitUntil(checkOnce().then(r => { if (!r.ok) throw new Error('no complete release'); return self.skipWaiting(); }));
 });
-self.addEventListener('activate', e => { e.waitUntil(dropOldReleases().then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(dropOldReleases().then(() => self.clients.claim()).then(bindOpenPages)); });
 
 // Everything is served from the current release only; files it lacks come from the network and are not mixed in.
 self.addEventListener('fetch', e => {
@@ -107,7 +143,9 @@ self.addEventListener('fetch', e => {
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
   e.respondWith((async () => {
-    const name = await getCurrent();
+    let name;
+    if (req.mode === 'navigate') { name = await getCurrent(); e.waitUntil(bind(e.resultingClientId, name)); }
+    else name = await releaseFor(e.clientId);
     if (name) {
       const c = await caches.open(name);
       const hit = await c.match(req.mode === 'navigate' ? INDEX : req, { ignoreSearch: req.mode === 'navigate' });
@@ -120,6 +158,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('message', e => {
   if (e.data === 'check') {
     e.waitUntil(checkOnce().then(async r => {
+      await dropOldReleases();
       const list = await self.clients.matchAll({ type: 'window' });
       list.forEach(c => { c.postMessage({ type: 'status', complete: r.ok }); if (r.changed) c.postMessage('updated'); });
     }));
