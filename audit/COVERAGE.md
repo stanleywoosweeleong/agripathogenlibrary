@@ -7,6 +7,8 @@ The reference lists are a research queue: a listed pair is a lead to check, not 
 |---|---|
 | Field-host pairs in the reference | 1521 |
 | Covered (a record lists the crop) | 409 |
+| …with the disease described for that crop | 337 |
+| …linked by a host record only (no disease description yet) | 72 |
 | Partial (record exists, crop not linked) | 100 |
 | Missing (no record for the pathogen) | 1012 |
 | …of these, excluded with a reason | 13 |
@@ -21,73 +23,73 @@ No overall "percent complete" is given: the reference lists are not complete eit
 
 ## By crop
 
-| Crop | Covered | Partial | Missing | Excluded | Pending |
-|---|---|---|---|---|---|
-| Durian | 1 | 0 | 1 | 0 | 1 |
-| Tomato | 32 | 4 | 92 | 1 | 95 |
-| Chilli | 28 | 6 | 51 | 2 | 55 |
-| Rice | 13 | 2 | 30 | 1 | 31 |
-| Banana | 19 | 3 | 12 | 0 | 15 |
-| Citrus | 9 | 0 | 17 | 0 | 17 |
-| Papaya | 8 | 6 | 12 | 0 | 18 |
-| Potato | 24 | 5 | 101 | 1 | 105 |
-| Avocado | 3 | 0 | 14 | 0 | 14 |
-| Mango | 3 | 10 | 4 | 0 | 14 |
-| Guava | 2 | 0 | 8 | 0 | 8 |
-| Jackfruit | 0 | 0 | 3 | 0 | 3 |
-| Dragon fruit | 0 | 0 | 2 | 0 | 2 |
-| Pineapple | 6 | 3 | 6 | 1 | 8 |
-| Coconut | 2 | 0 | 18 | 0 | 18 |
-| Passion fruit | 1 | 3 | 9 | 3 | 9 |
-| Rambutan | 0 | 0 | 1 | 0 | 1 |
-| Longan | 1 | 0 | 1 | 0 | 1 |
-| Lychee | 0 | 0 | 1 | 0 | 1 |
-| Star fruit | 0 | 0 | 2 | 0 | 2 |
-| Soursop | 1 | 0 | 1 | 0 | 1 |
-| Sapodilla | 0 | 0 | 1 | 0 | 1 |
-| Wax apple | 1 | 0 | 3 | 0 | 3 |
-| Sugar apple | 0 | 2 | 3 | 0 | 5 |
-| Eggplant | 16 | 1 | 37 | 0 | 38 |
-| Okra | 7 | 3 | 8 | 0 | 11 |
-| Cucumber | 17 | 1 | 32 | 0 | 33 |
-| Watermelon | 16 | 0 | 25 | 0 | 25 |
-| Melon | 12 | 1 | 28 | 0 | 29 |
-| Pumpkin / squash | 15 | 1 | 30 | 0 | 31 |
-| Bitter gourd | 6 | 0 | 8 | 0 | 8 |
-| Bottle gourd | 5 | 1 | 11 | 0 | 12 |
-| Luffa | 8 | 1 | 10 | 0 | 11 |
-| Winter melon | 3 | 1 | 5 | 0 | 6 |
-| Yardlong bean | 1 | 0 | 2 | 0 | 2 |
-| Cowpea | 2 | 3 | 14 | 1 | 16 |
-| French / common bean | 15 | 2 | 35 | 0 | 37 |
-| Winged bean | 0 | 0 | 1 | 0 | 1 |
-| Cabbage | 5 | 3 | 13 | 0 | 16 |
-| Bok choy | 5 | 1 | 11 | 0 | 12 |
-| Mustard greens | 3 | 0 | 7 | 0 | 7 |
-| Chinese kale | 1 | 0 | 5 | 0 | 5 |
-| Leaf amaranth | 0 | 0 | 3 | 0 | 3 |
-| Water spinach | 3 | 0 | 2 | 0 | 2 |
-| Lettuce | 9 | 0 | 21 | 0 | 21 |
-| Onion | 3 | 5 | 20 | 0 | 25 |
-| Shallot | 3 | 2 | 9 | 0 | 11 |
-| Ginger | 3 | 0 | 3 | 0 | 3 |
-| Turmeric | 4 | 0 | 2 | 0 | 2 |
-| Taro | 5 | 4 | 5 | 0 | 9 |
-| Cassava | 4 | 1 | 16 | 0 | 17 |
-| Sweet potato | 10 | 2 | 17 | 0 | 19 |
-| Yam | 1 | 0 | 2 | 0 | 2 |
-| Sweet corn | 6 | 6 | 40 | 1 | 45 |
-| Sweet pepper / capsicum | 27 | 7 | 50 | 1 | 56 |
-| Cauliflower | 2 | 2 | 9 | 0 | 11 |
-| Carrot | 3 | 1 | 9 | 0 | 10 |
-| Lemongrass | 1 | 1 | 1 | 0 | 2 |
-| Pomelo | 11 | 0 | 22 | 0 | 22 |
-| Strawberry | 8 | 0 | 36 | 0 | 36 |
-| Black pepper | 1 | 0 | 0 | 0 | 0 |
-| Cocoa | 2 | 1 | 13 | 0 | 14 |
-| Oil palm | 2 | 0 | 9 | 0 | 9 |
-| Sugarcane | 9 | 2 | 28 | 1 | 29 |
-| Coffee | 1 | 3 | 20 | 0 | 23 |
+| Crop | Covered | …host link only | Partial | Missing | Excluded | Pending |
+|---|---|---|---|---|---|---|
+| Durian | 1 | 0 | 0 | 1 | 0 | 1 |
+| Tomato | 32 | 2 | 4 | 92 | 1 | 95 |
+| Chilli | 28 | 6 | 6 | 51 | 2 | 55 |
+| Rice | 13 | 0 | 2 | 30 | 1 | 31 |
+| Banana | 19 | 0 | 3 | 12 | 0 | 15 |
+| Citrus | 9 | 1 | 0 | 17 | 0 | 17 |
+| Papaya | 8 | 0 | 6 | 12 | 0 | 18 |
+| Potato | 24 | 4 | 5 | 101 | 1 | 105 |
+| Avocado | 3 | 0 | 0 | 14 | 0 | 14 |
+| Mango | 3 | 1 | 10 | 4 | 0 | 14 |
+| Guava | 2 | 2 | 0 | 8 | 0 | 8 |
+| Jackfruit | 0 | 0 | 0 | 3 | 0 | 3 |
+| Dragon fruit | 0 | 0 | 0 | 2 | 0 | 2 |
+| Pineapple | 6 | 0 | 3 | 6 | 1 | 8 |
+| Coconut | 2 | 1 | 0 | 18 | 0 | 18 |
+| Passion fruit | 1 | 1 | 3 | 9 | 3 | 9 |
+| Rambutan | 0 | 0 | 0 | 1 | 0 | 1 |
+| Longan | 1 | 0 | 0 | 1 | 0 | 1 |
+| Lychee | 0 | 0 | 0 | 1 | 0 | 1 |
+| Star fruit | 0 | 0 | 0 | 2 | 0 | 2 |
+| Soursop | 1 | 0 | 0 | 1 | 0 | 1 |
+| Sapodilla | 0 | 0 | 0 | 1 | 0 | 1 |
+| Wax apple | 1 | 1 | 0 | 3 | 0 | 3 |
+| Sugar apple | 0 | 0 | 2 | 3 | 0 | 5 |
+| Eggplant | 16 | 4 | 1 | 37 | 0 | 38 |
+| Okra | 7 | 1 | 3 | 8 | 0 | 11 |
+| Cucumber | 17 | 2 | 1 | 32 | 0 | 33 |
+| Watermelon | 16 | 6 | 0 | 25 | 0 | 25 |
+| Melon | 12 | 2 | 1 | 28 | 0 | 29 |
+| Pumpkin / squash | 15 | 2 | 1 | 30 | 0 | 31 |
+| Bitter gourd | 6 | 2 | 0 | 8 | 0 | 8 |
+| Bottle gourd | 5 | 1 | 1 | 11 | 0 | 12 |
+| Luffa | 8 | 3 | 1 | 10 | 0 | 11 |
+| Winter melon | 3 | 0 | 1 | 5 | 0 | 6 |
+| Yardlong bean | 1 | 1 | 0 | 2 | 0 | 2 |
+| Cowpea | 2 | 0 | 3 | 14 | 1 | 16 |
+| French / common bean | 15 | 5 | 2 | 35 | 0 | 37 |
+| Winged bean | 0 | 0 | 0 | 1 | 0 | 1 |
+| Cabbage | 5 | 1 | 3 | 13 | 0 | 16 |
+| Bok choy | 5 | 1 | 1 | 11 | 0 | 12 |
+| Mustard greens | 3 | 0 | 0 | 7 | 0 | 7 |
+| Chinese kale | 1 | 0 | 0 | 5 | 0 | 5 |
+| Leaf amaranth | 0 | 0 | 0 | 3 | 0 | 3 |
+| Water spinach | 3 | 1 | 0 | 2 | 0 | 2 |
+| Lettuce | 9 | 1 | 0 | 21 | 0 | 21 |
+| Onion | 3 | 1 | 5 | 20 | 0 | 25 |
+| Shallot | 3 | 1 | 2 | 9 | 0 | 11 |
+| Ginger | 3 | 0 | 0 | 3 | 0 | 3 |
+| Turmeric | 4 | 0 | 0 | 2 | 0 | 2 |
+| Taro | 5 | 3 | 4 | 5 | 0 | 9 |
+| Cassava | 4 | 3 | 1 | 16 | 0 | 17 |
+| Sweet potato | 10 | 3 | 2 | 17 | 0 | 19 |
+| Yam | 1 | 0 | 0 | 2 | 0 | 2 |
+| Sweet corn | 6 | 0 | 6 | 40 | 1 | 45 |
+| Sweet pepper / capsicum | 27 | 4 | 7 | 50 | 1 | 56 |
+| Cauliflower | 2 | 0 | 2 | 9 | 0 | 11 |
+| Carrot | 3 | 0 | 1 | 9 | 0 | 10 |
+| Lemongrass | 1 | 1 | 1 | 1 | 0 | 2 |
+| Pomelo | 11 | 1 | 0 | 22 | 0 | 22 |
+| Strawberry | 8 | 1 | 0 | 36 | 0 | 36 |
+| Black pepper | 1 | 0 | 0 | 0 | 0 | 0 |
+| Cocoa | 2 | 0 | 1 | 13 | 0 | 14 |
+| Oil palm | 2 | 1 | 0 | 9 | 0 | 9 |
+| Sugarcane | 9 | 1 | 2 | 28 | 1 | 29 |
+| Coffee | 1 | 0 | 3 | 20 | 0 | 23 |
 
 ## Partial: the record exists but the crop is not linked
 

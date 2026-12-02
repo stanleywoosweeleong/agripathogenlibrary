@@ -16,7 +16,7 @@ const el = () => new Proxy(function () {}, { get: (t, k) => k === 'length' ? 0 :
 const ctx = { console, document: { querySelector: el, querySelectorAll: () => [], documentElement: {}, addEventListener() {} },
   window: { addEventListener() {} }, navigator: {}, location: { hash: '' }, localStorage: { getItem() { return null }, setItem() {} } };
 vm.createContext(ctx);
-for (const f of ['data', 'tropical', 'malaysia', 'sickness', 'pathogens', 'enrich'])
+for (const f of ['data', 'tropical', 'malaysia', 'sickness', 'pathogens', 'enrich', 'oncrop'])
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'dist', f + '.js'), 'utf8'), ctx);
 const DB = vm.runInContext('DB', ctx);
 
