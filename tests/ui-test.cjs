@@ -9,7 +9,7 @@ let bad=0;const ok=(n,v)=>{console.log(v?'PASS':'FAIL',n);if(!v)bad++};const set
  let p=await page();
  // "Same sickness, different kind of pathogen" leaves the record for that sickness list and stays there.
  await p.goto(U+'#part/leaf');await settle(300);await p.evaluate(()=>{location.hash='pathogen/amaranth-white-rust'});await settle(300);
- await p.click('#detail [data-sick-open]');await settle(700);
+ await p.click('#detail [data-tab=rec]');await p.click('#detail [data-sick-open]');await settle(700);
  ok('other-kind link opens the sickness list',/^#sick\//.test(await p.evaluate(()=>location.hash)));
  ok('…and the record stays closed',!(await p.$eval('#detail',d=>d.open)));
  // Malformed and unknown record links fall back to the library with a note.

@@ -50,6 +50,12 @@ check("location.hash='#pathogen/no-such-thing';syncRoute()");assert.equal(check(
 // Merging keeps every member's evidence, tagged with its record.
 assert.ok(check("DB.filter(d=>d.malaysiaAll).every(d=>d.malaysiaAll.every(r=>r.record&&r.url))"),'merged Malaysian evidence keeps its record');
 assert.ok(check("DB.some(d=>myReports(d).length>1)"),'a merged entry shows every Malaysian report it was given');
+// Record pages are split into What to do / Recognise / Evidence, with a share button and a not-a-diagnosis note.
+check("lang='en';recTab='do';$('#detail').dataset.id='';openDetail('fusarium')");{const h=element('#detail').innerHTML;
+ assert.ok(['do','rec','ev'].every(k=>h.includes(`data-tab="${k}"`)&&h.includes(`data-panel="${k}"`)),'three record tabs');
+ const panel=k=>h.split(`data-panel="${k}"`)[1].split('</section>\n<section')[0];
+ assert.ok(panel('rec').includes(check("t(T.recogniseH)"))&&panel('ev').includes('UC IPM'),'recognition and sources sit in their tabs');
+ assert.ok(h.includes('id="share"')&&h.includes(check("t(T.notDiagnosis)").slice(0,20)),'share button and not-a-diagnosis note')}
 for(const term of ['tr4','panama','tropical race 4'])assert.equal(check(`q='${term}';filterRecords()[0].id`),'fusarium',`merged entries stay findable: ${term}`);
 check("q='zzqq-not-real';shell()");assert.ok(element('#main').innerHTML.includes('id="cards"'));check("updateCards()");assert.ok(element('#cards').innerHTML.includes('No match in this edition')&&!element('#cards').innerHTML.includes('real disease'));
 check("q='';sickness=''");

@@ -266,3 +266,18 @@ main,#detail>*:not(.dialog-top){zoom:var(--text-scale,1)}
 :root[data-mode=dark] .opt-row{color:var(--ink)}
 :root[data-mode=dark] .opt-lead,:root[data-mode=dark] .tick{color:#8fd6b9}
 :root[data-mode=dark] .opt-title,:root[data-mode=dark] .opt-note{color:#c9d6d0}
+
+/* record tabs */
+.rec-tabs{display:flex;gap:4px;margin:12px 0 4px;border-bottom:1px solid var(--line);position:sticky;top:-20px;background:#fff;z-index:2}
+.rec-tabs button{flex:1;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 4px 9px;font-weight:700;font-size:15px;color:#3e4d47}
+.rec-tabs button.on{color:var(--ink);border-bottom-color:var(--forest)}
+.rec-panel{padding-top:8px}
+.rec-panel>details.crops-affected,.rec-panel>details.playbook{margin-top:12px}
+.not-diagnosis{margin:18px 0 10px;padding:10px 12px;border-radius:10px;background:#fbf3dc;color:#5a3c12;font-size:14px}
+.share-wide{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--forest);color:#fff;font-weight:700;font-size:16px}
+dialog .actions{justify-content:center;margin-top:6px}
+.part-tile small{font-size:12px;font-weight:500;color:#3e4d47;line-height:1.25}
+@media(max-width:760px){.rec-tabs{top:-14px}.part-tile{min-height:104px}.part-tile small{font-size:11.5px}}
+:root[data-mode=dark] .rec-tabs{background:#18231f}:root[data-mode=dark] .rec-tabs button{color:#c9d6d0}:root[data-mode=dark] .rec-tabs button.on{color:#f1f6f3;border-bottom-color:#8fd6b9}
+:root[data-mode=dark] .not-diagnosis{background:#2c2312;color:#f3dcae}:root[data-mode=dark] .share-wide{background:#2f6b55}
+:root[data-mode=dark] .part-tile small{color:#c9d6d0}
