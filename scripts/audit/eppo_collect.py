@@ -38,7 +38,7 @@ CROPS = {
  'sweetcorn': ['Zea mays'], 'capsicum': ['Capsicum annuum'], 'cauliflower': ['Brassica oleracea var. botrytis'], 'carrot': ['Daucus carota'],
  'lemongrass': ['Cymbopogon citratus'], 'pomelo': ['Citrus maxima'], 'strawberry': ['Fragaria x ananassa'], 'pulasan': ['Nephelium ramboutan-ake'],
  'blackpepper': ['Piper nigrum'], 'cocoa': ['Theobroma cacao'], 'oilpalm': ['Elaeis guineensis'], 'sugarcane': ['Saccharum officinarum'],
- 'coffee': ['Coffea', 'Coffea arabica', 'Coffea canephora'],
+ 'coffee': ['Coffea', 'Coffea arabica', 'Coffea canephora'], 'soybean': ['Glycine max'],
 }
 PATHOGEN_KINGDOMS = {'Bacteria', 'Fungi', 'Chromista', 'Viruses and viroids', 'Protista', 'Protozoa'}
 

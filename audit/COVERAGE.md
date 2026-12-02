@@ -5,15 +5,15 @@ The reference lists are a research queue: a listed pair is a lead to check, not 
 
 | | Pairs |
 |---|---|
-| Field-host pairs in the reference | 1566 |
+| Field-host pairs in the reference | 1604 |
 | Covered (a record lists the crop) | 472 |
 | …with the disease described for that crop | 392 |
 | …linked by a host record only (no disease description yet) | 80 |
-| Partial (record exists, crop not linked) | 70 |
-| Missing (no record for the pathogen) | 1024 |
+| Partial (record exists, crop not linked) | 75 |
+| Missing (no record for the pathogen) | 1057 |
 | …of these, excluded with a reason | 18 |
-| …of these, pending review | 1076 |
-| Not field hosts (experimental, artificial or doubtful records only) | 172 |
+| …of these, pending review | 1114 |
+| Not field hosts (experimental, artificial or doubtful records only) | 175 |
 
 Partial pairs are the quickest wins: the pathogen is already described and only the crop link (with a source naming that crop) is missing. Within each table, pairs EPPO marks as a major host come first.
 
@@ -94,6 +94,7 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Oil palm | 2 | 1 | 0 | 9 | 0 | 9 |
 | Sugarcane | 10 | 2 | 1 | 28 | 1 | 28 |
 | Coffee | 3 | 0 | 1 | 20 | 0 | 21 |
+| Soybean | 0 | 0 | 5 | 33 | 0 | 38 |
 
 ## Partial: the record exists but the crop is not linked
 
@@ -162,6 +163,11 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Pumpkin / squash | *Potyvirus batataplumei* | sweetpotato-feathery-mottle | EPPO (Host) | pending: no opened source names pumpkin/squash and Sweet potato feathery mottle virus; r12 Europe PMC search ('feathery mottle' with Cucurbita/pumpkin/squash) returned 0 hits |
 | Salak | *Pectobacterium carotovorum* | cempedak-dieback, soft-rot | Regional checklist | pending |
 | Shallot | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending: no opened source names shallot/onion and Lasiodiplodia theobromae; EPPO lists only genus Allium |
+| Soybean | *Aphelenchoides besseyi* | white-tip, aphelenchoides-pseudobesseyi | EPPO (Host) | pending |
+| Soybean | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Host) | pending |
+| Soybean | *Fusarium fujikuroi* | bakanae, sugarcane-pokkah-boeng, dragonfruit-fusarium-stem-rot | EPPO (Host) | pending |
+| Soybean | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending |
+| Soybean | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
 | Sugar apple | *Phytophthora nicotianae* | p-nicotianae | EPPO (Host) | pending: no opened source names Annona squamosa and Phytophthora nicotianae; r12 Europe PMC full-text hits were EFSA opinions and a custard-apple image dataset, none reporting the disease |
 | Sugar apple | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending: no opened source names Annona squamosa and Ralstonia solanacearum as a disease; r12 Europe PMC/Crossref searches found none; sources name only genus Annona |
 | Sweet corn | *'Candidatus Phytoplasma asteris'* | multiple-aster-yellows-phytoplasma | EPPO (Host) | pending: unchanged: maize records of 16SrI phytoplasma are maize bushy stunt phytoplasma, now proposed as 'Candidatus Phytoplasma zeae' (Int J Syst Evol Microbiol 2026, PMC13660524); adding sweet corn to the aster-yellows little-leaf record would mislead — needs its own entry if at all |
@@ -388,6 +394,22 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Rice | *Phytoreovirus betaoryzae* | — | EPPO (Major host) | pending |
 | Rice | *Tenuivirus oryzaclavatae* | — | EPPO (Major host) | pending |
 | Rice | *Tenuivirus oryzalbae* | — | EPPO (Major host) | pending |
+| Soybean | *African soybean dwarf virus* | — | EPPO (Major host) | pending |
+| Soybean | *Cadophora gregata* | — | EPPO (Major host) | pending |
+| Soybean | *Carlavirus vignae* | — | EPPO (Major host) | pending |
+| Soybean | *Cercospora kikuchii* | — | EPPO (Major host) | pending |
+| Soybean | *Diaporthe caulivora* | — | EPPO (Major host) | pending |
+| Soybean | *Diaporthe sojae* | — | EPPO (Major host) | pending |
+| Soybean | *Heterodera glycines* | — | EPPO (Major host) | pending |
+| Soybean | *Indonesian soybean dwarf virus* | — | EPPO (Major host) | pending |
+| Soybean | *Luteovirus glycinis* | — | EPPO (Major host) | pending |
+| Soybean | *Meloidogyne enterolobii* | — | EPPO (Major host) | pending |
+| Soybean | *Meloidogyne luci* | — | EPPO (Major host) | pending |
+| Soybean | *Nepovirus nicotianae* | — | EPPO (Major host) | pending |
+| Soybean | *Peronospora manshurica* | — | EPPO (Major host) | pending |
+| Soybean | *Phakopsora pachyrhizi* | — | EPPO (Major host) | pending |
+| Soybean | *Phytophthora sojae* | — | EPPO (Major host) | pending |
+| Soybean | *Septoria glycines* | — | EPPO (Major host) | pending |
 | Strawberry | *'Candidatus Phlomobacter fragariae'* | — | EPPO (Major host) | pending |
 | Strawberry | *'Candidatus Phytoplasma australiense'* | — | EPPO (Major host) | pending |
 | Strawberry | *Alphacytorhabdovirus fragariarugosus* | — | EPPO (Major host) | pending |
@@ -1029,6 +1051,23 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Shallot | *Ustilago allii* | — | EPPO (Host) | pending |
 | Shallot | *Xanthomonas euvesicatoria pv. allii* | — | EPPO (Host) | pending |
 | Soursop | *Colletotrichum fructicola* | — | EPPO (Host) | pending |
+| Soybean | *Begomovirus costai* | — | EPPO (Host) | pending |
+| Soybean | *Begomovirus solanumseverugosi* | — | EPPO (Host) | pending |
+| Soybean | *Colletotrichum fructicola* | — | EPPO (Host) | pending |
+| Soybean | *Crinivirus tomatichlorosis* | — | EPPO (Host) | pending |
+| Soybean | *Curtobacterium flaccumfaciens pv. flaccumfaciens* | — | EPPO (Host) | pending |
+| Soybean | *Ditylenchus dipsaci* | — | EPPO (Host) | pending |
+| Soybean | *Ilarvirus TSV* | — | EPPO (Host) | pending |
+| Soybean | *Meloidogyne ethiopica* | — | EPPO (Host) | pending |
+| Soybean | *Meloidogyne mali* | — | EPPO (Host) | pending |
+| Soybean | *Meloidogyne naasi* | — | EPPO (Host) | pending |
+| Soybean | *Orthotospovirus arachianuli* | — | EPPO (Host) | pending |
+| Soybean | *Orthotospovirus tomatoflavi* | — | EPPO (Host) | pending |
+| Soybean | *Phymatotrichopsis omnivora* | — | EPPO (Host) | pending |
+| Soybean | *Pseudomonas savastanoi pv. glycinea* | — | EPPO (Host) | pending |
+| Soybean | *Pythium irregulare* | — | EPPO (Host) | pending |
+| Soybean | *Pythium myriotylum* | — | EPPO (Host) | pending |
+| Soybean | *Xanthomonas citri pv. viticola* | — | EPPO (Wild/Weed) | pending |
 | Star fruit | *Capillovirus mali* | — | EPPO (Host) | pending |
 | Star fruit | *Citrivirus citri* | — | EPPO (Host) | pending |
 | Strawberry | *'Candidatus Phytoplasma americanum'* | — | EPPO (Host) | pending |

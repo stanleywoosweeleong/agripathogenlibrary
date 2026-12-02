@@ -4124,6 +4124,196 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
+ "soybean|APLOBE": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|ASDV00": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|BGMV00": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|CERCKI": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|COLLFC": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|CORBFL": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|CPMMV0": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|DIAPPC": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|DIAPPS": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|DITYDI": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|GIBBFU": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|GRSV00": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|HETDGL": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|ISDV00": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|MELGET": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|MELGGC": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|MELGLC": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|MELGMA": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|MELGMY": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|MELGNA": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|PEROMA": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|PHAKPA": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|PHIAGR": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|PHMPOM": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|PHYTMS": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|PSDMGL": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|PYTHIR": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|PYTHMY": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|SBDV00": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|SEPTGL": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|TCSV00": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|TOCV00": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|TOLCND": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|TOSRV0": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|TRSV00": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|TSV000": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|TSWV00": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|XANTCV": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
  "starfruit|ASGV00": {
   "status": "pending",
   "reason": "",

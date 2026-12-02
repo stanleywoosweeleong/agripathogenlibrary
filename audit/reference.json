@@ -607,6 +607,14 @@
     "COFAR",
     "COFCA"
    ]
+  },
+  "soybean": {
+   "hosts": [
+    "Glycine max"
+   ],
+   "eppo": [
+    "GLXMA"
+   ]
   }
  },
  "pairs": [
@@ -25910,6 +25918,747 @@
      "source": "EPPO",
      "type": "Host",
      "url": "https://gd.eppo.int/taxon/ANUMU/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "ASDV00",
+   "names": [
+    "African soybean dwarf virus",
+    "ASDV"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "APLOBE",
+   "names": [
+    "Aphelenchoides besseyi",
+    "rice leaf nematode",
+    "rice white-tip nematode",
+    "strawberry crimp disease nematode",
+    "white-tip nematode"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "BGMV00",
+   "names": [
+    "Begomovirus costai",
+    "BGMV",
+    "Bean golden mosaic begomovirus",
+    "Bean golden mosaic bigeminivirus",
+    "Bean golden mosaic geminivirus",
+    "Bean golden mosaic virus",
+    "golden mosaic of beans"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "TOLCND",
+   "names": [
+    "Begomovirus solanumdelhiense",
+    "BGYVV",
+    "Bitter gourd yellow vein virus",
+    "ToLCNDV",
+    "Tomato leaf curl New Delhi begomovirus",
+    "Tomato leaf curl New Delhi virus"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "TOSRV0",
+   "names": [
+    "Begomovirus solanumseverugosi",
+    "ToSRV",
+    "Tomato severe rugose begomovirus",
+    "Tomato severe rugose virus"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "PHIAGR",
+   "names": [
+    "Cadophora gregata",
+    "brown stem rot of soybean"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "CPMMV0",
+   "names": [
+    "Carlavirus vignae",
+    "CPMMV",
+    "Cowpea mild mottle carlavirus",
+    "Cowpea mild mottle virus",
+    "angular mosaic of beans",
+    "mild mottle of cowpea",
+    "pale chlorosis of tomato"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "CERCKI",
+   "names": [
+    "Cercospora kikuchii",
+    "purple blotch of soybean",
+    "purple seed stain of soybean",
+    "purple speck of soybean"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "COLLFC",
+   "names": [
+    "Colletotrichum fructicola"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "TOCV00",
+   "names": [
+    "Crinivirus tomatichlorosis",
+    "ToCV",
+    "Tomato chlorosis closterovirus",
+    "Tomato chlorosis crinivirus",
+    "Tomato chlorosis virus"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "CORBFL",
+   "names": [
+    "Curtobacterium flaccumfaciens pv. flaccumfaciens",
+    "bacterial tan spot of bean",
+    "bacterial tan spot of soybean",
+    "bacterial wilt of bean",
+    "bacterial wilt of common bean",
+    "bacterial wilt of dry beans",
+    "vascular wilt of bean"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "DIAPPC",
+   "names": [
+    "Diaporthe caulivora",
+    "damping-off: soybean",
+    "stem blight: soybean",
+    "stem canker of soybean"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "DIAPPS",
+   "names": [
+    "Diaporthe sojae",
+    "pod blight of soybean",
+    "seed decay of soybean",
+    "stem blight of soybean"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "DITYDI",
+   "names": [
+    "Ditylenchus dipsaci",
+    "bloat disease of onion",
+    "brown ring disease of hyacinth",
+    "bulb eelworm",
+    "ring disease of bulbs",
+    "stem and bulb eelworm",
+    "stem and bulb nematode",
+    "stem nematode"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "GIBBFU",
+   "names": [
+    "Fusarium fujikuroi",
+    "bakanae disease of rice",
+    "blight of maize",
+    "kernel rot of maize",
+    "pokkah boeng",
+    "root rot of maize",
+    "root rot of rice",
+    "stalk rot of maize",
+    "stem rot of sugarcane",
+    "top rot of sugarcane"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "HETDGL",
+   "names": [
+    "Heterodera glycines",
+    "soybean cyst nematode"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "TSV000",
+   "names": [
+    "Ilarvirus TSV",
+    "TSV",
+    "Tobacco streak ilarvirus",
+    "Tobacco streak virus",
+    "stunt of asparagus"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "ISDV00",
+   "names": [
+    "Indonesian soybean dwarf virus",
+    "ISDV",
+    "Indonesian soybean dwarf enamovirus",
+    "Soybean Indonesian dwarf luteovirus",
+    "Soybean Indonesian dwarf virus"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "SBDV00",
+   "names": [
+    "Luteovirus glycinis",
+    "SbDV",
+    "Soybean dwarf luteovirus",
+    "Soybean dwarf virus",
+    "Subterranean clover red leaf luteovirus",
+    "Subterranean clover red leaf virus"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "MELGMY",
+   "names": [
+    "Meloidogyne enterolobii",
+    "guava root-knot nematode"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "MELGET",
+   "names": [
+    "Meloidogyne ethiopica",
+    "root-knot nematode"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "MELGGC",
+   "names": [
+    "Meloidogyne graminicola",
+    "Rice root‐knot nematode"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "MELGLC",
+   "names": [
+    "Meloidogyne luci"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "MELGMA",
+   "names": [
+    "Meloidogyne mali",
+    "apple root-knot nematode"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "MELGNA",
+   "names": [
+    "Meloidogyne naasi",
+    "barley root-knot nematode"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "TORSV0",
+   "names": [
+    "Nepovirus lycopersici",
+    "Blackberry (Himalaya) mosaic virus",
+    "Grapevine yellow vein virus",
+    "Nicotiana virus 13",
+    "Peach yellow bud mosaic virus",
+    "ToRSV",
+    "Tomato ringspot nepovirus",
+    "Tomato ringspot virus",
+    "Winter peach mosaic virus",
+    "chlorosis mosaic of raspberry",
+    "chlorosis of pelargonium",
+    "crumbly fruit of raspberry",
+    "decline of raspberry",
+    "eola rasp leaf of cherry",
+    "ringspot of tomato",
+    "stem pitting of prunus",
+    "stub head of gladiolus",
+    "stunt of gladiolus",
+    "union necrosis of apple",
+    "yellow blotch curl of raspberry",
+    "yellow bud mosaic of peach",
+    "yellow vein of grapevine"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Doubtful host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "TRSV00",
+   "names": [
+    "Nepovirus nicotianae",
+    "Nicotiana virus 12",
+    "TRSV",
+    "Tobacco ringspot nepovirus",
+    "Tobacco ringspot virus",
+    "bud blight of soybean",
+    "necrosis of anemone",
+    "necrotic ring spot of blueberry",
+    "pemberton disease of blueberry",
+    "ring spot of soybean",
+    "ring spot of tobacco"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "GRSV00",
+   "names": [
+    "Orthotospovirus arachianuli",
+    "GRSV",
+    "Groundnut ringspot orthotospovirus",
+    "Groundnut ringspot tospovirus",
+    "Groundnut ringspot virus"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "TCSV00",
+   "names": [
+    "Orthotospovirus tomatoflavi",
+    "TCSV",
+    "Tomato chlorotic spot orthotospovirus",
+    "Tomato chlorotic spot tospovirus",
+    "Tomato chlorotic spot virus"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "TSWV00",
+   "names": [
+    "Orthotospovirus tomatomaculae",
+    "TSWV",
+    "Tomato spotted wilt orthotospovirus",
+    "Tomato spotted wilt tospovirus",
+    "Tomato spotted wilt virus",
+    "bronze leaf of tomato",
+    "kromnek virus",
+    "spotted wilt of tomato",
+    "yellow spot of pineapple"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "PEROMA",
+   "names": [
+    "Peronospora manshurica",
+    "downy mildew of soybean"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "PHAKPA",
+   "names": [
+    "Phakopsora pachyrhizi",
+    "Asian soybean rust",
+    "rust of soybean"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "PHMPOM",
+   "names": [
+    "Phymatotrichopsis omnivora",
+    "Ozonium root rot",
+    "Texas root rot of alfalfa",
+    "Texas root rot of bean",
+    "Texas root rot of cotton",
+    "Texas root rot of grapevine",
+    "phymatotrichum root rot",
+    "root rot of conifers",
+    "root rot of soybean",
+    "soft rot of cotton"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "PHYTMS",
+   "names": [
+    "Phytophthora sojae",
+    "root rot of soybean",
+    "stem rot of soybean"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "PSDMGL",
+   "names": [
+    "Pseudomonas savastanoi pv. glycinea",
+    "bacterial blight of soybean"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "PYTHIR",
+   "names": [
+    "Pythium irregulare",
+    "black vascular necrosis of beet",
+    "cavity spot of carrot",
+    "damping-off of beet",
+    "root rot of broad-leaved plants",
+    "root rot of conifers",
+    "tree decline of peach"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "PYTHMY",
+   "names": [
+    "Pythium myriotylum",
+    "brown root rot of groundnut",
+    "kernel rot of groundnut",
+    "leaf burning disease of dasheen",
+    "leaf burning disease of tannia",
+    "pod breakdown of groundnut",
+    "pod rot of groundnut",
+    "wilt of groundnut"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "RADOSI",
+   "names": [
+    "Radopholus similis",
+    "banana root nematode",
+    "banana toppling disease nematode",
+    "black head disease of banana",
+    "burrowing nematode",
+    "nematode root rot"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Experimental",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "SEPTGL",
+   "names": [
+    "Septoria glycines",
+    "brown spot of soybean",
+    "leaf spot of soybean"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Major host",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "XANTCV",
+   "names": [
+    "Xanthomonas citri pv. viticola (as Glycine)",
+    "leaf spot of grapevine"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Wild/Weed",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "XANTPH",
+   "names": [
+    "Xanthomonas phaseoli pv. phaseoli",
+    "bacterial blight of bean",
+    "bacterial leaf pustule of bean",
+    "common blight of bean",
+    "fuscous blight of bean"
+   ],
+   "refs": [
+    {
+     "source": "EPPO",
+     "type": "Experimental",
+     "url": "https://gd.eppo.int/taxon/GLXMA/pests"
     }
    ]
   },
