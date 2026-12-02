@@ -6,11 +6,11 @@ The reference lists are a research queue: a listed pair is a lead to check, not 
 | | Pairs |
 |---|---|
 | Field-host pairs in the reference | 1521 |
-| Covered (a record lists the crop) | 290 |
-| Partial (record exists, crop not linked) | 219 |
+| Covered (a record lists the crop) | 409 |
+| Partial (record exists, crop not linked) | 100 |
 | Missing (no record for the pathogen) | 1012 |
-| …of these, excluded with a reason | 0 |
-| …of these, pending review | 1231 |
+| …of these, excluded with a reason | 13 |
+| …of these, pending review | 1099 |
 | Not field hosts (experimental, artificial or doubtful records only) | 172 |
 
 Partial pairs are the quickest wins: the pathogen is already described and only the crop link (with a source naming that crop) is missing. Within each table, pairs EPPO marks as a major host come first.
@@ -24,294 +24,175 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Crop | Covered | Partial | Missing | Excluded | Pending |
 |---|---|---|---|---|---|
 | Durian | 1 | 0 | 1 | 0 | 1 |
-| Tomato | 28 | 8 | 92 | 0 | 100 |
-| Chilli | 21 | 13 | 51 | 0 | 64 |
-| Rice | 13 | 2 | 30 | 0 | 32 |
+| Tomato | 32 | 4 | 92 | 1 | 95 |
+| Chilli | 28 | 6 | 51 | 2 | 55 |
+| Rice | 13 | 2 | 30 | 1 | 31 |
 | Banana | 19 | 3 | 12 | 0 | 15 |
-| Citrus | 7 | 2 | 17 | 0 | 19 |
-| Papaya | 3 | 11 | 12 | 0 | 23 |
-| Potato | 19 | 10 | 101 | 0 | 111 |
-| Avocado | 2 | 1 | 14 | 0 | 15 |
-| Mango | 1 | 12 | 4 | 0 | 16 |
-| Guava | 0 | 2 | 8 | 0 | 10 |
+| Citrus | 9 | 0 | 17 | 0 | 17 |
+| Papaya | 8 | 6 | 12 | 0 | 18 |
+| Potato | 24 | 5 | 101 | 1 | 105 |
+| Avocado | 3 | 0 | 14 | 0 | 14 |
+| Mango | 3 | 10 | 4 | 0 | 14 |
+| Guava | 2 | 0 | 8 | 0 | 8 |
 | Jackfruit | 0 | 0 | 3 | 0 | 3 |
 | Dragon fruit | 0 | 0 | 2 | 0 | 2 |
-| Pineapple | 4 | 5 | 6 | 0 | 11 |
-| Coconut | 1 | 1 | 18 | 0 | 19 |
-| Passion fruit | 0 | 4 | 9 | 0 | 13 |
+| Pineapple | 6 | 3 | 6 | 1 | 8 |
+| Coconut | 2 | 0 | 18 | 0 | 18 |
+| Passion fruit | 1 | 3 | 9 | 3 | 9 |
 | Rambutan | 0 | 0 | 1 | 0 | 1 |
 | Longan | 1 | 0 | 1 | 0 | 1 |
 | Lychee | 0 | 0 | 1 | 0 | 1 |
 | Star fruit | 0 | 0 | 2 | 0 | 2 |
-| Soursop | 0 | 1 | 1 | 0 | 2 |
+| Soursop | 1 | 0 | 1 | 0 | 1 |
 | Sapodilla | 0 | 0 | 1 | 0 | 1 |
-| Wax apple | 0 | 1 | 3 | 0 | 4 |
+| Wax apple | 1 | 0 | 3 | 0 | 3 |
 | Sugar apple | 0 | 2 | 3 | 0 | 5 |
-| Eggplant | 10 | 7 | 37 | 0 | 44 |
-| Okra | 5 | 5 | 8 | 0 | 13 |
-| Cucumber | 12 | 6 | 32 | 0 | 38 |
-| Watermelon | 10 | 6 | 25 | 0 | 31 |
-| Melon | 7 | 6 | 28 | 0 | 34 |
-| Pumpkin / squash | 7 | 9 | 30 | 0 | 39 |
-| Bitter gourd | 3 | 3 | 8 | 0 | 11 |
-| Bottle gourd | 3 | 3 | 11 | 0 | 14 |
-| Luffa | 5 | 4 | 10 | 0 | 14 |
+| Eggplant | 16 | 1 | 37 | 0 | 38 |
+| Okra | 7 | 3 | 8 | 0 | 11 |
+| Cucumber | 17 | 1 | 32 | 0 | 33 |
+| Watermelon | 16 | 0 | 25 | 0 | 25 |
+| Melon | 12 | 1 | 28 | 0 | 29 |
+| Pumpkin / squash | 15 | 1 | 30 | 0 | 31 |
+| Bitter gourd | 6 | 0 | 8 | 0 | 8 |
+| Bottle gourd | 5 | 1 | 11 | 0 | 12 |
+| Luffa | 8 | 1 | 10 | 0 | 11 |
 | Winter melon | 3 | 1 | 5 | 0 | 6 |
-| Yardlong bean | 0 | 1 | 2 | 0 | 3 |
-| Cowpea | 1 | 4 | 14 | 0 | 18 |
-| French / common bean | 8 | 9 | 35 | 0 | 44 |
+| Yardlong bean | 1 | 0 | 2 | 0 | 2 |
+| Cowpea | 2 | 3 | 14 | 1 | 16 |
+| French / common bean | 15 | 2 | 35 | 0 | 37 |
 | Winged bean | 0 | 0 | 1 | 0 | 1 |
-| Cabbage | 4 | 4 | 13 | 0 | 17 |
-| Bok choy | 4 | 2 | 11 | 0 | 13 |
-| Mustard greens | 1 | 2 | 7 | 0 | 9 |
+| Cabbage | 5 | 3 | 13 | 0 | 16 |
+| Bok choy | 5 | 1 | 11 | 0 | 12 |
+| Mustard greens | 3 | 0 | 7 | 0 | 7 |
 | Chinese kale | 1 | 0 | 5 | 0 | 5 |
 | Leaf amaranth | 0 | 0 | 3 | 0 | 3 |
-| Water spinach | 2 | 1 | 2 | 0 | 3 |
-| Lettuce | 7 | 2 | 21 | 0 | 23 |
-| Onion | 2 | 6 | 20 | 0 | 26 |
-| Shallot | 2 | 3 | 9 | 0 | 12 |
+| Water spinach | 3 | 0 | 2 | 0 | 2 |
+| Lettuce | 9 | 0 | 21 | 0 | 21 |
+| Onion | 3 | 5 | 20 | 0 | 25 |
+| Shallot | 3 | 2 | 9 | 0 | 11 |
 | Ginger | 3 | 0 | 3 | 0 | 3 |
-| Turmeric | 2 | 2 | 2 | 0 | 4 |
-| Taro | 2 | 7 | 5 | 0 | 12 |
-| Cassava | 1 | 4 | 16 | 0 | 20 |
-| Sweet potato | 6 | 6 | 17 | 0 | 23 |
-| Yam | 0 | 1 | 2 | 0 | 3 |
-| Sweet corn | 6 | 6 | 40 | 0 | 46 |
-| Sweet pepper / capsicum | 20 | 14 | 50 | 0 | 64 |
+| Turmeric | 4 | 0 | 2 | 0 | 2 |
+| Taro | 5 | 4 | 5 | 0 | 9 |
+| Cassava | 4 | 1 | 16 | 0 | 17 |
+| Sweet potato | 10 | 2 | 17 | 0 | 19 |
+| Yam | 1 | 0 | 2 | 0 | 2 |
+| Sweet corn | 6 | 6 | 40 | 1 | 45 |
+| Sweet pepper / capsicum | 27 | 7 | 50 | 1 | 56 |
 | Cauliflower | 2 | 2 | 9 | 0 | 11 |
 | Carrot | 3 | 1 | 9 | 0 | 10 |
-| Lemongrass | 0 | 2 | 1 | 0 | 3 |
-| Pomelo | 10 | 1 | 22 | 0 | 23 |
-| Strawberry | 5 | 3 | 36 | 0 | 39 |
+| Lemongrass | 1 | 1 | 1 | 0 | 2 |
+| Pomelo | 11 | 0 | 22 | 0 | 22 |
+| Strawberry | 8 | 0 | 36 | 0 | 36 |
 | Black pepper | 1 | 0 | 0 | 0 | 0 |
 | Cocoa | 2 | 1 | 13 | 0 | 14 |
-| Oil palm | 1 | 1 | 9 | 0 | 10 |
-| Sugarcane | 8 | 3 | 28 | 0 | 31 |
+| Oil palm | 2 | 0 | 9 | 0 | 9 |
+| Sugarcane | 9 | 2 | 28 | 1 | 29 |
 | Coffee | 1 | 3 | 20 | 0 | 23 |
 
 ## Partial: the record exists but the crop is not linked
 
 | Crop | Pathogen | Record | Reference | Decision |
 |---|---|---|---|---|
-| Sweet pepper / capsicum | *'Candidatus Phytoplasma trifolii'* | eggplant-little-leaf | EPPO (Major host) | pending |
-| Sweet pepper / capsicum | *Aphelenchoides besseyi* | white-tip | EPPO (Major host) | pending |
-| Sweet pepper / capsicum | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Major host) | pending |
-| Sweet pepper / capsicum | *Ralstonia syzygii* | banana-blood-disease | EPPO (Major host) | pending |
-| Cassava | *Rhizoctonia theobromae* | cocoa-vascular-streak-dieback | EPPO (Major host) | pending |
-| Chilli | *'Candidatus Phytoplasma trifolii'* | eggplant-little-leaf | EPPO (Major host) | pending |
-| Chilli | *Aphelenchoides besseyi* | white-tip | EPPO (Major host) | pending |
-| Chilli | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Major host) | pending |
-| Chilli | *Ralstonia syzygii* | banana-blood-disease | EPPO (Major host) | pending |
-| Cucumber | *Orthotospovirus tomatomaculae* | tswv | EPPO (Major host) | pending |
-| Eggplant | *Orthotospovirus tomatomaculae* | tswv | EPPO (Major host) | pending |
-| Melon | *Orthotospovirus tomatomaculae* | tswv | EPPO (Major host) | pending |
-| Okra | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Major host) | pending |
-| Onion | *Aphelenchoides besseyi* | white-tip | EPPO (Major host) | pending |
-| Potato | *Athelia rolfsii* | multiple-southern-blight | EPPO (Major host) | pending |
-| Potato | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Major host) | pending |
-| Potato | *Ralstonia syzygii* | banana-blood-disease | EPPO (Major host) | pending |
-| Pumpkin / squash | *Orthotospovirus tomatomaculae* | tswv | EPPO (Major host); EPPO (Host) | pending |
-| Sweet corn | *Aphelenchoides besseyi* | white-tip | EPPO (Major host) | pending |
-| Sweet potato | *Aphelenchoides besseyi* | white-tip | EPPO (Major host) | pending |
-| Taro | *Aphelenchoides besseyi* | white-tip | EPPO (Major host) | pending |
-| Tomato | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Major host) | pending |
-| Tomato | *Ralstonia syzygii* | banana-blood-disease | EPPO (Major host) | pending |
-| Avocado | *Radopholus similis* | banana-burrowing-nematode | EPPO (Host) | pending |
-| Banana | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Banana | *Fusarium fujikuroi* | bakanae, sugarcane-pokkah-boeng, dragonfruit-fusarium-stem-rot | EPPO (Host) | pending |
-| Banana | *Pyricularia oryzae* | blast | EPPO (Host) | pending |
-| French / common bean | *'Candidatus Phytoplasma asteris'* | multiple-aster-yellows-phytoplasma | EPPO (Host) | pending |
-| French / common bean | *Aphelenchoides besseyi* | white-tip | EPPO (Host) | pending |
-| French / common bean | *Begomovirus coheni* | tylcv | EPPO (Host) | pending |
-| French / common bean | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Host) | pending |
-| French / common bean | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| French / common bean | *Phytophthora nicotianae* | p-nicotianae | EPPO (Host) | pending |
-| French / common bean | *Ralstonia solanacearum* | bacterial-wilt | EPPO (Host) | pending |
-| French / common bean | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| French / common bean | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Bitter gourd | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending |
-| Bitter gourd | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Bitter gourd | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Bok choy | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Bok choy | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Bottle gourd | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Bottle gourd | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Bottle gourd | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Cabbage | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending |
-| Cabbage | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Cabbage | *Potyvirus batataplumei* | sweetpotato-feathery-mottle | EPPO (Host) | pending |
-| Cabbage | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Sweet pepper / capsicum | *Begomovirus coheni* | tylcv | EPPO (Host) | pending |
-| Sweet pepper / capsicum | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Sweet pepper / capsicum | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending |
-| Sweet pepper / capsicum | *Orthotospovirus citrullomaculosi* | cucurbit-watermelon-silver-mottle | EPPO (Host) | pending |
-| Sweet pepper / capsicum | *Polerovirus PLRV* | potato-leafroll | EPPO (Host) | pending |
-| Sweet pepper / capsicum | *Potyvirus batataplumei* | sweetpotato-feathery-mottle | EPPO (Host) | pending |
-| Sweet pepper / capsicum | *Potyvirus cucurbitaflavitesselati* | cucurbit-zymv | EPPO (Host) | pending |
-| Sweet pepper / capsicum | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Sweet pepper / capsicum | *Tobamovirus tabaci* | tmv | EPPO (Host) | pending |
-| Sweet pepper / capsicum | *Verticillium dahliae* | verticillium | EPPO (Host) | pending |
-| Carrot | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Host) | pending |
-| Cassava | *Phytophthora nicotianae* | p-nicotianae | EPPO (Host) | pending |
-| Cassava | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Cassava | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Cauliflower | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending |
-| Cauliflower | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Chilli | *Begomovirus coheni* | tylcv | EPPO (Host) | pending |
-| Chilli | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Chilli | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending |
-| Chilli | *Orthotospovirus citrullomaculosi* | cucurbit-watermelon-silver-mottle | EPPO (Host) | pending |
-| Chilli | *Polerovirus PLRV* | potato-leafroll | EPPO (Host) | pending |
-| Chilli | *Potyvirus batataplumei* | sweetpotato-feathery-mottle | EPPO (Host) | pending |
-| Chilli | *Potyvirus cucurbitaflavitesselati* | cucurbit-zymv | EPPO (Host) | pending |
-| Chilli | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Chilli | *Verticillium dahliae* | verticillium | EPPO (Host) | pending |
-| Citrus | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending |
-| Citrus | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Cocoa | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt | EPPO (Host) | pending |
-| Coconut | *Radopholus similis* | banana-burrowing-nematode | EPPO (Host) | pending |
-| Coffee | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt | EPPO (Host) | pending |
-| Coffee | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Coffee | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending |
-| Cowpea | *Aphelenchoides besseyi* | white-tip | EPPO (Host) | pending |
-| Cowpea | *Begomovirus coheni* | tylcv | EPPO (Host) | pending |
-| Cowpea | *Meloidogyne graminicola* | rice-root-knot | EPPO (Non-host) | pending |
-| Cowpea | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Cucumber | *Begomovirus coheni* | tylcv | EPPO (Host) | pending |
-| Cucumber | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending |
-| Cucumber | *Ralstonia solanacearum* | bacterial-wilt | EPPO (Host) | pending |
-| Cucumber | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Cucumber | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Eggplant | *Acidovorax citrulli* | cucurbit-bacterial-fruit-blotch | EPPO (Host) | pending |
-| Eggplant | *Begomovirus coheni* | tylcv | EPPO (Host) | pending |
-| Eggplant | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Host) | pending |
-| Eggplant | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending |
-| Eggplant | *Phytophthora nicotianae* | p-nicotianae | EPPO (Host) | pending |
-| Eggplant | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Guava | *Ralstonia solanacearum* | bacterial-wilt | EPPO (Host) | pending |
-| Guava | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Water spinach | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Lemongrass | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending |
-| Lemongrass | *Potyvirus sacchari* | sugarcane-mosaic | EPPO (Host) | pending |
-| Lettuce | *'Candidatus Phytoplasma asteris'* | multiple-aster-yellows-phytoplasma | EPPO (Host) | pending |
-| Lettuce | *Potyvirus capsivenamaculae* | chilli-veinal-mottle | EPPO (Host) | pending |
-| Yardlong bean | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Luffa | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Luffa | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending |
-| Luffa | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Luffa | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Mango | *Athelia rolfsii* | multiple-southern-blight | APS common names (spot-check) | pending |
-| Mango | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Host) | pending |
-| Mango | *Botrytis cinerea* | botrytis | APS common names (spot-check) | pending |
-| Mango | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt | EPPO (Host); APS common names (spot-check) | pending |
-| Mango | *Diaporthe citri* | citrus-melanose | EPPO (Host) | pending |
-| Mango | *Macrophomina phaseolina* | multiple-charcoal-rot | APS common names (spot-check) | pending |
-| Mango | *Phytophthora nicotianae* | p-nicotianae | EPPO (Host); APS common names (spot-check) | pending |
-| Mango | *Phytophthora palmivora* | p-palmivora | APS common names (spot-check) | pending |
-| Mango | *Pythium spp. / Globisporangium spp.* | pythium | APS common names (spot-check) | pending |
-| Mango | *Rhizoctonia solani* | rhizoctonia | APS common names (spot-check) | pending |
-| Mango | *Rhizopus spp.* | jackfruit-rhizopus | APS common names (spot-check) | pending |
-| Mango | *Sclerotinia sclerotiorum* | sclerotinia | APS common names (spot-check) | pending |
-| Melon | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending |
-| Melon | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending |
-| Melon | *Ralstonia solanacearum* | bacterial-wilt | EPPO (Host) | pending |
-| Melon | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Melon | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Mustard greens | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending |
-| Mustard greens | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Oil palm | *Radopholus similis* | banana-burrowing-nematode | EPPO (Host) | pending |
-| Okra | *'Candidatus Phytoplasma asteris'* | multiple-aster-yellows-phytoplasma | EPPO (Host) | pending |
-| Okra | *Aphelenchoides besseyi* | white-tip | EPPO (Host) | pending |
-| Okra | *Pseudocercospora griseola* | bean-angular-leaf-spot | EPPO (Host) | pending |
-| Okra | *Verticillium dahliae* | verticillium | EPPO (Host) | pending |
-| Onion | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Onion | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending |
-| Onion | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending |
-| Onion | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Onion | *Pospiviroid exocortiscitri* | exocortis | EPPO (Host) | pending |
-| Papaya | *Athelia rolfsii* | multiple-southern-blight | APS common names (spot-check) | pending |
-| Papaya | *Babuvirus musae* | bbtv | EPPO (Host) | pending |
-| Papaya | *Begomovirus coheni* | tylcv | EPPO (Host) | pending |
-| Papaya | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Host) | pending |
-| Papaya | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Papaya | *Phytophthora capsici* | p-capsici | APS common names (spot-check) | pending |
-| Papaya | *Potyvirus cucurbitaflavitesselati* | cucurbit-zymv | EPPO (Host) | pending |
-| Papaya | *Pythium spp. / Globisporangium spp.* | pythium | APS common names (spot-check) | pending |
-| Papaya | *Rhizoctonia solani* | rhizoctonia | APS common names (spot-check) | pending |
-| Papaya | *Rhizopus spp.* | jackfruit-rhizopus | APS common names (spot-check) | pending |
-| Papaya | *Verticillium dahliae* | verticillium | APS common names (spot-check) | pending |
-| Passion fruit | *Begomovirus coheni* | tylcv | EPPO (Host) | pending |
-| Passion fruit | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Passion fruit | *Potyvirus yituberosi* | potato-virus-y | EPPO (Host) | pending |
-| Passion fruit | *Tobamovirus tabaci* | tmv | EPPO (Host) | pending |
-| Pineapple | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt | EPPO (Host) | pending |
-| Pineapple | *Fusarium fujikuroi* | bakanae, sugarcane-pokkah-boeng, dragonfruit-fusarium-stem-rot | EPPO (Host) | pending |
-| Pineapple | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending |
-| Pineapple | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Pineapple | *Radopholus similis* | banana-burrowing-nematode | EPPO (Host) | pending |
-| Pomelo | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Potato | *'Candidatus Phytoplasma trifolii'* | eggplant-little-leaf | EPPO (Host) | pending |
-| Potato | *Begomovirus coheni* | tylcv | EPPO (Host) | pending |
-| Potato | *Clavibacter michiganensis* | canker | EPPO (Host) | pending |
-| Potato | *Cucumovirus CMV* | cmv | EPPO (Host) | pending |
-| Potato | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Potato | *Phytophthora nicotianae* | p-nicotianae | EPPO (Host) | pending |
-| Potato | *Tobamovirus tabaci* | tmv | EPPO (Host) | pending |
-| Pumpkin / squash | *Begomovirus coheni* | tylcv | EPPO (Host) | pending |
-| Pumpkin / squash | *Potyvirus batataplumei* | sweetpotato-feathery-mottle | EPPO (Host) | pending |
-| Pumpkin / squash | *Potyvirus sacchari* | sugarcane-mosaic | EPPO (Host) | pending |
-| Pumpkin / squash | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending |
-| Pumpkin / squash | *Ralstonia solanacearum* | bacterial-wilt | EPPO (Host) | pending |
-| Pumpkin / squash | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Pumpkin / squash | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Pumpkin / squash | *Verticillium dahliae* | verticillium | EPPO (Host) | pending |
-| Rice | *Acidovorax avenae* | cucurbit-bacterial-fruit-blotch | EPPO (Host) | pending |
-| Rice | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Shallot | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending |
-| Shallot | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending |
-| Shallot | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Soursop | *Phytophthora nicotianae* | p-nicotianae | EPPO (Host) | pending |
-| Strawberry | *'Candidatus Phytoplasma asteris'* | multiple-aster-yellows-phytoplasma | EPPO (Host) | pending |
-| Strawberry | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Strawberry | *Verticillium dahliae* | verticillium | EPPO (Host) | pending |
-| Sugar apple | *Phytophthora nicotianae* | p-nicotianae | EPPO (Host) | pending |
-| Sugar apple | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Sugarcane | *Acidovorax avenae* | cucurbit-bacterial-fruit-blotch | EPPO (Host) | pending |
-| Sugarcane | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Sugarcane | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending |
-| Sweet corn | *'Candidatus Phytoplasma asteris'* | multiple-aster-yellows-phytoplasma | EPPO (Host) | pending |
-| Sweet corn | *Acidovorax avenae* | cucurbit-bacterial-fruit-blotch | EPPO (Host) | pending |
-| Sweet corn | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Sweet corn | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending |
-| Sweet corn | *Pyricularia oryzae* | blast | EPPO (Host) | pending |
-| Sweet potato | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt | EPPO (Host) | pending |
-| Sweet potato | *Cucumovirus CMV* | cmv | EPPO (Host) | pending |
-| Sweet potato | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Sweet potato | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Sweet potato | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Taro | *Babuvirus musae* | bbtv | EPPO (Host) | pending |
-| Taro | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Taro | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending |
-| Taro | *Potyvirus capsivenamaculae* | chilli-veinal-mottle | EPPO (Host) | pending |
-| Taro | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending |
-| Taro | *Radopholus similis* | banana-burrowing-nematode | EPPO (Host) | pending |
-| Tomato | *'Candidatus Phytoplasma trifolii'* | eggplant-little-leaf | EPPO (Host) | pending |
-| Tomato | *Acidovorax citrulli* | cucurbit-bacterial-fruit-blotch | EPPO (Host) | pending |
-| Tomato | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending |
-| Tomato | *Orthotospovirus citrullomaculosi* | cucurbit-watermelon-silver-mottle | EPPO (Host) | pending |
-| Tomato | *Polerovirus PLRV* | potato-leafroll | EPPO (Host) | pending |
-| Tomato | *Potyvirus capsivenamaculae* | chilli-veinal-mottle | EPPO (Host) | pending |
-| Turmeric | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending |
-| Turmeric | *Radopholus similis* | banana-burrowing-nematode | EPPO (Host) | pending |
-| Watermelon | *Begomovirus coheni* | tylcv | EPPO (Host) | pending |
-| Watermelon | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending |
-| Watermelon | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending |
-| Watermelon | *Ralstonia solanacearum* | bacterial-wilt | EPPO (Host) | pending |
-| Watermelon | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Watermelon | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Wax apple | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending |
-| Winter melon | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending |
-| Yam | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending |
+| Chilli | *Ralstonia syzygii* | banana-blood-disease | EPPO (Major host) | excluded: bad organism match: Ralstonia syzygii on chilli is subsp. indonesiensis (phylotype IV, formerly R. solanacearum, causing ordinary bacterial wilt), whereas record banana-blood-disease covers R. syzygii subsp. celebesensis (blood disease of banana); chilli wilt belongs under the bacterial-wilt record, which already lists chilli |
+| Potato | *Ralstonia syzygii* | banana-blood-disease | EPPO (Major host) | excluded: record banana-blood-disease covers only R. syzygii subsp. celebesensis (banana blood disease bacterium), which is not a potato pathogen; EPPO's potato host entry for R. syzygii refers to subsp. indonesiensis (phylotype IV potato bacterial wilt strains from Indonesia). Adding potato to the banana blood disease record would mislead |
+| Tomato | *Ralstonia syzygii* | banana-blood-disease | EPPO (Major host) | excluded: Record banana-blood-disease covers R. syzygii subsp. celebesensis (banana blood disease bacterium), which is banana-specific; EPPO's tomato host entry for R. syzygii at species level relates to subsp. indonesiensis (phylotype IV bacterial wilt strains from Indonesia), a different subspecies (Safni et al. 2014, IJSEM 64:3087). Adding tomato would mislead. |
+| Sweet pepper / capsicum | *Begomovirus coheni* | tylcv | EPPO (Host) | excluded: Pepper is mostly a symptomless (dead-end) host of TYLCV; listing it as an affected crop would mislead growers. |
+| Chilli | *Begomovirus coheni* | tylcv | EPPO (Host) | excluded: Pepper is mostly a symptomless (dead-end) host of TYLCV; listing it as an affected crop would mislead growers. |
+| Cowpea | *Meloidogyne graminicola* | rice-root-knot | EPPO (Non-host) | excluded: EPPO itself lists Vigna unguiculata as a Non-host of Meloidogyne graminicola (https://gd.eppo.int/taxon/VIGSI/pests); the lead is not a host association |
+| Passion fruit | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | excluded: EPPO's only cited source for Passiflora edulis (Cutler et al. 2018, Rev. Colomb. Cienc. Hortic. 12(2):390-396, https://revistas.uptc.edu.co/index.php/ciencias_horticolas/article/download/7799/7094/24465) tested purple passion fruit for Tomato spotted wilt virus (TSWV) by ELISA and Table 1 shows zero positives (0/33/112 infected/tested/collected); the lead is unsupported. Reopen only if another source reports natural infection of passion fruit |
+| Passion fruit | *Potyvirus yituberosi* | potato-virus-y | EPPO (Host) | excluded: EPPO's only cited source for Passiflora edulis (Cutler et al. 2018, Rev. Colomb. Cienc. Hortic. 12(2):390-396, https://revistas.uptc.edu.co/index.php/ciencias_horticolas/article/download/7799/7094/24465) tested purple passion fruit for Potato virus Y (PVY) by ELISA and Table 1 shows zero positives (0/68/112 infected/tested/collected); the lead is unsupported. Reopen only if another source reports natural infection of passion fruit |
+| Passion fruit | *Tobamovirus tabaci* | tmv | EPPO (Host) | excluded: EPPO's only cited source for Passiflora edulis (Cutler et al. 2018, Rev. Colomb. Cienc. Hortic. 12(2):390-396, https://revistas.uptc.edu.co/index.php/ciencias_horticolas/article/download/7799/7094/24465) tested purple passion fruit for Tobacco mosaic virus (TMV) by ELISA and Table 1 shows zero positives (0/68/112 infected/tested/collected); the lead is unsupported. Reopen only if another source reports natural infection of passion fruit |
+| Pineapple | *Radopholus similis* | banana-burrowing-nematode | EPPO (Host) | excluded: Current source treats pineapple as a non-host: Mol Plant Pathol (2010) 'Emerging molecular knowledge on Radopholus similis' (https://pmc.ncbi.nlm.nih.gov/articles/PMC6640332/) says populations are reduced 'by fallow or crop rotation with non-host plants (e.g. sweet potato, pineapple)'. EPPO's Host listing rests only on O'Bannon (1977). |
+| Rice | *Acidovorax avenae* | cucurbit-bacterial-fruit-blotch | EPPO (Host) | excluded: bad name match: record cucurbit-bacterial-fruit-blotch is Acidovorax citrulli; the rice association is Acidovorax avenae (subsp. avenae), cause of bacterial brown stripe of rice, a different organism that does not cause cucurbit fruit blotch |
+| Sugarcane | *Acidovorax avenae* | cucurbit-bacterial-fruit-blotch | EPPO (Host) | excluded: bad name match: EPPO pathogen is Acidovorax avenae (cause of red stripe of sugarcane), but the matched record cucurbit-bacterial-fruit-blotch covers Acidovorax citrulli (bacterial fruit blotch of cucurbits), a different species |
+| Sweet corn | *Acidovorax avenae* | cucurbit-bacterial-fruit-blotch | EPPO (Host) | excluded: bad name match: EPPO pathogen is Acidovorax avenae (maize bacterial leaf blight/stalk rot); record cucurbit-bacterial-fruit-blotch covers Acidovorax citrulli, a different species causing bacterial fruit blotch of cucurbits |
+| Sweet pepper / capsicum | *'Candidatus Phytoplasma trifolii'* | eggplant-little-leaf | EPPO (Major host) | pending: record eggplant-little-leaf is named for eggplant (brinjal little leaf); adding sweet pepper would mislabel it — needs a broader phytoplasma record or its own entry |
+| Sweet pepper / capsicum | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Major host) | pending: record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding sweet pepper (a solanaceous crop) would mislabel it — needs a broader ToLCNDV record or its own entry |
+| Sweet pepper / capsicum | *Ralstonia syzygii* | banana-blood-disease | EPPO (Major host) | pending: record banana-blood-disease is named for banana (Banana blood disease); adding sweet pepper would mislabel it — needs a broader Ralstonia syzygii record or its own entry |
+| Cassava | *Rhizoctonia theobromae* | cocoa-vascular-streak-dieback | EPPO (Major host) | pending: record cocoa-vascular-streak-dieback is named for cocoa (VSD); in cassava the associated disease is cassava witches' broom — adding cassava would mislabel the record; needs its own entry |
+| Chilli | *'Candidatus Phytoplasma trifolii'* | eggplant-little-leaf | EPPO (Major host) | pending: record eggplant-little-leaf is named for eggplant (Eggplant (brinjal) little leaf); adding chilli would mislabel it — needs a broader 'Ca. P. trifolii' record or its own entry |
+| Chilli | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Major host) | pending: record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding chilli (non-cucurbit) would mislabel it — needs a broader ToLCNDV record or its own entry |
+| Okra | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Major host) | pending: record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding okra (non-cucurbit) would mislabel it — needs a broader ToLCNDV record or its own entry |
+| Onion | *Aphelenchoides besseyi* | white-tip | EPPO (Major host) | pending: record white-tip is named for rice (Rice white-tip nematode); adding onion would mislabel it — needs a broader record or its own entry |
+| Potato | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Major host) | pending: record cucurbit-leaf-curl is named for cucurbits; adding potato would mislabel it — needs a broader ToLCNDV record or its own entry |
+| Sweet corn | *Aphelenchoides besseyi* | white-tip | EPPO (Major host) | pending: no opened source names maize/sweet corn and Aphelenchoides besseyi as a natural infection (Europe PMC search found none) |
+| Tomato | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Major host) | pending: record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding tomato would mislabel it — needs a broader ToLCNDV record or its own tomato leaf curl entry |
+| Banana | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, D. zeae complex); adding banana would mislabel it — needs a broader Dickeya soft rot record or its own entry |
+| Banana | *Fusarium fujikuroi* | bakanae, sugarcane-pokkah-boeng, dragonfruit-fusarium-stem-rot | EPPO (Host) | pending: all matched records are named for other crops (bakanae = rice, sugarcane pokkah boeng, dragon fruit Fusarium stem rot); adding banana would mislabel them — needs its own entry |
+| Banana | *Pyricularia oryzae* | blast | EPPO (Host) | pending: record blast is named for rice (Rice blast); adding banana would mislabel it — needs a broader record or its own entry |
+| French / common bean | *Aphelenchoides besseyi* | white-tip | EPPO (Host) | pending: record white-tip is named 'Rice white-tip nematode'; adding bean would mislabel it — needs a broader Aphelenchoides besseyi record or its own entry |
+| French / common bean | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Host) | pending: record cucurbit-leaf-curl is named for cucurbits; adding bean would mislabel it — needs a broader ToLCNDV record or its own entry |
+| Bok choy | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, D. zeae complex); adding bokchoy would mislabel it — needs a broader Dickeya soft rot record or its own entry |
+| Bottle gourd | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending: no opened source names bottle gourd and Rotylenchulus reniformis; EPPO lists only the family Cucurbitaceae as host |
+| Cabbage | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending: conflicting: Rusinque et al. 2021 review (Biology 10:1163, https://www.mdpi.com/2079-7737/10/11/1163/htm) lists Brassica oleracea (Cabbage) in its host table but the same review cites cauliflower (B. oleracea var. botrytis) as a non-host used in rotation; no field disease report on cabbage found |
+| Cabbage | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending: Source (Parrella et al. 2003, HAL) is behind a bot check; needs a re-checkable copy or another source. |
+| Cabbage | *Potyvirus batataplumei* | sweetpotato-feathery-mottle | EPPO (Host) | pending: no opened source names cabbage/Brassica oleracea and Sweet potato feathery mottle virus as a natural infection |
+| Sweet pepper / capsicum | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, Dickeya zeae complex); EPPO's old Erwinia chrysanthemi host entry covers several Dickeya/Pectobacterium species — adding capsicum would mislabel the record; needs a broader soft-rot record or its own entry |
+| Sweet pepper / capsicum | *Polerovirus PLRV* | potato-leafroll | EPPO (Host) | pending: EPPO lists only the genus Capsicum, not the crop; needs a source naming sweet pepper. |
+| Sweet pepper / capsicum | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending: EPPO lists only the genus Capsicum, not the crop; needs a source naming sweet pepper. |
+| Carrot | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Host) | pending: record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding carrot would mislabel it — needs a broader ToLCNDV record or its own entry |
+| Cauliflower | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending: conflicting: Rusinque et al. 2021 review (Biology 10:1163) lists B. oleracea var. botrytis (Cauliflower) as a host in its table but also names cauliflower among non-host rotation crops that prevent M. graminicola development; no field disease report found |
+| Cauliflower | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending: Only a host-list row without infection type (Parrella 2003); needs a field report. |
+| Chilli | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, Dickeya zeae complex); adding chilli would mislabel it — needs a broader Dickeya/soft-rot record or its own entry |
+| Chilli | *Potyvirus batataplumei* | sweetpotato-feathery-mottle | EPPO (Host) | pending: no opened source reports sweet potato feathery mottle virus causing disease in chilli crops; EPPO's only citation for Capsicum annuum is a survey of natural weed/alternative hosts in Syria (Akel et al. 2010, Arab J Plant Prot 28:96-100) — adding chilli to the SPFMV record would overstate it |
+| Cocoa | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt | EPPO (Host) | pending: record langsat-ceratocystis-wilt is named 'Duku Ceratocystis wilt'; adding cocoa would mislabel it — needs a broader Ceratocystis wilt record or its own entry (Ceratocystis wilt of cacao) |
+| Coffee | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt | EPPO (Host) | pending: record langsat-ceratocystis-wilt is named for duku (Duku Ceratocystis wilt); adding coffee (Ceratocystis canker of coffee) would mislabel it — needs a broader record or its own entry |
+| Coffee | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending: Only a host-list row without infection type (Parrella 2003); needs a field report. |
+| Coffee | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending: Coffee-parasitic populations have been split off as Pratylenchus jaehni; older coffee records need re-checking. |
+| Cowpea | *Aphelenchoides besseyi* | white-tip | EPPO (Host) | pending: only source found is a greenhouse inoculation in Brazil (Plant Disease 2022, PMID 34962416) using soybean/cotton 'A. besseyi' populations — Brazilian soybean/cotton populations are now being separated as Aphelenchoides pseudobesseyi (Phytopathology 2026), so the cowpea link to the rice white-tip nematode is uncertain; no natural-infection report opened |
+| Cowpea | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending: Source (Parrella et al. 2003, HAL) is behind a bot check; needs a re-checkable copy or another source. |
+| Cucumber | *Begomovirus coheni* | tylcv | EPPO (Host) | pending: Only source is a Japanese database entry flagged as lacking an adequate description; needs a disease report. |
+| Eggplant | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Host) | pending: record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding eggplant (non-cucurbit) would mislabel it — needs a broader ToLCNDV record or its own entry |
+| Lemongrass | *Potyvirus sacchari* | sugarcane-mosaic | EPPO (Host) | pending: EPPO's lead for Cymbopogon citratus (Bello & Rezende 2026, J Plant Pathol) is annotated 'asymptomatic'; no opened source reports sugarcane mosaic disease in lemongrass, so adding it to the record would mislead |
+| Luffa | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending: EPPO lists only the family Cucurbitaceae (not Luffa) as host; no opened source names luffa and Pratylenchus coffeae |
+| Mango | *Athelia rolfsii* | multiple-southern-blight | APS common names (spot-check) | pending: no opened source names mango and Athelia/Sclerotium rolfsii as a disease association (only lead is the APS common-names list, which cannot be fetched; one 2021 BJSTR pathogenicity paper not used) |
+| Mango | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Host) | pending: record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding mango would mislabel it — needs a broader record or its own entry |
+| Mango | *Botrytis cinerea* | botrytis | APS common names (spot-check) | pending: Source (Australasian Plant Disease Notes 2022) is behind a bot check and not in Europe PMC; needs a re-checkable copy. |
+| Mango | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt | EPPO (Host); APS common names (spot-check) | pending: record langsat-ceratocystis-wilt is named for duku/langsat (Duku Ceratocystis wilt); adding mango would mislabel it — needs a broader record or its own entry (mango wilt/seca) |
+| Mango | *Diaporthe citri* | citrus-melanose | EPPO (Host) | pending: record citrus-melanose is named for citrus (Citrus melanose); adding mango would mislabel it — needs a broader record or its own entry |
+| Mango | *Macrophomina phaseolina* | multiple-charcoal-rot | APS common names (spot-check) | pending: no opened source names mango and Macrophomina phaseolina (only lead is the APS common-names list, not fetchable) |
+| Mango | *Phytophthora palmivora* | p-palmivora | APS common names (spot-check) | pending: Only opened source may be a quarantine interception in Japan, not a field report; needs a disease report. |
+| Mango | *Pythium spp. / Globisporangium spp.* | pythium | APS common names (spot-check) | pending: no opened source names mango and Pythium (only lead is the APS common-names list, not fetchable) |
+| Mango | *Rhizoctonia solani* | rhizoctonia | APS common names (spot-check) | pending: no opened source names mango and Rhizoctonia solani (only lead is the APS common-names list, not fetchable) |
+| Mango | *Rhizopus spp.* | jackfruit-rhizopus | APS common names (spot-check) | pending: record jackfruit-rhizopus is named for jackfruit (Jackfruit Rhizopus rot); adding mango would mislabel it — needs a broader record or its own entry |
+| Melon | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending: no opened source names melon (Cucumis melo) and Pratylenchus coffeae; EPPO lists only the family 'Cucurbitaceae' as Host, without a citation |
+| Okra | *Aphelenchoides besseyi* | white-tip | EPPO (Host) | pending: no opened source names okra and Aphelenchoides besseyi as a disease association; EPPO's only citation for Abelmoschus esculentus is a nematode faunal survey (Samina & Iqbal 2019, Pakistan Journal of Nematology 37:1-20) |
+| Okra | *Pseudocercospora griseola* | bean-angular-leaf-spot | EPPO (Host) | pending: record bean-angular-leaf-spot is named for bean (Angular leaf spot of bean); adding okra would mislabel it; also no opened source names okra and Pseudocercospora griseola (EPPO lists Abelmoschus esculentus as Host with no citation) |
+| Onion | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, D. zeae complex); adding onion would mislabel it — needs a broader Dickeya soft rot record or its own entry |
+| Onion | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending: no opened source names onion and Lasiodiplodia theobromae; EPPO lists only the genus Allium (1ALLG) as host, not Allium cepa |
+| Onion | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending: record rice-root-knot is named for rice (Rice root-knot nematode); adding onion would mislabel it — needs a broader record or its own entry |
+| Onion | *Pospiviroid exocortiscitri* | exocortis | EPPO (Host) | pending: record exocortis is named for citrus (Citrus exocortis); adding onion would mislabel it — needs a broader record or its own entry |
+| Papaya | *Babuvirus musae* | bbtv | EPPO (Host) | pending: record bbtv is named for banana (Banana bunchy top); adding papaya would mislabel it, and no opened source names papaya as a field host of BBTV |
+| Papaya | *Begomovirus solanumdelhiense* | cucurbit-leaf-curl | EPPO (Host) | pending: record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding papaya would mislabel it — needs a broader ToLCNDV record or its own entry |
+| Papaya | *Phytophthora capsici* | p-capsici | APS common names (spot-check) | pending: no opened source names papaya and Phytophthora capsici; papaya Phytophthora rots in opened sources (Qld DAF, Pacific Pests) are attributed to P. palmivora and P. nicotianae — the APS common-names lead was not checked (apsnet.org not accessed) |
+| Papaya | *Potyvirus cucurbitaflavitesselati* | cucurbit-zymv | EPPO (Host) | pending: no opened source names papaya as a natural host of Zucchini yellow mosaic virus (Europe PMC search returned only cucurbit/other-host reports) |
+| Papaya | *Rhizopus spp.* | jackfruit-rhizopus | APS common names (spot-check) | pending: record jackfruit-rhizopus is named for jackfruit (Jackfruit Rhizopus rot); adding papaya would mislabel it — Rhizopus soft rot of papaya fruit is well documented and would fit a broader 'Rhizopus soft rot' record |
+| Papaya | *Verticillium dahliae* | verticillium | APS common names (spot-check) | pending: no opened source names papaya and Verticillium dahliae (Europe PMC title/abstract search returned nothing; APS common-names lead not accessed) |
+| Pineapple | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt | EPPO (Host) | pending: record langsat-ceratocystis-wilt is named for duku/langsat; adding pineapple would mislabel it — needs a broader record or its own entry |
+| Pineapple | *Fusarium fujikuroi* | bakanae, sugarcane-pokkah-boeng, dragonfruit-fusarium-stem-rot | EPPO (Host) | pending: all matched records are named for other crops (bakanae = rice, sugarcane pokkah boeng, dragon fruit Fusarium stem rot); adding pineapple would mislabel them — needs its own entry |
+| Potato | *'Candidatus Phytoplasma trifolii'* | eggplant-little-leaf | EPPO (Host) | pending: record eggplant-little-leaf is named for eggplant (brinjal); adding potato would mislabel it — needs a broader 16SrVI phytoplasma record or its own entry (potato witches' broom) |
+| Potato | *Clavibacter michiganensis* | canker | EPPO (Host) | pending: record canker is 'Tomato bacterial canker'; adding potato would mislabel it — needs a broader record or its own entry (note potato ring rot is the different species C. sepedonicus) |
+| Potato | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple; adding potato would mislabel it — needs a broader Dickeya record or its own entry (Dickeya blackleg/soft rot of potato) |
+| Pumpkin / squash | *Potyvirus batataplumei* | sweetpotato-feathery-mottle | EPPO (Host) | pending: no opened source names pumpkin/squash (Cucurbita) and Sweet potato feathery mottle virus as a natural infection; Europe PMC title/abstract search found none |
+| Rice | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple; adding rice would mislabel it — needs a broader Dickeya record or its own entry (bacterial foot rot of rice, Dickeya zeae) |
+| Shallot | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending: no opened source names shallot/onion and Lasiodiplodia theobromae; EPPO lists only the genus Allium |
+| Shallot | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending: record rice-root-knot is named 'Rice root-knot nematode'; adding shallot would mislabel it — needs a broader record or its own entry |
+| Sugar apple | *Phytophthora nicotianae* | p-nicotianae | EPPO (Host) | pending: EPPO lists only the genus Annona; needs a source naming Annona squamosa. |
+| Sugar apple | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending: Sources name only the genus Annona, not sugar apple; needs a source naming Annona squamosa. |
+| Sugarcane | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, Dickeya zeae complex); adding sugarcane would mislabel it — needs a broader Dickeya/soft-rot record or its own entry |
+| Sweet corn | *'Candidatus Phytoplasma asteris'* | multiple-aster-yellows-phytoplasma | EPPO (Host) | pending: maize records of 'Ca. Phytoplasma asteris' are mostly maize bushy stunt phytoplasma (16SrI), now proposed as a separate species 'Candidatus Phytoplasma zeae', a Dalbulus-transmitted corn pathogen confined to the Americas (Int J Syst Evol Microbiol 2026, PMC13660524); adding sweet corn to the aster-yellows little-leaf record would likely mislead — needs its own entry if at all |
+| Sweet corn | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot); adding sweet corn (Dickeya zeae stalk rot) would mislabel it — needs its own entry |
+| Sweet corn | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending: no peer-reviewed opened source confirms natural maize infection: a 2022 Nematology host test (Europe PMC AGRIS IND607777579) found maize a non-host (RF<1) of three Brazilian M. graminicola biotypes; only a 2025 Research Square preprint reports it in Punjab maize |
+| Sweet corn | *Pyricularia oryzae* | blast | EPPO (Host) | pending: record blast is named for rice (Rice blast); Pyricularia on maize would need its own entry; no opened source names natural maize infection |
+| Sweet potato | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt | EPPO (Host) | pending: record langsat-ceratocystis-wilt is named for duku/langsat (Duku Ceratocystis wilt); sweet potato black rot by Ceratocystis fimbriata sensu stricto is a different disease — needs its own entry |
+| Sweet potato | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, Dickeya zeae complex); EPPO's old Erwinia chrysanthemi host entry covers several Dickeya/Pectobacterium species — adding sweetpotato would mislabel the record; needs a broader soft-rot record or its own entry |
+| Taro | *Babuvirus musae* | bbtv | EPPO (Host) | pending: record bbtv is named for banana (Banana bunchy top); adding taro would mislabel it — and no opened source names taro and BBTV as a field disease association |
+| Taro | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, Dickeya zeae complex); EPPO's old Erwinia chrysanthemi host entry covers several Dickeya/Pectobacterium species — adding taro would mislabel the record; needs a broader soft-rot record or its own entry |
+| Taro | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending: EPPO lists only the subfamily Aroideae (not Colocasia esculenta) as host; no opened source names taro and Pratylenchus coffeae as a disease association |
+| Taro | *Radopholus similis* | banana-burrowing-nematode | EPPO (Host) | pending: EPPO lists only the subfamily Aroideae (not Colocasia esculenta); Pacific Pests corm-rot sheet is for giant swamp taro (Cyrtosperma), not taro — no opened source names taro and Radopholus similis |
+| Tomato | *'Candidatus Phytoplasma trifolii'* | eggplant-little-leaf | EPPO (Host) | pending: record eggplant-little-leaf is named for eggplant (Eggplant little leaf); adding tomato would mislabel it — needs a broader record or its own entry |
+| Tomato | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, D. zeae complex); adding tomato would mislabel it — needs a broader Dickeya soft rot record or its own entry |
+| Winter melon | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending: no opened source names winter melon (Benincasa hispida) and Rotylenchulus reniformis; EPPO lists only the family Cucurbitaceae as host |
 
 ## Missing: no record for the pathogen
 
@@ -1335,3 +1216,4 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Crop | Pathogen | Record | Reference | Decision |
 |---|---|---|---|---|
 | Banana | *Colletotrichum musae* | banana-crown-rot | APS common names (spot-check) | pending: Covered only as one cause of banana crown rot; banana anthracnose on fruit needs its own presentation (spot-check, 2026-12). |
+| Pomelo | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending: no opened source names pomelo (Citrus maxima) and Rotylenchulus reniformis; sources (Nemaplex, CTAHR, EPPO) list only 'citrus'/Citrus at genus level |
