@@ -28,3 +28,12 @@ main>.toolbar{order:-1;background:none;border:0;padding:0;margin-bottom:6px}
 .lib-hero h1{display:none}.lib-hero{margin-bottom:14px}.lib-hero p{font-size:15px;margin:4px 0 0}
 }
 @media(max-width:760px){nav button[data-route=library] .navicon{font-size:25px;line-height:19px}}
+
+.part-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0 22px}
+.part-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:120px;padding:14px 10px;border-radius:14px;font-size:16px;font-weight:650;line-height:1.25;text-align:center;color:var(--ink)}
+.part-tile svg{width:52px;height:52px;color:var(--forest)}
+.part-tile:hover,.part-tile:active{background:var(--mint);border-color:var(--green)}
+.part-title{display:flex;align-items:center;gap:12px;margin:6px 0 4px}.part-title svg{width:44px;height:44px;color:var(--forest);flex:none}.part-title h2{margin:0;font-size:24px}
+.look-choice{background:#fff8ec;border-color:#f0d9b5}
+@media(max-width:760px){.part-grid{grid-template-columns:repeat(2,1fr);gap:8px}.part-tile{min-height:112px;font-size:15px}.part-tile svg{width:46px;height:46px}}
+@media(max-width:760px){main>.lib-hero{order:5;margin-top:4px}}

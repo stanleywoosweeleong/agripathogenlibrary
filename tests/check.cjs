@@ -16,7 +16,10 @@ assert.equal(check("MY_HOSTS.every(h=>/^https:\\/\\//.test(h.url)&&h.quote.lengt
 assert.equal(check("MY_RECORDS.every(r=>DB.find(d=>d.id===resolveId(r.id)).review==='summary')"),true);
 // Library-first: look up a name you were told, or browse by type of sickness; handling is grouped by pathogen type.
 check("lang='en';route='library';q='';sickness='';shell()");
-const home=element('#main').innerHTML;assert.ok(home.includes('data-sickness="rot"')&&home.includes('data-sickness="mildew"'));
+const home=element('#main').innerHTML;assert.ok(['leaf','fruit','flower','stem','root','seedling','whole'].every(p=>home.includes(`data-route="part/${p}"`)),'home shows the plant-part tiles');
+check("part='leaf';render()");assert.ok(element('#main').innerHTML.includes('data-route="part/leaf/spot"')&&element('#main').innerHTML.includes('data-route="part/leaf/look"'),'part page shows what-it-looks-like tiles');
+check("part='root';sickness='rot';render()");assert.ok(element('#main').innerHTML.includes('data-detail="p-cinnamomi"')&&!element('#main').innerHTML.includes('data-detail="black-sigatoka"'),'part + look filters the list');
+check("location.hash='#part/fruit/all';syncRoute()");assert.equal(check("part+'|'+sickness+'|'+route"),'fruit|all|library');check("location.hash='#sick/wilt';syncRoute()");assert.equal(check("part+'|'+sickness"),'|wilt');check("location.hash='';syncRoute();part='';sickness=''");
 assert.ok(!/crop directory|Choose a crop|All crops|data-crop-open|data-part=/i.test(home));
 assert.equal(check("SICKNESS_ORDER.every(k=>SYMPTOMS[k])"),true);
 assert.equal(check("DB.every(d=>d.symptoms.some(s=>SICKNESS_ORDER.includes(s)))"),true,'every record must be reachable from a sickness type');
