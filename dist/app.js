@@ -79,7 +79,7 @@ const words=s=>fold(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const termsOf=s=>words(s).split(' ').filter(Boolean);
 const flat=v=>v==null?[]:Array.isArray(v)?v.flatMap(flat):typeof v==='object'?Object.values(v).flatMap(flat):[String(v)];
 const textCache=new Map();
-const searchText=d=>{if(!textCache.has(d.id))textCache.set(d.id,' '+words(flat([d.sci,d.name,(d.includes||[]).map(m=>[m.name,m.sci]),(d.hostSources||[]).map(h=>h.label.split(' · ').slice(1).join(' ')),d.symptoms.map(s=>SYMPTOMS[s]),GROUPS[d.group],d.crops.map(c=>CROPS[c]),(d.localNames||[]).map(n=>n.name),d.formerName,d.onCrop&&[d.onCrop.primary?.name,d.onCrop.sections.map(x=>[x.name,x.signs])]]).join(' '))+' ');return textCache.get(d.id)};
+const searchText=d=>{if(!textCache.has(d.id))textCache.set(d.id,' '+words(flat([d.sci,d.name,(d.includes||[]).map(m=>[m.name,m.sci]),(d.hostSources||[]).map(h=>h.label.split(' · ').slice(1).join(' ')),d.symptoms.map(s=>SYMPTOMS[s]),GROUPS[d.group],d.crops.map(c=>CROPS[c]),(d.localNames||[]).map(n=>n.name),d.aliases||[],d.formerName,d.onCrop&&[d.onCrop.primary?.name,d.onCrop.sections.map(x=>[x.name,x.signs])]]).join(' '))+' ');return textCache.get(d.id)};
 // One- and two-letter pieces (C., f. sp., pv.) must start a word; longer pieces may sit inside a word; Chinese matches anywhere.
 const hasTerm=(text,term)=>/[㐀-鿿]/.test(term)||term.length>2?text.includes(term):text.includes(' '+term);
 const rankCause=d=>(d.review==='summary'?0:2)+(d.malaysia?0:1);
@@ -104,7 +104,7 @@ function filterRecords(){let terms=termsOf(q);const base=d=>(!group||d.group===g
 // Umbrella entries (genus, species complex, disease complex) are labelled so they are not read as one exact pathogen.
 const isGroupEntry=d=>!!d.type&&d.type!=='species';
 const cropDiseaseNamesAll=d=>(d.onCrop?[d.onCrop.primary?.name,...d.onCrop.sections.map(x=>x.name)]:[]).concat(d.formerName||[]).filter(Boolean).flatMap(n=>[n.en,n.zh,n.ms]);
-const nameCache=new Map();const nameText=d=>{if(!nameCache.has(d.id))nameCache.set(d.id,' '+words([d.name.en,d.name.zh,d.name.ms,d.sci||'',...(d.localNames||[]).map(n=>n.name),...(d.formerName?[d.formerName.en,d.formerName.zh,d.formerName.ms]:[]),...(d.includes||[]).flatMap(m=>[m.name.en,m.name.zh,m.name.ms,m.sci])].join(' | '))+' ');return nameCache.get(d.id)};
+const nameCache=new Map();const nameText=d=>{if(!nameCache.has(d.id))nameCache.set(d.id,' '+words([d.name.en,d.name.zh,d.name.ms,d.sci||'',...(d.localNames||[]).map(n=>n.name),...(d.aliases||[]),...(d.formerName?[d.formerName.en,d.formerName.zh,d.formerName.ms]:[]),...(d.includes||[]).flatMap(m=>[m.name.en,m.name.zh,m.name.ms,m.sci])].join(' | '))+' ');return nameCache.get(d.id)};
 let sickness='';
 function playbook(g,open=false){const p=PLAYBOOKS[g];if(!p)return '';const list=(k,cls)=>p[k]?.length?`<h4>${t(k==='works'?'pbWorks':k==='doesNot'?'pbNot':'pbConfirm')}</h4><ul class="${cls}">${p[k].map(b=>`<li>${esc(t(b))}${[...new Map(b.sources.map(s=>[s.url,s])).values()].map(s=>` <span class="cite">[${esc(s.label.split(' · ')[0])}]</span>`).join('')}</li>`).join('')}</ul>`:'';return `<details class="playbook" ${open?'open':''}><summary>${t('pbTitle')} · ${t(GROUPS[g])}</summary>${list('works','pb-works')}${list('doesNot','pb-not')}${list('confirm','pb-confirm')}</details>`}
 // Tap-the-plant entry (same line-drawing style as the DurianIPM app): part → what it looks like → pathogens.

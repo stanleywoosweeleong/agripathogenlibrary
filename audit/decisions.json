@@ -1199,6 +1199,11 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
+ "chilli|PLRV00": {
+  "status": "pending",
+  "reason": "EPPO lists only the genus Capsicum, not chilli; needs a source naming chilli.",
+  "reviewed": "2026-12-02"
+ },
  "chilli|PSDMCI": {
   "status": "pending",
   "reason": "",
@@ -1702,11 +1707,6 @@
  "cowpea|AMV000": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "cowpea|APLOBE": {
-  "status": "pending",
-  "reason": "unchanged: only source is a greenhouse host test with Brazilian soybean/cotton 'A. besseyi' populations (PMID 34962416), now being assigned to A. pseudobesseyi (Phytopathology 2026, PMID 42044305); no natural-infection report",
   "reviewed": "2026-12-02"
  },
  "cowpea|CABMV0": {
@@ -4707,11 +4707,6 @@
  "sweetpotato|APLOFR": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "sweetpotato|CERAFI": {
-  "status": "excluded",
-  "reason": "Sweet potato black rot is caused by the host-specialised sweet potato lineage, to which the name C. fimbriata sensu stricto is now restricted (Engelbrecht & Harrington 2005, DOI 10.3852/mycologia.97.1.57: lineages 'host-specialized to cacao (Theobroma cacao), sweet potato (Ipomoea batatas) and sycamore'; Harrington et al. 2024, DOI 10.1080/00275514.2023.2284070: 'the name C. fimbriata is restricted to the widely dispersed Ipomoea strain'). It is a storage-root rot, a different disease from the tree wilt; needs its own entry.",
   "reviewed": "2026-12-02"
  },
  "sweetpotato|DITYDE": {
