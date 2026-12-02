@@ -306,7 +306,9 @@ dialog .actions{justify-content:center;margin-top:6px}
    scroll (otherwise desktop content jumps sideways by the scrollbar width when switching tabs), and give every
    sidebar item the same height (a label that wraps to two lines made its highlight taller than the others). */
 html{overflow-y:scroll}
-html:has(dialog[open]),html:has(body.picking){overflow:hidden}
+/* While a record or the language picker is open the page is locked; padding the width of the hidden
+   scrollbar (measured by app.js as --sbw) keeps the page behind from shifting sideways. */
+html:has(dialog[open]),html:has(body.picking){overflow:hidden;padding-right:var(--sbw,0px)}
 @media(min-width:761px){nav{grid-auto-rows:1fr}nav button{line-height:1.3}}
 /* Per-crop disease sections inside a pathogen record */
 .crop-sections{list-style:none;padding:0;margin:0 0 6px}

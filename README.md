@@ -23,8 +23,8 @@ There is no crop directory or crop filter: crops appear only as the list of crop
 ## Current content
 
 - 225 pathogen entries across ten pathogen types (including algae and parasitic plants), each listing the crops it affects and the plant parts it attacks; every entry carries prevention and response guidance.
-- All 215 entries with a sourced "How to recognise it / How to tell it apart" section (`dist/enrich.js`).
-- 95 entries with a second source showing the disease has been reported in Malaysia.
+- All 225 entries with a sourced "How to recognise it / How to tell it apart" section (`dist/enrich.js`).
+- 149 entries with a second source showing the disease has been reported in Malaysia.
 - 23 "not a disease" look-alikes (pests, nutrient, water, sun and chemical damage) shown beside matching diseases.
 - Ten sourced handling guides, one per pathogen type.
 - Crops include tropical fruits, vegetables, roots and culinary crops, plus black pepper, cocoa, oil palm, sugarcane, coffee and soybean.

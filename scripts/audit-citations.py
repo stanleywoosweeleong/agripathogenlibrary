@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-audit the citations in dist/malaysia.js and the handling guides in dist/sickness.js.
+"""Re-audit the citations in dist/malaysia.js, the per-crop sections in dist/oncrop.js and the handling guides in dist/sickness.js.
 
 For every record source, Malaysian report and added host, download the cited page and
 check that the stored quote still appears in it. Needs network access; PDFs need
@@ -30,8 +30,25 @@ def norm(s):
 
 def page_text(url):
     pmc = re.search(r'pmc\.ncbi\.nlm\.nih\.gov/articles/(PMC\d+)', url)
-    if pmc:  # PMC blocks scripts; Europe PMC serves the same full text.
-        url = f'https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc.group(1)}/fullTextXML'
+    if pmc:  # PMC blocks scripts; Europe PMC serves the same full text, NCBI's BioC API as a fallback.
+        try:
+            req = urllib.request.Request(f'https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc.group(1)}/fullTextXML', headers={'User-Agent': UA})
+            raw = urllib.request.urlopen(req, timeout=60).read()
+            if len(raw) > 2000:
+                return re.sub(r'<[^>]+>', ' ', raw.decode('utf8', 'ignore'))
+        except Exception:  # noqa: BLE001
+            pass
+        req = urllib.request.Request(f'https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/{pmc.group(1)}/unicode', headers={'User-Agent': UA})
+        out = []
+        def walk(o):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    out.append(v) if k == 'text' and isinstance(v, str) else walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+        walk(json.loads(urllib.request.urlopen(req, timeout=60).read()))
+        return ' '.join(out)
     req = urllib.request.Request(url, headers={'User-Agent': UA})
     raw = urllib.request.urlopen(req, timeout=60).read()
     if raw[:4] == b'%PDF':
@@ -121,6 +138,10 @@ def main():
                     items.append((f"pb {json.loads(g)}.{k}.{i}", src['url'], src['quote']))
     for h in block(js, 'MY_HOSTS'):
         items.append((f"{h['record']} + {h['crop']}", h['url'], h['quote']))
+    for o in block((DIST / 'oncrop.js').read_text(encoding='utf8'), 'ONCROP'):   # per-crop disease sections
+        for sec in o['sections']:
+            for src in sec['sources']:
+                items.append((f"{o['id']} on {'+'.join(sec['crops'])}", src['url'], src['quote']))
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(audit, items))
     for status, label, url in sorted(results):

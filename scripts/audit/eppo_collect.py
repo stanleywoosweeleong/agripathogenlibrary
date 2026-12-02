@@ -1,7 +1,8 @@
 # Collect host -> pathogen records from the EPPO Global Database for every Fieldwise crop.
 # Run from a scratch folder: python3 <repo>/scripts/audit/eppo_collect.py
 # Writes eppo/reference-raw.json there (pages cached in eppo/cache). Polite: one request at a time.
-import json, re, os, time, html, subprocess, urllib.parse
+import json, re, os, sys, time, html, subprocess, urllib.parse
+FAILED = []   # fetches that never succeeded: the run exits with an error so no pair is silently lost
 UA = 'Mozilla/5.0 (X11; Linux x86_64) FieldwiseCoverageAudit/1.0'
 os.makedirs('eppo/cache', exist_ok=True)
 
@@ -15,6 +16,7 @@ def get(url):
         if code == '200':
             open(f, 'w', encoding='utf8').write(body); time.sleep(0.4); return body
         time.sleep(3 * (attempt + 1))
+    FAILED.append(url); print('FETCH FAILED', url, file=sys.stderr, flush=True)
     return ''
 
 CROPS = {
@@ -54,6 +56,7 @@ taxa = {}
 def taxon(code):
     if code in taxa: return taxa[code]
     h = get('https://gd.eppo.int/taxon/' + code)
+    if not h: return {'kingdom': '', 'phylum': '', 'names': []}   # not cached: a rerun retries it
     t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h)))
     m = re.search(r'Kingdom (.+?) \( 1\w+ \)', t)
     king = m.group(1).strip() if m else ''
@@ -77,9 +80,11 @@ for crop, hosts in CROPS.items():
             pc, pname, ptype = m.group(1), html.unescape(m.group(2)).strip(), m.group(3).strip()
             tx = taxon(pc)
             if tx['kingdom'] not in PATHOGEN_KINGDOMS and tx['phylum'] != 'Nematoda': continue
-            if tx['kingdom'] == 'Chromista' and not re.search(r'Oomycota|Peronospor', tx['phylum'] + ' '.join(tx['names']) + pname): pass
             out['pathogens'][pc] = {'name': pname, **tx}
             out['crops'][crop]['pests'].append({'code': pc, 'name': pname, 'type': ptype, 'host': code})
     print(crop, codes, len(out['crops'][crop]['pests']), flush=True)
 json.dump(out, open('eppo/reference-raw.json', 'w'), indent=1, ensure_ascii=False)
 print('pathogens', len(out['pathogens']))
+if FAILED:
+    print(f'{len(FAILED)} page(s) could not be fetched; the reference would be incomplete. Rerun (pages already fetched are cached).', file=sys.stderr)
+    sys.exit(1)
