@@ -114,7 +114,7 @@ Tests can only check what has been entered; they cannot notice what is missing. 
 
 Every pair that is not covered needs a reviewed decision in `audit/decisions.json`: `pending` (still to research) or `excluded` with a reason (e.g. not in the tropics, an old record, a name now in another genus). `tests/check.cjs` fails when a pair has no decision, so a gap cannot go unnoticed. EPPO's experimental, artificial and doubtful host records are tracked but need no decision.
 
-The reference is a research queue, not evidence. A listed pair says only that a checklist links the two; anything added to the library still needs its own verified source and quote, and Malaysian occurrence is checked separately. EPPO concentrates on regulated pests, so the list is not complete either, which is why no overall "percent complete" is given. Rebuild the EPPO part with the collector in the research workspace, then run `--init` to add `pending` decisions for new pairs.
+The reference is a research queue, not evidence. A listed pair says only that a checklist links the two; anything added to the library still needs its own verified source and quote, and Malaysian occurrence is checked separately. EPPO concentrates on regulated pests, so the list is not complete either, which is why no overall "percent complete" is given. To refresh it, run `scripts/audit/eppo_collect.py` and `scripts/audit/build_reference.py` from a scratch folder, then `node scripts/coverage-audit.cjs --init` to add `pending` decisions for any new pairs.
 
 ## Settings and first launch
 
