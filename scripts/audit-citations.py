@@ -28,6 +28,19 @@ def norm(s):
     return re.sub(r'[^a-z0-9]+', ' ', html.unescape(s).lower()).strip()
 
 
+def fetch(url):
+    """Download with urllib; if that fails (TLS through a proxy, slow servers), retry once with curl."""
+    try:
+        return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60).read()
+    except Exception:  # noqa: BLE001
+        if not shutil.which('curl'):
+            raise
+        r = subprocess.run(['curl', '-sfL', '--max-time', '120', '-A', UA, url], capture_output=True)
+        if r.returncode or not r.stdout:
+            raise RuntimeError(f'curl failed ({r.returncode})')
+        return r.stdout
+
+
 def page_text(url):
     pmc = re.search(r'pmc\.ncbi\.nlm\.nih\.gov/articles/(PMC\d+)', url)
     if pmc:  # PMC blocks scripts; Europe PMC serves the same full text, NCBI's BioC API as a fallback.
@@ -47,10 +60,16 @@ def page_text(url):
             elif isinstance(o, list):
                 for v in o:
                     walk(v)
-        walk(json.loads(urllib.request.urlopen(req, timeout=60).read()))
-        return ' '.join(out)
-    req = urllib.request.Request(url, headers={'User-Agent': UA})
-    raw = urllib.request.urlopen(req, timeout=60).read()
+        try:
+            walk(json.loads(urllib.request.urlopen(req, timeout=60).read()))
+        except Exception:  # noqa: BLE001 - not in the open-access set
+            pass
+        if out:
+            return ' '.join(out)
+        rec = json.loads(fetch(f'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:{pmc.group(1)}&resultType=core&format=json'))
+        r = (rec.get('resultList', {}).get('result') or [{}])[0]
+        return (r.get('title') or '') + ' ' + (r.get('abstractText') or '')
+    raw = fetch(url)
     if raw[:4] == b'%PDF':
         if not shutil.which('pdftotext'):
             raise RuntimeError('pdftotext not installed')
@@ -85,6 +104,23 @@ MANUAL = {
     'pb phytoplasma.works.0': 'UMN aster yellows: infected plants should be removed and destroyed',
     'pb protist.works.1': 'NC State clubroot: drainage and raised beds reduce severity',
     'chilli-cercospora source': 'Pacific Pests sheet: Cercospora capsici; hosts Capsicum annuum and C. frutescens',
+    # Checked by reading the page text (2026-12): the quote is there, but scanning, markup or layout breaks it up.
+    'tmv malaysia': 'JIRCAS TARS 23 (scanned): "tobacco mosaic virus (TMV) ... were isolated from chilli plants in West Malaysia"',
+    'tomv malaysia': 'JIRCAS TARS 23 (scanned): "Some tomato plants in Cameron Highlands showed mosaic symptoms ... TMV tomato strain alone"',
+    'cmv malaysia': 'JIRCAS TARS 23 (scanned): "cucumber mosaic virus (CMV) ... were isolated from chilli plants in West Malaysia"',
+    'tylcv malaysia': 'JIRCAS TARS 23 (scanned): lowland tomato plants with yellow leaf curl symptoms, TYLCV, whiteflies',
+    'tswv malaysia': 'JIRCAS TARS 23 (scanned): "tomato spotted wilt virus (TSWV) ... isolated from chilli plants in West Malaysia"',
+    'brassica-turnip-mosaic malaysia': 'JIRCAS TARS 23 (scanned): "TuMV, however, was isolated from Pack-Choy ... Johor"',
+    'rice-root source': 'CDFA Hirschmanniella oryzae PDF: the "fi" ligature in "finally" is lost in the text layer',
+    'rice-root recognise': 'same CDFA PDF, same ligature',
+    'onion-stemphylium-leaf-blight source': 'Cornell page: the sentence is split across many inline spans',
+    'lookalike-blossom-end-rot look-alike': 'Iowa State page: a link splits the word "disorder"',
+    'banana-burrowing-nematode + blackpepper': 'UNIMAS BJRST PDF: a column break interrupts the sentence',
+    'multiple-charcoal-rot source': 'Pacific Pests bean charcoal rot sheet: both quoted parts present, one is under three words',
+    'papaya-dieback recognise': 'Mol Plant Pathol / PMC3039941: a reference number sits inside the sentence ("Maktar et al. [4]")',
+    'shallot-onion-yellow-dwarf recognise': 'WSU onion virus card PDF: "straw-colored" loses its hyphen at a line break',
+    'banana-bract-mosaic source': 'Confirmed by reading the article when added (allow list); full text not open to scripts',
+    'blackpepper-yellow-mottle source': 'Confirmed by reading the article when added (allow list); full text not open to scripts',
     'rhizoctonia + papaya': 'NHB papaya PDF: "Damping-Off (Rhizoctonia solani)" under Papaya Diseases (the two quote parts are far apart)',
     'tswv + mustard': 'PPJ 2020 Table 3 "Infection rate of TSWV in detected weeds" lists Brassica juncea (table layout)',
 }
