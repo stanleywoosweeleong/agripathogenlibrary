@@ -85,6 +85,8 @@ MANUAL = {
     'pb phytoplasma.works.0': 'UMN aster yellows: infected plants should be removed and destroyed',
     'pb protist.works.1': 'NC State clubroot: drainage and raised beds reduce severity',
     'chilli-cercospora source': 'Pacific Pests sheet: Cercospora capsici; hosts Capsicum annuum and C. frutescens',
+    'rhizoctonia + papaya': 'NHB papaya PDF: "Damping-Off (Rhizoctonia solani)" under Papaya Diseases (the two quote parts are far apart)',
+    'tswv + mustard': 'PPJ 2020 Table 3 "Infection rate of TSWV in detected weeds" lists Brassica juncea (table layout)',
 }
 
 
