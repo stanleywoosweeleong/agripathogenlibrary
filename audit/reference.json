@@ -25956,6 +25956,24 @@
   },
   {
    "crop": "soybean",
+   "key": "name:athelia-rolfsii",
+   "names": [
+    "Athelia rolfsii",
+    "Sclerotium rolfsii",
+    "Agroathelia rolfsii"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30841109%20AND%20SRC:MED&format=json&resultType=core",
+     "label": "Plant Disease (2000) · Effect of Chloride and Soybean Cultivar on Yield and the Development of Sudden Death Syndrome, Soybean Cyst Nematode, and Southern Blight (Europe PMC record)",
+     "disease": "Southern blight (Sclerotium blight)"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
    "key": "BGMV00",
    "names": [
     "Begomovirus costai",
@@ -26042,6 +26060,13 @@
      "source": "EPPO",
      "type": "Major host",
      "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    },
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:IND609489669%20AND%20SRC:AGR&format=json&resultType=core",
+     "label": "Plant Pathology (2026) · From Seed to Field: Investigating Cowpea Mild Mottle Virus (CPMMV) Persistence in Soybean Seeds (Europe PMC/AGRIS record)",
+     "disease": "Cowpea mild mottle (stem necrosis, veinal necrosis and bud blight)"
     }
    ]
   },
@@ -26059,6 +26084,29 @@
      "source": "EPPO",
      "type": "Major host",
      "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    },
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30695960%20AND%20SRC:MED&format=json&resultType=core",
+     "label": "Plant Disease (2015) · Fungicide Resistance in Cercospora kikuchii, a Soybean Pathogen (Europe PMC record)",
+     "disease": "Cercospora leaf blight and purple seed stain"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "name:cercospora-sojina",
+   "names": [
+    "Cercospora sojina"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41957394%20AND%20SRC:MED&format=json&resultType=core",
+     "label": "Scientific Reports (2026) · Modeling the environment-related risk of frogeye leaf spot (Cercospora sojina) in soybean across the United States (Europe PMC record)",
+     "disease": "Frogeye leaf spot"
     }
    ]
   },
@@ -26073,6 +26121,40 @@
      "source": "EPPO",
      "type": "Host",
      "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "name:colletotrichum-truncatum",
+   "names": [
+    "Colletotrichum truncatum",
+    "Colletotrichum capsici",
+    "Colletotrichum gloeosporioides (also reported on soybean in Malaysia)"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30722625%20AND%20SRC:MED&format=json&resultType=core",
+     "label": "Plant Disease (2013) · First Report of Anthracnose Caused by Colletotrichum gloeosporioides on Soybean (Glycine max) in Malaysia (Europe PMC record)",
+     "disease": "Anthracnose"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "name:corynespora-cassiicola",
+   "names": [
+    "Corynespora cassiicola"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:IND607626468%20AND%20SRC:AGR&format=json&resultType=core",
+     "label": "Plant Disease (2022) · First Report of Corynespora cassiicola Causing Target Spot on Soybean in Taiwan (Europe PMC/AGRIS record)",
+     "disease": "Target spot"
     }
    ]
   },
@@ -26128,6 +26210,24 @@
      "source": "EPPO",
      "type": "Major host",
      "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "name:diaporthe-longicolla",
+   "names": [
+    "Diaporthe longicolla",
+    "Phomopsis longicolla",
+    "Diaporthe/Phomopsis complex"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42636247%20AND%20SRC:MED&format=json&resultType=core",
+     "label": "PLOS ONE (2026) · Multi-year evaluation and release of improved soybean lines for resistance to Phomopsis seed decay (Europe PMC record)",
+     "disease": "Phomopsis seed decay, pod and stem blight"
     }
    ]
   },
@@ -26189,6 +26289,25 @@
      "source": "EPPO",
      "type": "Host",
      "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "name:fusarium-spp",
+   "names": [
+    "Fusarium spp.",
+    "Fusarium solani species complex",
+    "Fusarium oxysporum species complex",
+    "Fusarium incarnatum-equiseti species complex"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:IND609464873%20AND%20SRC:AGR&format=json&resultType=core",
+     "label": "Journal of Phytopathology (2026) · Fusarium Species Associated With Soybean Root Rot in Northern Thailand (Europe PMC/AGRIS record)",
+     "disease": "Fusarium root rot"
     }
    ]
   },
@@ -26259,6 +26378,22 @@
      "source": "EPPO",
      "type": "Major host",
      "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "name:macrophomina-phaseolina",
+   "names": [
+    "Macrophomina phaseolina"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:37965372%20AND%20SRC:MED&format=json&resultType=core",
+     "label": "Vavilovskii Zhurnal Genetiki i Selektsii (2023) · Genome-wide association study for charcoal rot resistance in soybean harvested in Kazakhstan (Europe PMC record)",
+     "disease": "Charcoal rot"
     }
    ]
   },
@@ -26348,6 +26483,44 @@
      "source": "EPPO",
      "type": "Host",
      "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "name:meloidogyne-spp",
+   "names": [
+    "Meloidogyne spp.",
+    "Meloidogyne incognita",
+    "Meloidogyne javanica",
+    "Meloidogyne arenaria"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41160124%20AND%20SRC:MED&format=json&resultType=core",
+     "label": "Theoretical and Applied Genetics (2025) · Candidate genes at the Rmi1 locus for resistance to Meloidogyne incognita in soybean (Europe PMC record)",
+     "disease": "Root-knot"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "name:mungbean-yellow-mosaic-india-virus",
+   "names": [
+    "Mungbean yellow mosaic India virus",
+    "MYMIV",
+    "Mungbean yellow mosaic virus (MYMV)",
+    "Begomovirus vignaradiataindiaense"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:IND500699251%20AND%20SRC:AGR&format=json&resultType=core",
+     "label": "Annals of Applied Biology (2013) · Genetic diversity of legume yellow mosaic begomoviruses in Indonesia and Vietnam (Europe PMC/AGRIS record)",
+     "disease": "Yellow mosaic"
     }
    ]
   },
@@ -26480,6 +26653,13 @@
      "source": "EPPO",
      "type": "Major host",
      "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    },
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30267765%20AND%20SRC:MED&format=json&resultType=core",
+     "label": "Genomics (2019) · Transcriptome analysis of soybean WRKY TFs in response to Peronospora manshurica infection (Europe PMC record)",
+     "disease": "Downy mildew"
     }
    ]
   },
@@ -26496,6 +26676,13 @@
      "source": "EPPO",
      "type": "Major host",
      "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    },
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:IND44351949%20AND%20SRC:AGR&format=json&resultType=core",
+     "label": "Field Crops Research (2010) · Evaluation of soybean for resistance to soybean rust in Vietnam (Europe PMC/AGRIS record)",
+     "disease": "Soybean rust"
     }
    ]
   },
@@ -26615,6 +26802,23 @@
   },
   {
    "crop": "soybean",
+   "key": "name:rhizoctonia-solani",
+   "names": [
+    "Rhizoctonia solani",
+    "Thanatephorus cucumeris"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:38514043%20AND%20SRC:MED&format=json&resultType=core",
+     "label": "Phytopathology (2024) · Development of a Greenhouse Assay to Screen Soybean Varieties for Resistance to Aerial Blight Caused by Rhizoctonia solani Anastomosis Group 1-IA (Europe PMC record)",
+     "disease": "Rhizoctonia aerial (web) blight, root and hypocotyl rot"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
    "key": "SEPTGL",
    "names": [
     "Septoria glycines",
@@ -26626,6 +26830,42 @@
      "source": "EPPO",
      "type": "Major host",
      "url": "https://gd.eppo.int/taxon/GLXMA/pests"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "name:soybean-mosaic-virus",
+   "names": [
+    "Soybean mosaic virus",
+    "SMV",
+    "Potyvirus glycitessellati"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29134790%20AND%20SRC:MED&format=json&resultType=core",
+     "label": "Molecular Plant Pathology (2018) · Soybean mosaic virus: a successful potyvirus with a wide distribution but restricted natural host range (Europe PMC record)",
+     "disease": "Soybean mosaic"
+    }
+   ]
+  },
+  {
+   "crop": "soybean",
+   "key": "name:xanthomonas-citri-pv-glycines",
+   "names": [
+    "Xanthomonas citri pv. glycines",
+    "Xanthomonas axonopodis pv. glycines",
+    "Xanthomonas campestris pv. glycines"
+   ],
+   "refs": [
+    {
+     "source": "Regional checklist",
+     "type": "",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:IND43717302%20AND%20SRC:AGR&format=json&resultType=core",
+     "label": "Plant Pathology (2005) · Aggressiveness of Xanthomonas axonopodis pv. glycines isolates to soybean and hypersensitivity responses by other plants (Thailand; Europe PMC/AGRIS record)",
+     "disease": "Bacterial pustule"
     }
    ]
   },

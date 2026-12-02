@@ -4124,22 +4124,12 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "soybean|APLOBE": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
  "soybean|ASDV00": {
   "status": "pending",
   "reason": "",
   "reviewed": "2026-12-02"
  },
  "soybean|BGMV00": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "soybean|CERCKI": {
   "status": "pending",
   "reason": "",
   "reviewed": "2026-12-02"
@@ -4176,7 +4166,7 @@
  },
  "soybean|GIBBFU": {
   "status": "pending",
-  "reason": "",
+  "reason": "Matched record bakanae is named for the rice disease (Bakanae, foolish seedling); adding soybean would mislabel it - needs a per-crop section or broader name. Source exists if wanted: Plant Disease (2020) 'Occurrence of Root Rot Caused by Fusarium fujikuroi on Soybean (Glycine max) in the Central Eastern Regions, China' (Europe PMC/AGRIS IND606854536) and Plant Disease (2022) 'First Report of Fusarium fujikuroi Causing Root Rot and Seedling Elongation of Soybean in Indiana' (AGRIS IND607626488).",
   "reviewed": "2026-12-02"
  },
  "soybean|GRSV00": {
@@ -4194,42 +4184,12 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "soybean|MELGET": {
+ "soybean|name:diaporthe-longicolla": {
   "status": "pending",
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "soybean|MELGGC": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "soybean|MELGLC": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "soybean|MELGMA": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "soybean|MELGMY": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "soybean|MELGNA": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "soybean|PEROMA": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "soybean|PHAKPA": {
+ "soybean|name:mungbean-yellow-mosaic-india-virus": {
   "status": "pending",
   "reason": "",
   "reviewed": "2026-12-02"
@@ -4254,16 +4214,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "soybean|PYTHIR": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "soybean|PYTHMY": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
  "soybean|SBDV00": {
   "status": "pending",
   "reason": "",
@@ -4284,11 +4234,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "soybean|TOLCND": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
  "soybean|TOSRV0": {
   "status": "pending",
   "reason": "",
@@ -4300,11 +4245,6 @@
   "reviewed": "2026-12-02"
  },
  "soybean|TSV000": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "soybean|TSWV00": {
   "status": "pending",
   "reason": "",
   "reviewed": "2026-12-02"
