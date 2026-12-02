@@ -29,6 +29,7 @@ for(const [term,id] of [['karah','blast'],['稻瘟','blast'],['Sclerotium rolfsi
 const ranked=JSON.parse(check("q='rot';JSON.stringify(filterRecords().map(d=>(nameText(d).includes('rot')?0:10)+rankCause(d)))"));assert.deepEqual(ranked,[...ranked].sort((a,b)=>a-b));
 assert.equal(check("q='coffee leaf rust';filterRecords()[0].id"),'coffee-leaf-rust','exact name matches rank first');
 assert.equal(check("isGroupEntry(DB.find(d=>d.id==='chilli-anthracnose'))"),true);assert.equal(check("isGroupEntry(DB.find(d=>d.id==='legume-bcmv'))"),false);
+check("route='library';shell()");assert.ok(/<button id="install" hidden>/.test(element('#topbar').innerHTML),'install button hidden unless the browser can install');
 for(const term of ['tr4','panama','tropical race 4'])assert.equal(check(`q='${term}';filterRecords()[0].id`),'fusarium',`merged entries stay findable: ${term}`);
 check("q='zzqq-not-real';shell()");assert.ok(element('#main').innerHTML.includes('id="cards"'));check("updateCards()");assert.ok(element('#cards').innerHTML.includes('may not be a real disease name'));
 check("q='';sickness=''");
