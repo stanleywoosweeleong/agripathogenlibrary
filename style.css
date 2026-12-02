@@ -70,3 +70,5 @@ details.habit[open]{padding-bottom:12px}
 .guide-title{margin:8px 0}.guide-title .badge{font-size:20px;padding:6px 12px}
 @media(max-width:760px){.brand .lang-select{max-width:none}.guide-grid{grid-template-columns:repeat(2,1fr)}.sick-title{font-size:20px}}
 .row-crops{font-size:12.5px;color:#4d5f58;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.group-block>summary{flex-wrap:wrap}.peek{flex-basis:100%;order:3;font-size:13px;font-weight:500;color:#4d5f58;margin-top:-4px}
+details.group-block>summary::after{order:2}
