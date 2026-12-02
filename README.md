@@ -96,7 +96,7 @@ node scripts/sync-pages.cjs
 node tests/check.cjs
 ```
 
-The sync script mirrors the maintained app to the repository root, where GitHub Pages serves `main`. `.nojekyll` disables Jekyll processing. Commit both source and mirrored files. The tests enforce their equality. Bump the service-worker cache version when releasing changed offline assets.
+The sync script mirrors the maintained app to the repository root, where GitHub Pages serves `main`. `.nojekyll` disables Jekyll processing. Commit both source and mirrored files. The tests enforce their equality. There is no cache version to bump: just push. GitHub Pages publishes in a minute or two; installed apps check every file with the server when they open or come back on screen and show "A new version is ready · Refresh". The service worker keeps one fixed cache (`fieldwise-shell`) and only ever deletes caches whose names start with `fieldwise-`, so other apps on the same github.io domain are untouched.
 
 The original private Sites identity is retained in `.openai/hosting.json`; GitHub Pages is the user-requested public deployment. Publishing to GitHub does not automatically update that separate private Site.
 
@@ -105,3 +105,7 @@ The original private Sites identity is retained in `.openai/hosting.json`; GitHu
 Automated checks cover data integrity, translations, search/filter logic, the problem finder (every record reachable, ranking), detail states, HTML escaping, backup record validation, PWA assets and Pages mirror parity. They use a small DOM stub and do not replace browser testing. Expert review, complete crop coverage, images, regional occurrence, current product registrations, and specialist translation review remain unfinished.
 
 Notes stay in the current browser. They do not synchronize across devices, and clearing browser data may remove them. Export backups regularly.
+
+## Settings and first launch
+
+On the very first launch (no saved language) a full-screen picker asks for 中文 / English / Bahasa Melayu; the choice is remembered on the device. The Settings cog (bottom bar on phones, sidebar on desktop) changes language, appearance (light, dark, or follow the phone; light is the default for daylight use) and text size (standard, large, extra large). All three are saved in this browser only.
