@@ -29,7 +29,7 @@ assert.equal(check("DB.filter(d=>d.symptoms.includes('wilt')).length"),(wilt.mat
 assert.ok(check("DB.find(d=>d.id==='downy').symptoms.includes('mildew')"));
 // Names farmers hear: Malay, Chinese, old scientific names and accents all find the record.
 for(const [term,id] of [['karah','blast'],['稻瘟','blast'],['Sclerotium rolfsii','multiple-southern-blight'],['erwinia','papaya-dieback'],['layu bakteria','bacterial-wilt']]){check(`q=${JSON.stringify(term)};sickness=''`);assert.ok(check(`filterRecords().some(d=>d.id==='${id}')`),term)}
-const ranked=JSON.parse(check("q='rot';JSON.stringify(filterRecords().map(d=>((' '+words(t(d.name))+' ').includes(' rot')?0:nameText(d).includes(' rot')?10:nameText(d).includes('rot')?20:30)+rankCause(d)))"));assert.deepEqual(ranked,[...ranked].sort((a,b)=>a-b));
+const ranked=JSON.parse(check("q='rot';JSON.stringify(filterRecords().map(d=>((' '+words(t(d.name))+' ').includes(' rot')?0:nameText(d).includes(' rot')?10:nameText(d).includes('rot')?20:(' '+words(cropDiseaseNamesAll(d).join(' | '))+' ').includes(' rot')?30:(' '+words(cropDiseaseNamesAll(d).join(' | '))+' ').includes('rot')?40:50)+rankCause(d)))"));assert.deepEqual(ranked,[...ranked].sort((a,b)=>a-b));
 assert.equal(check("q='coffee leaf rust';filterRecords()[0].id"),'coffee-leaf-rust','exact name matches rank first');
 assert.ok(check("DB.every(d=>['species','species-complex','genus','disease-complex'].includes(d.type))"),'every record has an explicit type');
 assert.equal(check("DB.find(d=>d.id==='chilli-anthracnose').type"),'genus');assert.equal(check("DB.find(d=>d.id==='fusarium').type"),'species-complex');assert.equal(check("DB.find(d=>d.id==='banana-crown-rot').type"),'disease-complex');assert.equal(check("isGroupEntry(DB.find(d=>d.id==='legume-bcmv'))"),false);
@@ -133,9 +133,13 @@ const html=fs.readFileSync('dist/index.html','utf8'),sw=fs.readFileSync('dist/sw
 assert.ok(html.indexOf('data.js')<html.indexOf('tropical.js')&&html.indexOf('tropical.js')<html.indexOf('app.js'));
 assert.ok(sw.includes("'./tropical.js'"));
 for(const name of fs.readdirSync('dist'))if(fs.statSync('dist/'+name).isFile())assert.equal(fs.readFileSync(name).equals(fs.readFileSync('dist/'+name)),true,`Pages mirror differs: ${name}`);
+// Per-crop disease sections: valid crops, sourced, in the record's crop list, and old/crop disease names still find the record.
+assert.equal(check("ONCROP.length>0&&ONCROP.every(o=>{const d=DB.find(x=>x.id===o.id);return d&&d.onCrop&&o.sections.every(s=>s.crops.every(c=>CROPS[c]&&d.crops.includes(c))&&s.sources.length&&s.sources.every(x=>/^https:\\/\\//.test(x.url)&&x.quote.length>10&&x.label)&&['disease report','pathogenicity test','host record'].includes(s.evidence)&&['en','zh','ms'].every(l=>s.name[l]&&s.signs[l]))})"),true);
+for(const [query,id] of [['cucurbit leaf curl','cucurbit-leaf-curl'],['pineapple bacterial heart rot','pineapple-heart-rot'],['duku ceratocystis wilt','langsat-ceratocystis-wilt']]){check(`review='';group='';q=${JSON.stringify(query)}`);assert.equal(check('filterRecords()[0]?.id'),id,'search by old or crop disease name: '+query)}
+check("q=''");
 // Coverage audit: every reference host–pathogen pair is covered, or has a reviewed decision (pending or excluded).
 {const {audit}=require('../scripts/coverage-audit.cjs');const a=audit();const open=a.rows.filter(r=>r.field&&r.state!=='covered'&&!r.decision);
  assert.deepEqual(open.map(r=>r.keyFull),[],'reference pairs with no decision: run node scripts/coverage-audit.cjs --init, then review');
  assert.deepEqual(a.missingCrops,[],'crops with no reference list');
  for(const [k,d] of Object.entries(a.decisions)){assert.ok(['pending','excluded'].includes(d.status),k);if(d.status==='excluded')assert.ok(d.reason&&d.reason.length>8,'excluded without a reason: '+k)}}
-console.log('PASS: coverage audit, catalogue integrity, all three language dictionaries, search and filters, five page renders, library-first lookup by name and sickness type, one entry per pathogen with sourced crop lists, plant-part filter, typo-tolerant search, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');
+console.log('PASS: per-crop disease sections, coverage audit, catalogue integrity, all three language dictionaries, search and filters, five page renders, library-first lookup by name and sickness type, one entry per pathogen with sourced crop lists, plant-part filter, typo-tolerant search, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');

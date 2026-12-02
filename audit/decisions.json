@@ -99,11 +99,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "banana|ERWICH": {
-  "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, D. zeae complex); adding banana would mislabel it — needs a broader Dickeya soft rot record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "banana|GIBBCI": {
   "status": "pending",
   "reason": "",
@@ -111,7 +106,7 @@
  },
  "banana|GIBBFU": {
   "status": "pending",
-  "reason": "all matched records are named for other crops (bakanae = rice, sugarcane pokkah boeng, dragon fruit Fusarium stem rot); adding banana would mislabel them — needs its own entry",
+  "reason": "No opened source names banana and Fusarium fujikuroi in the strict sense. A 2026 study of FFSC isolates from banana crown rot in Brazil (J. Fungi, doi 10.3390/jof12110834) identified F. annulatum, F. joanfreemaniae, F. musae, F. pseudocircinatum and F. verticillioides, not F. fujikuroi; the EPPO Musa entries may reflect the old broad Gibberella fujikuroi concept. No section added to bakanae, sugarcane-pokkah-boeng or dragonfruit-fusarium-stem-rot.",
   "reviewed": "2026-12-02"
  },
  "banana|HAPBMU": {
@@ -125,8 +120,8 @@
   "reviewed": "2026-12-02"
  },
  "banana|PYRIOR": {
-  "status": "pending",
-  "reason": "record blast is named for rice (Rice blast); adding banana would mislabel it — needs a broader record or its own entry",
+  "status": "excluded",
+  "reason": "Banana leaf blast and fruit pitting (Johnston spot) is caused by Pyricularia angulata, a species distinct from P. oryzae (Plant Pathology Journal 2017, doi 10.5423/PPJ.OA.08.2016.0162: 'confirmed the pathogen to be Pyricularia angulata ... phylogenitically distinct from other related species').",
   "reviewed": "2026-12-02"
  },
  "banana|RADOCI": {
@@ -167,11 +162,6 @@
  "bean|AMV000": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "bean|APLOBE": {
-  "status": "pending",
-  "reason": "record white-tip is named 'Rice white-tip nematode'; adding bean would mislabel it — needs a broader Aphelenchoides besseyi record or its own entry",
   "reviewed": "2026-12-02"
  },
  "bean|BCTV00": {
@@ -314,11 +304,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "bean|TOLCND": {
-  "status": "pending",
-  "reason": "record cucurbit-leaf-curl is named for cucurbits; adding bean would mislabel it — needs a broader ToLCNDV record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "bean|TOMMV0": {
   "status": "pending",
   "reason": "",
@@ -409,11 +394,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "bokchoy|ERWICH": {
-  "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, D. zeae complex); adding bokchoy would mislabel it — needs a broader Dickeya soft rot record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "bokchoy|HELYBU": {
   "status": "pending",
   "reason": "",
@@ -491,7 +471,7 @@
  },
  "bottlegourd|ROTYRE": {
   "status": "pending",
-  "reason": "no opened source names bottle gourd and Rotylenchulus reniformis; EPPO lists only the family Cucurbitaceae as host",
+  "reason": "no opened source names bottle gourd (Lagenaria siceraria) and Rotylenchulus reniformis; Europe PMC title/abstract and OA full-text searches (r12) found none; EPPO lists only the family Cucurbitaceae",
   "reviewed": "2026-12-02"
  },
  "bottlegourd|SQMV00": {
@@ -541,7 +521,7 @@
  },
  "cabbage|MELGGC": {
   "status": "pending",
-  "reason": "conflicting: Rusinque et al. 2021 review (Biology 10:1163, https://www.mdpi.com/2079-7737/10/11/1163/htm) lists Brassica oleracea (Cabbage) in its host table but the same review cites cauliflower (B. oleracea var. botrytis) as a non-host used in rotation; no field disease report on cabbage found",
+  "reason": "unchanged: Rusinque et al. 2021 review is self-contradictory (lists B. oleracea in host table but names cauliflower among non-host rotation crops); r12 Europe PMC search found no field report on cabbage",
   "reviewed": "2026-12-02"
  },
  "cabbage|MELGLC": {
@@ -566,7 +546,7 @@
  },
  "cabbage|SPFMV0": {
   "status": "pending",
-  "reason": "no opened source names cabbage/Brassica oleracea and Sweet potato feathery mottle virus as a natural infection",
+  "reason": "no opened source names cabbage/Brassica oleracea and Sweet potato feathery mottle virus; r12 Europe PMC title/abstract search ('feathery mottle' with Brassica/cabbage) returned 0 hits",
   "reviewed": "2026-12-02"
  },
  "cabbage|SPIRCI": {
@@ -586,7 +566,7 @@
  },
  "cabbage|TSWV00": {
   "status": "pending",
-  "reason": "Source (Parrella et al. 2003, HAL) is behind a bot check; needs a re-checkable copy or another source.",
+  "reason": "Parrella et al. 2003 host list still has no re-checkable copy; the only opened survey (Ann Appl Biol 2004, Spain, Europe PMC IND43629909) says TSWV was most abundant in 'Brassica crops' without naming cabbage",
   "reviewed": "2026-12-02"
  },
  "capsicum|AMV000": {
@@ -631,7 +611,7 @@
  },
  "capsicum|ERWICH": {
   "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, Dickeya zeae complex); EPPO's old Erwinia chrysanthemi host entry covers several Dickeya/Pectobacterium species — adding capsicum would mislabel the record; needs a broader soft-rot record or its own entry",
+  "reason": "EPPO lists only the genus Capsicum (1CPSG) as host, not Capsicum annuum itself; no opened source reports a Dickeya disease on sweet pepper (the WS52 paper only uses pepper stalks as feedstock; the strain came from tobacco).",
   "reviewed": "2026-12-02"
  },
  "capsicum|GRSV00": {
@@ -704,11 +684,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "capsicum|PHYPTR": {
-  "status": "pending",
-  "reason": "record eggplant-little-leaf is named for eggplant (brinjal little leaf); adding sweet pepper would mislabel it — needs a broader phytoplasma record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "capsicum|PHYVV0": {
   "status": "pending",
   "reason": "",
@@ -716,7 +691,7 @@
  },
  "capsicum|PLRV00": {
   "status": "pending",
-  "reason": "EPPO lists only the genus Capsicum, not the crop; needs a source naming sweet pepper.",
+  "reason": "no opened source names sweet pepper and Potato leafroll virus as a natural infection; the Yunnan pepper/tomato survey (PMC7953161) found PLRV only in tomato and the Oklahoma pepper virome (PMC12567154) found PLRV only in tomato",
   "reviewed": "2026-12-02"
  },
  "capsicum|PSDMCI": {
@@ -785,13 +760,13 @@
   "reviewed": "2026-12-02"
  },
  "capsicum|RALSSY": {
-  "status": "pending",
-  "reason": "record banana-blood-disease is named for banana (Banana blood disease); adding sweet pepper would mislabel it — needs a broader Ralstonia syzygii record or its own entry",
+  "status": "excluded",
+  "reason": "Pepper is a host of a different subspecies, Ralstonia syzygii subsp. indonesiensis (bacterial wilt), not of the blood disease bacterium R. syzygii subsp. celebesensis in this record. Safni et al. 2018 (Frontiers in Microbiology 9:419, PMC5890154): 'Strains of R. syzygii subsp. celebesensis are also not able to infect Arachis hypogaea, Capsicum sp., Nicotiana tabacum, S. tuberosum'; EPPO notes Capsicum annuum as a 'confirmed host of Ralstonia syzygii subsp. indonesiensis'.",
   "reviewed": "2026-12-02"
  },
  "capsicum|ROTYRE": {
   "status": "pending",
-  "reason": "EPPO lists only the genus Capsicum, not the crop; needs a source naming sweet pepper.",
+  "reason": "no opened source reports Rotylenchulus reniformis damaging sweet pepper; only Europe PMC hits are biocontrol field trials in Puerto Rico that report reniform populations in mixed tomato/pepper plots without attributing them to pepper; EPPO lists only genus Capsicum",
   "reviewed": "2026-12-02"
  },
  "capsicum|SERRMA": {
@@ -832,11 +807,6 @@
  "capsicum|TODLCV": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "capsicum|TOLCND": {
-  "status": "pending",
-  "reason": "record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding sweet pepper (a solanaceous crop) would mislabel it — needs a broader ToLCNDV record or its own entry",
   "reviewed": "2026-12-02"
  },
  "capsicum|TOLCSI": {
@@ -914,11 +884,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "carrot|TOLCND": {
-  "status": "pending",
-  "reason": "record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding carrot would mislabel it — needs a broader ToLCNDV record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "carrot|TRSV00": {
   "status": "pending",
   "reason": "",
@@ -967,11 +932,6 @@
  "cassava|MELGMY": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "cassava|ONCOTH": {
-  "status": "pending",
-  "reason": "record cocoa-vascular-streak-dieback is named for cocoa (VSD); in cassava the associated disease is cassava witches' broom — adding cassava would mislabel the record; needs its own entry",
   "reviewed": "2026-12-02"
  },
  "cassava|PHMPOM": {
@@ -1031,7 +991,7 @@
  },
  "cauliflower|MELGGC": {
   "status": "pending",
-  "reason": "conflicting: Rusinque et al. 2021 review (Biology 10:1163) lists B. oleracea var. botrytis (Cauliflower) as a host in its table but also names cauliflower among non-host rotation crops that prevent M. graminicola development; no field disease report found",
+  "reason": "unchanged: Rusinque et al. 2021 review both lists cauliflower as host and names it a non-host rotation crop; no field report found in r12",
   "reviewed": "2026-12-02"
  },
  "cauliflower|MELGLC": {
@@ -1061,7 +1021,7 @@
  },
  "cauliflower|TSWV00": {
   "status": "pending",
-  "reason": "Only a host-list row without infection type (Parrella 2003); needs a field report.",
+  "reason": "only Parrella 2003 host-list row (no re-checkable copy) and a Spanish survey naming 'Brassica crops' generically (Ann Appl Biol 2004); no source naming cauliflower",
   "reviewed": "2026-12-02"
  },
  "chilli|AMV000": {
@@ -1106,7 +1066,7 @@
  },
  "chilli|ERWICH": {
   "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, Dickeya zeae complex); adding chilli would mislabel it — needs a broader Dickeya/soft-rot record or its own entry",
+  "reason": "EPPO lists only the genus Capsicum (1CPSG); no opened source names chilli (Capsicum annuum/frutescens) with Dickeya or Erwinia chrysanthemi as a disease or host record. Pepper soft rots found were caused by Pectobacterium or Raoultella, not Dickeya.",
   "reviewed": "2026-12-02"
  },
  "chilli|GRSV00": {
@@ -1182,11 +1142,6 @@
  "chilli|PHYPSO": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "chilli|PHYPTR": {
-  "status": "pending",
-  "reason": "record eggplant-little-leaf is named for eggplant (Eggplant (brinjal) little leaf); adding chilli would mislabel it — needs a broader 'Ca. P. trifolii' record or its own entry",
   "reviewed": "2026-12-02"
  },
  "chilli|PHYVV0": {
@@ -1276,7 +1231,7 @@
  },
  "chilli|SPFMV0": {
   "status": "pending",
-  "reason": "no opened source reports sweet potato feathery mottle virus causing disease in chilli crops; EPPO's only citation for Capsicum annuum is a survey of natural weed/alternative hosts in Syria (Akel et al. 2010, Arab J Plant Prot 28:96-100) — adding chilli to the SPFMV record would overstate it",
+  "reason": "unchanged: EPPO's only citation is a Syrian alternative-host survey; r12 Europe PMC search ('feathery mottle' with Capsicum/pepper) returned 0 hits",
   "reviewed": "2026-12-02"
  },
  "chilli|TASVD0": {
@@ -1307,11 +1262,6 @@
  "chilli|TODLCV": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "chilli|TOLCND": {
-  "status": "pending",
-  "reason": "record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding chilli (non-cucurbit) would mislabel it — needs a broader ToLCNDV record or its own entry",
   "reviewed": "2026-12-02"
  },
  "chilli|TOLCSI": {
@@ -1450,8 +1400,8 @@
   "reviewed": "2026-12-02"
  },
  "cocoa|CERAFI": {
-  "status": "pending",
-  "reason": "record langsat-ceratocystis-wilt is named 'Duku Ceratocystis wilt'; adding cocoa would mislabel it — needs a broader Ceratocystis wilt record or its own entry (Ceratocystis wilt of cacao)",
+  "status": "excluded",
+  "reason": "Ceratocystis wilt of cacao is caused by a split-off, cacao-specialised species, Ceratocystis cacaofunesta (Engelbrecht & Harrington 2005, Mycologia 97:57, DOI 10.3852/mycologia.97.1.57: 'We describe the cacao pathogen as a new species, Ceratocystis cacaofunesta'), not the duku wilt fungus.",
   "reviewed": "2026-12-02"
  },
  "cocoa|COLLFC": {
@@ -1594,11 +1544,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "coffee|CERAFI": {
-  "status": "pending",
-  "reason": "record langsat-ceratocystis-wilt is named for duku (Duku Ceratocystis wilt); adding coffee (Ceratocystis canker of coffee) would mislabel it — needs a broader record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "coffee|CFBS00": {
   "status": "pending",
   "reason": "",
@@ -1669,11 +1614,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "coffee|PRATCO": {
-  "status": "pending",
-  "reason": "Coffee-parasitic populations have been split off as Pratylenchus jaehni; older coffee records need re-checking.",
-  "reviewed": "2026-12-02"
- },
  "coffee|ROSLBU": {
   "status": "pending",
   "reason": "",
@@ -1686,7 +1626,7 @@
  },
  "coffee|TSWV00": {
   "status": "pending",
-  "reason": "Only a host-list row without infection type (Parrella 2003); needs a field report.",
+  "reason": "no opened source names coffee and TSWV; r12 Europe PMC title/abstract search returned only unrelated hits (Coffee County, GA)",
   "reviewed": "2026-12-02"
  },
  "coffee|XYLEFA": {
@@ -1716,7 +1656,7 @@
  },
  "cowpea|APLOBE": {
   "status": "pending",
-  "reason": "only source found is a greenhouse inoculation in Brazil (Plant Disease 2022, PMID 34962416) using soybean/cotton 'A. besseyi' populations — Brazilian soybean/cotton populations are now being separated as Aphelenchoides pseudobesseyi (Phytopathology 2026), so the cowpea link to the rice white-tip nematode is uncertain; no natural-infection report opened",
+  "reason": "unchanged: only source is a greenhouse host test with Brazilian soybean/cotton 'A. besseyi' populations (PMID 34962416), now being assigned to A. pseudobesseyi (Phytopathology 2026, PMID 42044305); no natural-infection report",
   "reviewed": "2026-12-02"
  },
  "cowpea|CABMV0": {
@@ -1786,7 +1726,7 @@
  },
  "cowpea|TSWV00": {
   "status": "pending",
-  "reason": "Source (Parrella et al. 2003, HAL) is behind a bot check; needs a re-checkable copy or another source.",
+  "reason": "no opened field report of TSWV in cowpea; Europe PMC hits use cowpea only as a mechanically inoculated local-lesion indicator host (e.g. 3 Biotech 2026 China aster report), not a disease report; Parrella 2003 still not re-checkable",
   "reviewed": "2026-12-02"
  },
  "cowpea|XANTPH": {
@@ -1941,7 +1881,7 @@
  },
  "cucumber|TYLCV0": {
   "status": "pending",
-  "reason": "Only source is a Japanese database entry flagged as lacking an adequate description; needs a disease report.",
+  "reason": "no opened disease report of TYLCV in cucumber; r12 Europe PMC hits on cucurbit leaf curl in cucumber are tomato leaf curl New Delhi virus (Plant Disease 2023, Shanghai), a different begomovirus",
   "reviewed": "2026-12-02"
  },
  "cucumber|WCLAV1": {
@@ -2149,11 +2089,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "eggplant|TOLCND": {
-  "status": "pending",
-  "reason": "record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding eggplant (non-cucurbit) would mislabel it — needs a broader ToLCNDV record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "eggplant|TOMMOV": {
   "status": "pending",
   "reason": "",
@@ -2276,7 +2211,7 @@
  },
  "lemongrass|SCMV00": {
   "status": "pending",
-  "reason": "EPPO's lead for Cymbopogon citratus (Bello & Rezende 2026, J Plant Pathol) is annotated 'asymptomatic'; no opened source reports sugarcane mosaic disease in lemongrass, so adding it to the record would mislead",
+  "reason": "closest opened source (J Phytopathol 2023, Europe PMC IND608152478) characterises SCMV in Java/Ceylon citronella (C. winterianus, C. nardus) and an unidentified Cymbopogon sp., not lemongrass (C. citratus); EPPO's C. citratus lead is annotated asymptomatic",
   "reviewed": "2026-12-02"
  },
  "lettuce|ARMV00": {
@@ -2431,7 +2366,7 @@
  },
  "luffa|PRATCO": {
   "status": "pending",
-  "reason": "EPPO lists only the family Cucurbitaceae (not Luffa) as host; no opened source names luffa and Pratylenchus coffeae",
+  "reason": "no opened source names luffa and Pratylenchus coffeae (r12 Europe PMC hit for Luffa is a reniform nematode report, a different nematode); EPPO lists only Cucurbitaceae",
   "reviewed": "2026-12-02"
  },
  "luffa|RALSPS": {
@@ -2465,8 +2400,8 @@
   "reviewed": "2026-12-02"
  },
  "mango|CERAFI": {
-  "status": "pending",
-  "reason": "record langsat-ceratocystis-wilt is named for duku/langsat (Duku Ceratocystis wilt); adding mango would mislabel it — needs a broader record or its own entry (mango wilt/seca)",
+  "status": "excluded",
+  "reason": "Mango wilt (seca) is attributed to the split-off species Ceratocystis manginecans (incl. C. mangicola, C. mangivora): Harrington et al. 2024, Mycologia, DOI 10.1080/00275514.2023.2284070, 'C. manginecans is recognized as a Brazilian species that is important on Mangifera'. The duku isolate was only weakly pathogenic on mango in tests (Suwandi et al. 2021, PMC8053844: 'less pathogenic on mango'). Caveat: the duku pathogen is the ITS5 haplotype of C. fimbriata s.l., and under the 2024 concept it may itself fall in C. manginecans; revisit if a source places duku isolates there.",
   "reviewed": "2026-12-02"
  },
  "mango|COLLFC": {
@@ -2476,17 +2411,12 @@
  },
  "mango|DIAPCI": {
   "status": "pending",
-  "reason": "record citrus-melanose is named for citrus (Citrus melanose); adding mango would mislabel it — needs a broader record or its own entry",
+  "reason": "EPPO lists Mangifera indica as a Host of Diaporthe citri with no reference; no opened source names mango and D. citri (Europe PMC search found none).",
   "reviewed": "2026-12-02"
  },
  "mango|PHMPOM": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "mango|TOLCND": {
-  "status": "pending",
-  "reason": "record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding mango would mislabel it — needs a broader record or its own entry",
   "reviewed": "2026-12-02"
  },
  "mango|XIPHRI": {
@@ -2496,37 +2426,17 @@
  },
  "mango|name:athelia-rolfsii": {
   "status": "pending",
-  "reason": "no opened source names mango and Athelia/Sclerotium rolfsii as a disease association (only lead is the APS common-names list, which cannot be fetched; one 2021 BJSTR pathogenicity paper not used)",
-  "reviewed": "2026-12-02"
- },
- "mango|name:botrytis-cinerea": {
-  "status": "pending",
-  "reason": "Source (Australasian Plant Disease Notes 2022) is behind a bot check and not in Europe PMC; needs a re-checkable copy.",
-  "reviewed": "2026-12-02"
- },
- "mango|name:macrophomina-phaseolina": {
-  "status": "pending",
-  "reason": "no opened source names mango and Macrophomina phaseolina (only lead is the APS common-names list, not fetchable)",
-  "reviewed": "2026-12-02"
- },
- "mango|name:phytophthora-palmivora": {
-  "status": "pending",
-  "reason": "Only opened source may be a quarantine interception in Japan, not a field report; needs a disease report.",
+  "reason": "no opened peer-reviewed source names mango and Athelia/Sclerotium rolfsii; r12 Europe PMC/Crossref searches found only antifungal-extract papers; the 2021 BJSTR paper remains unused",
   "reviewed": "2026-12-02"
  },
  "mango|name:pythium-spp-globisporangium-spp": {
   "status": "pending",
-  "reason": "no opened source names mango and Pythium (only lead is the APS common-names list, not fetchable)",
+  "reason": "no opened source names mango and Pythium/Globisporangium as a disease; r12 Europe PMC and Crossref searches returned no mango Pythium report",
   "reviewed": "2026-12-02"
  },
  "mango|name:rhizoctonia-solani": {
   "status": "pending",
-  "reason": "no opened source names mango and Rhizoctonia solani (only lead is the APS common-names list, not fetchable)",
-  "reviewed": "2026-12-02"
- },
- "mango|name:rhizopus-spp": {
-  "status": "pending",
-  "reason": "record jackfruit-rhizopus is named for jackfruit (Jackfruit Rhizopus rot); adding mango would mislabel it — needs a broader record or its own entry",
+  "reason": "no opened source names mango and Rhizoctonia solani; the only mango 'Rhizoctonia' report found (Experientia 1980) is R. bataticola = Macrophomina phaseolina, a different fungus (used for the charcoal-rot record instead)",
   "reviewed": "2026-12-02"
  },
  "melon|AMV000": {
@@ -2626,7 +2536,7 @@
  },
  "melon|PRATCO": {
   "status": "pending",
-  "reason": "no opened source names melon (Cucumis melo) and Pratylenchus coffeae; EPPO lists only the family 'Cucurbitaceae' as Host, without a citation",
+  "reason": "no opened source names melon (Cucumis melo) and Pratylenchus coffeae; the Vietnam P. coffeae host list (PMC11038238) names cucumber but not melon; EPPO lists only Cucurbitaceae",
   "reviewed": "2026-12-02"
  },
  "melon|SERRUR": {
@@ -2756,7 +2666,7 @@
  },
  "okra|APLOBE": {
   "status": "pending",
-  "reason": "no opened source names okra and Aphelenchoides besseyi as a disease association; EPPO's only citation for Abelmoschus esculentus is a nematode faunal survey (Samina & Iqbal 2019, Pakistan Journal of Nematology 37:1-20)",
+  "reason": "unchanged: EPPO's only citation is a Pakistani faunal survey; r12 Europe PMC search found no okra report",
   "reviewed": "2026-12-02"
  },
  "okra|CAV000": {
@@ -2786,7 +2696,7 @@
  },
  "okra|PHAIGR": {
   "status": "pending",
-  "reason": "record bean-angular-leaf-spot is named for bean (Angular leaf spot of bean); adding okra would mislabel it; also no opened source names okra and Pseudocercospora griseola (EPPO lists Abelmoschus esculentus as Host with no citation)",
+  "reason": "EPPO lists Abelmoschus esculentus as a Host of Pseudocercospora griseola with no reference; the MycoKeys 2021 host list for P. griseola (PMC8225595) names only legumes, and records a different Pseudocercospora sp. on Abelmoschus. No opened source names okra and P. griseola.",
   "reviewed": "2026-12-02"
  },
  "okra|PHMPOM": {
@@ -2804,16 +2714,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "okra|TOLCND": {
-  "status": "pending",
-  "reason": "record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding okra (non-cucurbit) would mislabel it — needs a broader ToLCNDV record or its own entry",
-  "reviewed": "2026-12-02"
- },
- "onion|APLOBE": {
-  "status": "pending",
-  "reason": "record white-tip is named for rice (Rice white-tip nematode); adding onion would mislabel it — needs a broader record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "onion|BOTRBY": {
   "status": "pending",
   "reason": "",
@@ -2821,7 +2721,7 @@
  },
  "onion|CEVD00": {
   "status": "pending",
-  "reason": "record exocortis is named for citrus (Citrus exocortis); adding onion would mislabel it — needs a broader record or its own entry",
+  "reason": "Source (Arab Journal of Plant Protection 2025) was unreachable at the re-check (server error); re-check before adding the onion section.",
   "reviewed": "2026-12-02"
  },
  "onion|DITYDI": {
@@ -2832,11 +2732,6 @@
  "onion|ERWIAN": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "onion|ERWICH": {
-  "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, D. zeae complex); adding onion would mislabel it — needs a broader Dickeya soft rot record or its own entry",
   "reviewed": "2026-12-02"
  },
  "onion|ERWIRH": {
@@ -2869,11 +2764,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "onion|MELGGC": {
-  "status": "pending",
-  "reason": "record rice-root-knot is named for rice (Rice root-knot nematode); adding onion would mislabel it — needs a broader record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "onion|MELGLC": {
   "status": "pending",
   "reason": "",
@@ -2891,7 +2781,7 @@
  },
  "onion|PHYORH": {
   "status": "pending",
-  "reason": "no opened source names onion and Lasiodiplodia theobromae; EPPO lists only the genus Allium (1ALLG) as host, not Allium cepa",
+  "reason": "no opened source names onion (Allium cepa) and Lasiodiplodia theobromae as a disease; r12 Europe PMC/Crossref searches found none; EPPO lists only genus Allium",
   "reviewed": "2026-12-02"
  },
  "onion|PUCCAL": {
@@ -2936,7 +2826,7 @@
  },
  "papaya|BBTV00": {
   "status": "pending",
-  "reason": "record bbtv is named for banana (Banana bunchy top); adding papaya would mislabel it, and no opened source names papaya as a field host of BBTV",
+  "reason": "No opened source names papaya (Carica papaya) as a host of BBTV; EPPO lists it as Host without a reference, and a 2023 review (Pathogens 12:1289, PMC10675457) gives the reported BBTV host range as monocot families only, with no papaya.",
   "reviewed": "2026-12-02"
  },
  "papaya|CHILCU": {
@@ -2994,11 +2884,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "papaya|TOLCND": {
-  "status": "pending",
-  "reason": "record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding papaya would mislabel it — needs a broader ToLCNDV record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "papaya|TRSV00": {
   "status": "pending",
   "reason": "",
@@ -3006,22 +2891,12 @@
  },
  "papaya|ZYMV00": {
   "status": "pending",
-  "reason": "no opened source names papaya as a natural host of Zucchini yellow mosaic virus (Europe PMC search returned only cucurbit/other-host reports)",
-  "reviewed": "2026-12-02"
- },
- "papaya|name:phytophthora-capsici": {
-  "status": "pending",
-  "reason": "no opened source names papaya and Phytophthora capsici; papaya Phytophthora rots in opened sources (Qld DAF, Pacific Pests) are attributed to P. palmivora and P. nicotianae — the APS common-names lead was not checked (apsnet.org not accessed)",
-  "reviewed": "2026-12-02"
- },
- "papaya|name:rhizopus-spp": {
-  "status": "pending",
-  "reason": "record jackfruit-rhizopus is named for jackfruit (Jackfruit Rhizopus rot); adding papaya would mislabel it — Rhizopus soft rot of papaya fruit is well documented and would fit a broader 'Rhizopus soft rot' record",
+  "reason": "no opened source names papaya as a host of Zucchini yellow mosaic virus; r12 Europe PMC abstract search (ZYMV + Carica papaya) returned only cucurbit reports",
   "reviewed": "2026-12-02"
  },
  "papaya|name:verticillium-dahliae": {
   "status": "pending",
-  "reason": "no opened source names papaya and Verticillium dahliae (Europe PMC title/abstract search returned nothing; APS common-names lead not accessed)",
+  "reason": "no opened source names papaya and Verticillium dahliae; r12 Europe PMC and Crossref searches found none",
   "reviewed": "2026-12-02"
  },
  "passionfruit|CABMV0": {
@@ -3086,7 +2961,7 @@
  },
  "pineapple|CERAFI": {
   "status": "pending",
-  "reason": "record langsat-ceratocystis-wilt is named for duku/langsat; adding pineapple would mislabel it — needs a broader record or its own entry",
+  "reason": "No opened source names pineapple with Ceratocystis fimbriata (only an EPPO host row, not opened); the familiar Ceratocystis-type disease of pineapple (black rot/butt rot) is usually attributed to Thielaviopsis (Ceratocystis) paradoxa, a different fungus, so the EPPO row needs checking before any section.",
   "reviewed": "2026-12-02"
  },
  "pineapple|COLLFC": {
@@ -3100,8 +2975,8 @@
   "reviewed": "2026-12-02"
  },
  "pineapple|GIBBFU": {
-  "status": "pending",
-  "reason": "all matched records are named for other crops (bakanae = rice, sugarcane pokkah boeng, dragon fruit Fusarium stem rot); adding pineapple would mislabel them — needs its own entry",
+  "status": "excluded",
+  "reason": "Pineapple fusariosis / fruit rot is caused by Fusarium guttiforme (Americas) and F. ananatum (South Africa), separate species of the F. fujikuroi species complex, not F. fujikuroi itself (Jacobs et al. 2010, Fungal Biology, doi 10.1016/j.funbio.2010.03.013: 'The disease is caused by Fusarium guttiforme'). EPPO's Ananas entry appears to stem from the old broad Gibberella fujikuroi concept (G. fujikuroi var. subglutinans).",
   "reviewed": "2026-12-02"
  },
  "pineapple|PBCOV0": {
@@ -3229,11 +3104,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "pomelo|ROTYRE": {
-  "status": "pending",
-  "reason": "no opened source names pomelo (Citrus maxima) and Rotylenchulus reniformis; sources (Nemaplex, CTAHR, EPPO) list only 'citrus'/Citrus at genus level",
-  "reviewed": "2026-12-02"
- },
  "pomelo|SPIRCI": {
   "status": "pending",
   "reason": "",
@@ -3304,11 +3174,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "potato|CORBMI": {
-  "status": "pending",
-  "reason": "record canker is 'Tomato bacterial canker'; adding potato would mislabel it — needs a broader record or its own entry (note potato ring rot is the different species C. sepedonicus)",
-  "reviewed": "2026-12-02"
- },
  "potato|CORBSE": {
   "status": "pending",
   "reason": "",
@@ -3325,11 +3190,6 @@
   "reviewed": "2026-12-02"
  },
  "potato|CYSDV0": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "potato|DICKSP": {
   "status": "pending",
   "reason": "",
   "reviewed": "2026-12-02"
@@ -3352,16 +3212,6 @@
  "potato|EMDV00": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "potato|ERWICD": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "potato|ERWICH": {
-  "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple; adding potato would mislabel it — needs a broader Dickeya record or its own entry (Dickeya blackleg/soft rot of potato)",
   "reviewed": "2026-12-02"
  },
  "potato|FUSAFO": {
@@ -3497,11 +3347,6 @@
  "potato|PHYPSO": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "potato|PHYPTR": {
-  "status": "pending",
-  "reason": "record eggplant-little-leaf is named for eggplant (brinjal); adding potato would mislabel it — needs a broader 16SrVI phytoplasma record or its own entry (potato witches' broom)",
   "reviewed": "2026-12-02"
  },
  "potato|PHYTCR": {
@@ -3709,11 +3554,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "potato|TOLCND": {
-  "status": "pending",
-  "reason": "record cucurbit-leaf-curl is named for cucurbits; adding potato would mislabel it — needs a broader ToLCNDV record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "potato|TOMOTV": {
   "status": "pending",
   "reason": "",
@@ -3866,7 +3706,7 @@
  },
  "pumpkin|SPFMV0": {
   "status": "pending",
-  "reason": "no opened source names pumpkin/squash (Cucurbita) and Sweet potato feathery mottle virus as a natural infection; Europe PMC title/abstract search found none",
+  "reason": "no opened source names pumpkin/squash and Sweet potato feathery mottle virus; r12 Europe PMC search ('feathery mottle' with Cucurbita/pumpkin/squash) returned 0 hits",
   "reviewed": "2026-12-02"
  },
  "pumpkin|SQMV00": {
@@ -3957,11 +3797,6 @@
  "rice|ERWIAN": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "rice|ERWICH": {
-  "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple; adding rice would mislabel it — needs a broader Dickeya record or its own entry (bacterial foot rot of rice, Dickeya zeae)",
   "reviewed": "2026-12-02"
  },
  "rice|ERWIST": {
@@ -4114,14 +3949,9 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "shallot|MELGGC": {
-  "status": "pending",
-  "reason": "record rice-root-knot is named 'Rice root-knot nematode'; adding shallot would mislabel it — needs a broader record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "shallot|PHYORH": {
   "status": "pending",
-  "reason": "no opened source names shallot/onion and Lasiodiplodia theobromae; EPPO lists only the genus Allium",
+  "reason": "no opened source names shallot/onion and Lasiodiplodia theobromae; EPPO lists only genus Allium",
   "reviewed": "2026-12-02"
  },
  "shallot|PUCCAL": {
@@ -4361,7 +4191,7 @@
  },
  "sugarapple|PHYTNP": {
   "status": "pending",
-  "reason": "EPPO lists only the genus Annona; needs a source naming Annona squamosa.",
+  "reason": "no opened source names Annona squamosa and Phytophthora nicotianae; r12 Europe PMC full-text hits were EFSA opinions and a custard-apple image dataset, none reporting the disease",
   "reviewed": "2026-12-02"
  },
  "sugarapple|RALSPS": {
@@ -4371,7 +4201,7 @@
  },
  "sugarapple|RALSSO": {
   "status": "pending",
-  "reason": "Sources name only the genus Annona, not sugar apple; needs a source naming Annona squamosa.",
+  "reason": "no opened source names Annona squamosa and Ralstonia solanacearum as a disease; r12 Europe PMC/Crossref searches found none; sources name only genus Annona",
   "reviewed": "2026-12-02"
  },
  "sugarcane|CINTPU": {
@@ -4387,11 +4217,6 @@
  "sugarcane|DITYDI": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "sugarcane|ERWICH": {
-  "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, Dickeya zeae complex); adding sugarcane would mislabel it — needs a broader Dickeya/soft-rot record or its own entry",
   "reviewed": "2026-12-02"
  },
  "sugarcane|ERWIST": {
@@ -4526,7 +4351,7 @@
  },
  "sweetcorn|APLOBE": {
   "status": "pending",
-  "reason": "no opened source names maize/sweet corn and Aphelenchoides besseyi as a natural infection (Europe PMC search found none)",
+  "reason": "no opened source names maize/sweet corn and Aphelenchoides besseyi as a natural infection; r12 Europe PMC abstract search found none",
   "reviewed": "2026-12-02"
  },
  "sweetcorn|ARSEPH": {
@@ -4579,11 +4404,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "sweetcorn|ERWICH": {
-  "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot); adding sweet corn (Dickeya zeae stalk rot) would mislabel it — needs its own entry",
-  "reviewed": "2026-12-02"
- },
  "sweetcorn|ERWIST": {
   "status": "pending",
   "reason": "",
@@ -4616,7 +4436,7 @@
  },
  "sweetcorn|MELGGC": {
   "status": "pending",
-  "reason": "no peer-reviewed opened source confirms natural maize infection: a 2022 Nematology host test (Europe PMC AGRIS IND607777579) found maize a non-host (RF<1) of three Brazilian M. graminicola biotypes; only a 2025 Research Square preprint reports it in Punjab maize",
+  "reason": "unchanged: Brazilian host test (Nematology 2022) found maize a non-host; only a 2025 Research Square preprint (not peer-reviewed) reports M. graminicola in Punjab maize",
   "reviewed": "2026-12-02"
  },
  "sweetcorn|MELGLC": {
@@ -4666,7 +4486,7 @@
  },
  "sweetcorn|PHYPAS": {
   "status": "pending",
-  "reason": "maize records of 'Ca. Phytoplasma asteris' are mostly maize bushy stunt phytoplasma (16SrI), now proposed as a separate species 'Candidatus Phytoplasma zeae', a Dalbulus-transmitted corn pathogen confined to the Americas (Int J Syst Evol Microbiol 2026, PMC13660524); adding sweet corn to the aster-yellows little-leaf record would likely mislead — needs its own entry if at all",
+  "reason": "unchanged: maize records of 16SrI phytoplasma are maize bushy stunt phytoplasma, now proposed as 'Candidatus Phytoplasma zeae' (Int J Syst Evol Microbiol 2026, PMC13660524); adding sweet corn to the aster-yellows little-leaf record would mislead — needs its own entry if at all",
   "reviewed": "2026-12-02"
  },
  "sweetcorn|PHYPSO": {
@@ -4692,11 +4512,6 @@
  "sweetcorn|PUNCCH": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "sweetcorn|PYRIOR": {
-  "status": "pending",
-  "reason": "record blast is named for rice (Rice blast); Pyricularia on maize would need its own entry; no opened source names natural maize infection",
   "reviewed": "2026-12-02"
  },
  "sweetcorn|RBSDV0": {
@@ -4760,8 +4575,8 @@
   "reviewed": "2026-12-02"
  },
  "sweetpotato|CERAFI": {
-  "status": "pending",
-  "reason": "record langsat-ceratocystis-wilt is named for duku/langsat (Duku Ceratocystis wilt); sweet potato black rot by Ceratocystis fimbriata sensu stricto is a different disease — needs its own entry",
+  "status": "excluded",
+  "reason": "Sweet potato black rot is caused by the host-specialised sweet potato lineage, to which the name C. fimbriata sensu stricto is now restricted (Engelbrecht & Harrington 2005, DOI 10.3852/mycologia.97.1.57: lineages 'host-specialized to cacao (Theobroma cacao), sweet potato (Ipomoea batatas) and sycamore'; Harrington et al. 2024, DOI 10.1080/00275514.2023.2284070: 'the name C. fimbriata is restricted to the widely dispersed Ipomoea strain'). It is a storage-root rot, a different disease from the tree wilt; needs its own entry.",
   "reviewed": "2026-12-02"
  },
  "sweetpotato|DITYDE": {
@@ -4772,16 +4587,6 @@
  "sweetpotato|DITYDI": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "sweetpotato|ERWICD": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "sweetpotato|ERWICH": {
-  "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, Dickeya zeae complex); EPPO's old Erwinia chrysanthemi host entry covers several Dickeya/Pectobacterium species — adding sweetpotato would mislabel the record; needs a broader soft-rot record or its own entry",
   "reviewed": "2026-12-02"
  },
  "sweetpotato|MNLCIN": {
@@ -4849,24 +4654,14 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "taro|BBTV00": {
-  "status": "pending",
-  "reason": "record bbtv is named for banana (Banana bunchy top); adding taro would mislabel it — and no opened source names taro and BBTV as a field disease association",
-  "reviewed": "2026-12-02"
- },
  "taro|CBDV00": {
   "status": "pending",
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "taro|ERWICH": {
-  "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, Dickeya zeae complex); EPPO's old Erwinia chrysanthemi host entry covers several Dickeya/Pectobacterium species — adding taro would mislabel the record; needs a broader soft-rot record or its own entry",
-  "reviewed": "2026-12-02"
- },
  "taro|PRATCO": {
   "status": "pending",
-  "reason": "EPPO lists only the subfamily Aroideae (not Colocasia esculenta) as host; no opened source names taro and Pratylenchus coffeae as a disease association",
+  "reason": "no opened source names taro and Pratylenchus coffeae (Vietnam P. coffeae host list PMC11038238 does not include taro); EPPO lists only subfamily Aroideae",
   "reviewed": "2026-12-02"
  },
  "taro|PYTHMY": {
@@ -4876,7 +4671,7 @@
  },
  "taro|RADOSI": {
   "status": "pending",
-  "reason": "EPPO lists only the subfamily Aroideae (not Colocasia esculenta); Pacific Pests corm-rot sheet is for giant swamp taro (Cyrtosperma), not taro — no opened source names taro and Radopholus similis",
+  "reason": "no opened disease report of Radopholus similis on taro: Nematology 2020 corm-rot report is giant swamp taro (Cyrtosperma), and Nematology 2021 uses taro corm only as an in-vitro culture medium",
   "reviewed": "2026-12-02"
  },
  "taro|TABV00": {
@@ -4967,16 +4762,6 @@
  "tomato|EMDV00": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "tomato|ERWICD": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "tomato|ERWICH": {
-  "status": "pending",
-  "reason": "record pineapple-heart-rot is named for pineapple (Pineapple bacterial heart rot, D. zeae complex); adding tomato would mislabel it — needs a broader Dickeya soft rot record or its own entry",
   "reviewed": "2026-12-02"
  },
  "tomato|ERWIRH": {
@@ -5077,11 +4862,6 @@
  "tomato|PHYPSO": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "tomato|PHYPTR": {
-  "status": "pending",
-  "reason": "record eggplant-little-leaf is named for eggplant (Eggplant little leaf); adding tomato would mislabel it — needs a broader record or its own entry",
   "reviewed": "2026-12-02"
  },
  "tomato|PHYTCR": {
@@ -5287,11 +5067,6 @@
  "tomato|TOFBV0": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "tomato|TOLCND": {
-  "status": "pending",
-  "reason": "record cucurbit-leaf-curl is named for cucurbits (Cucurbit leaf curl); adding tomato would mislabel it — needs a broader ToLCNDV record or its own tomato leaf curl entry",
   "reviewed": "2026-12-02"
  },
  "tomato|TOLCSI": {
@@ -5551,7 +5326,7 @@
  },
  "wintermelon|ROTYRE": {
   "status": "pending",
-  "reason": "no opened source names winter melon (Benincasa hispida) and Rotylenchulus reniformis; EPPO lists only the family Cucurbitaceae as host",
+  "reason": "no opened source names winter melon (Benincasa hispida) and Rotylenchulus reniformis; r12 Europe PMC searches found none; EPPO lists only Cucurbitaceae",
   "reviewed": "2026-12-02"
  },
  "wintermelon|SQMV00": {

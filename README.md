@@ -104,6 +104,10 @@ The original private Sites identity is retained in `.openai/hosting.json`; GitHu
 
 Automated checks cover data integrity, translations, search/filter logic, the problem finder (every record reachable, ranking), detail states, HTML escaping, backup record validation, PWA assets and Pages mirror parity. They use a small DOM stub and do not replace browser testing. Expert review, complete crop coverage, images, regional occurrence, current product registrations, and specialist translation review remain unfinished.
 
+## One pathogen, many crops
+
+A record is named after its pathogen. When the pathogen causes a differently named disease on other crops, the record carries one section per crop (`dist/oncrop.js`): the disease name growers use there, what it looks like, the evidence level and a verified source. For example, *Tomato leaf curl New Delhi virus* holds "Cucurbit leaf curl", "Tomato leaf curl", "Chilli leaf curl", "Okra yellow vein mosaic" and others; *Dickeya* soft rot holds pineapple heart rot, bacterial foot rot of rice and stalk rot of maize. These names appear under the title ("Known as"), in the Recognise tab ("The disease on each crop"), and in search. A record's own names rank above another record's crop-section names. Evidence levels are shown as tags: **disease report**, **pathogenicity test**, or **host record only** (a host list with no description of the disease on that crop).
+
 ## Coverage audit
 
 Tests can only check what has been entered; they cannot notice what is missing. `audit/` holds a reference list of host–pathogen pairs collected from outside checklists: the EPPO Global Database host pest lists for every crop, plus reviewed APS common-name spot-checks. `node scripts/coverage-audit.cjs` matches each pair to the library and writes `audit/COVERAGE.md`:
@@ -111,6 +115,8 @@ Tests can only check what has been entered; they cannot notice what is missing. 
 - **covered**: a record for the pathogen lists the crop
 - **partial**: the record exists, but the crop is not linked to it
 - **missing**: there is no record for the pathogen
+
+Covered pairs are further split into those where the crop's disease is described and those linked by a host record only.
 
 Every pair that is not covered needs a reviewed decision in `audit/decisions.json`: `pending` (still to research) or `excluded` with a reason (e.g. not in the tropics, an old record, a name now in another genus). `tests/check.cjs` fails when a pair has no decision, so a gap cannot go unnoticed. EPPO's experimental, artificial and doubtful host records are tracked but need no decision.
 
