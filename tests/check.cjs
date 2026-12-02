@@ -28,6 +28,8 @@ assert.ok(check("DB.find(d=>d.id==='downy').symptoms.includes('mildew')"));
 for(const [term,id] of [['karah','blast'],['稻瘟','blast'],['Sclerotium rolfsii','multiple-southern-blight'],['erwinia','papaya-dieback'],['layu bakteria','bacterial-wilt']]){check(`q=${JSON.stringify(term)};sickness=''`);assert.ok(check(`filterRecords().some(d=>d.id==='${id}')`),term)}
 const ranked=JSON.parse(check("q='rot';JSON.stringify(filterRecords().map(d=>(nameText(d).includes('rot')?0:10)+rankCause(d)))"));assert.deepEqual(ranked,[...ranked].sort((a,b)=>a-b));
 assert.equal(check("q='coffee leaf rust';filterRecords()[0].id"),'coffee-leaf-rust','exact name matches rank first');
+assert.equal(check("isGroupEntry(DB.find(d=>d.id==='chilli-anthracnose'))"),true);assert.equal(check("isGroupEntry(DB.find(d=>d.id==='legume-bcmv'))"),false);
+for(const term of ['tr4','panama','tropical race 4'])assert.equal(check(`q='${term}';filterRecords()[0].id`),'fusarium',`merged entries stay findable: ${term}`);
 check("q='zzqq-not-real';shell()");assert.ok(element('#main').innerHTML.includes('id="cards"'));check("updateCards()");assert.ok(element('#cards').innerHTML.includes('may not be a real disease name'));
 check("q='';sickness=''");
 // Handling guides: every pathogen type has works / does-not-work / confirm points, each cited with a quote, in all three languages.

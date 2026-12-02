@@ -27,7 +27,7 @@ for(const m of MERGES){
  Object.assign(primary,{name:m.name,crops,symptoms:[...new Set(all.flatMap(d=>d.symptoms))],review:notes.length?'summary':primary.review,
   notes,outcome:outcomes.length===1?outcomes[0]:undefined,sign:undefined,prevent:undefined,action:undefined,spread:undefined,
   malaysia:all.map(d=>d.malaysia).find(Boolean)||null,hostSources:all.flatMap(d=>d.hostSources||[]),
-  provenance:all.map(d=>d.provenance).find(Boolean),entryNote:m.note||null,ownSources:all.flatMap(d=>ownCrops(d).map(c=>[c,d.source]))});
+  provenance:all.map(d=>d.provenance).find(Boolean),entryNote:m.note||null,includes:members.map(d=>({name:d.name,sci:d.sci})),ownSources:all.flatMap(d=>ownCrops(d).map(c=>[c,d.source]))});
  for(const d of members){ALIASES[d.id]=primary.id;DB.splice(DB.indexOf(d),1);}
 }
 const resolveId=id=>ALIASES[id]||id;
