@@ -83,7 +83,7 @@ for(const language of ['en','zh','ms']){check(`lang='${language}'`);for(const r 
 check("lang='en';route='sources';shell()");assert.ok(element('#main').innerHTML.includes('Citations')&&element('#main').innerHTML.includes('cite-url'));
 assert.ok(check("allCitations().length")>150);assert.equal(check("allCitations().filter(c=>/extension reference/i.test(c.label)).length"),0,'every credit must name its publisher');check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('UC IPM'));check("route='library'");
 // Prevention page: plain language, no repeated library button, no kill-time notice.
-check("lang='en';route='methods';shell()");{const m=element('#main').innerHTML;assert.ok(!m.includes('data-route="library"')&&!/kill time|灭杀时间|masa bunuh/.test(m)&&m.includes('Hot-water seed treatment'))}
+check("lang='en';route='methods';shell()");{const m=element('#main').innerHTML;assert.ok(!m.includes('data-route="library"')&&!/kill time|灭杀时间|masa bunuh/.test(m)&&m.includes('Tomato seed: hot-water treatment')&&m.includes('Tomato seed only'))}
 assert.equal(check("METHODS.every(m=>SOURCES[m.source])"),true);check("route='library'");
 // Round 4: recognise / tell-apart sections, local names and not-a-disease look-alikes; every item cites its source.
 assert.equal(check("ENRICH.every(e=>(!e.recognise||e.sources.length&&e.sources.every(x=>/^https?:/.test(x.url)&&x.quote.length>10))&&(e.localNames||[]).every(n=>n.source.quote.length>5)&&(e.hostAdditions||[]).every(h=>CROPS[h.crop]&&h.quote.length>10))"),true);

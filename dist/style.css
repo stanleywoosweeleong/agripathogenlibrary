@@ -281,3 +281,5 @@ dialog .actions{justify-content:center;margin-top:6px}
 :root[data-mode=dark] .rec-tabs{background:#18231f}:root[data-mode=dark] .rec-tabs button{color:#c9d6d0}:root[data-mode=dark] .rec-tabs button.on{color:#f1f6f3;border-bottom-color:#8fd6b9}
 :root[data-mode=dark] .not-diagnosis{background:#2c2312;color:#f3dcae}:root[data-mode=dark] .share-wide{background:#2f6b55}
 :root[data-mode=dark] .part-tile small{color:#c9d6d0}
+.only-tag{align-self:flex-start;background:#a8401c;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.2px;border-radius:6px;padding:2px 8px;margin-bottom:3px}:root[data-mode=dark] .only-tag{background:#e0764f;color:#1a0c05}
+.only-tag{background:#8a3212}
