@@ -41,14 +41,11 @@ check("sickness=''");
 assert.equal(check("JSON.stringify([DB.map(d=>[d.prevent,d.action,d.spread,d.sign,d.recognise,d.tellApart,d.notes]),PLAYBOOKS,T,LOOKALIKES.map(l=>[l.signs,l.tellApart,l.action])])").match(/report (it |suspected cases |outbreaks )?to the Department|agricultural officer|pegawai pertanian|农业官员|农业局|extension advice|crop adviser/gi),null);
 check("lang='en';openDetail('bacterial-wilt')");assert.ok(element('#detail').innerHTML.includes('data-sick-open="wilt"'));
 check("route='library';shell()");assert.ok(!element('#main').innerHTML.includes('id="crop"'));
-// Plant parts: every entry says where it attacks and where signs show; the filter finds hidden root causes from leaf signs.
+// Plant parts: every entry says where it attacks and where signs show (shown on each entry; no filter chips on the home screen).
 assert.equal(check("DB.every(d=>d.attacks?.length&&d.shows?.length&&[...d.attacks,...d.shows].every(p=>PLANT_PARTS[p]))"),true,'every entry needs attacks|shows in PART_MAP');
-check("lang='en';route='library';q='';sickness='';part='leaf';shell()");let pm=element('#main').innerHTML;
-assert.ok(pm.includes('data-plant-part="root"')&&pm.includes('id="cards"'));check("updateCards()");
-assert.ok(check("filterRecords().some(d=>d.id==='p-cinnamomi')"),'root rot must show up when the grower sees leaf signs');
-assert.ok(element('#cards').innerHTML.includes('Starts in the roots'));
-check("part='root'");assert.ok(check("filterRecords().every(d=>partMatches(d,'root'))&&filterRecords().some(d=>d.id==='root-knot')"));
-check("part=''");check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('cut the stem near the base'));
+check("lang='en';route='library';q='';sickness='';shell()");assert.ok(!element('#main').innerHTML.includes('data-plant-part'),'no plant-part filter chips');
+check("openDetail('p-cinnamomi')");assert.ok(element('#detail').innerHTML.includes(check("t(T.whereLook)")),'entry shows where it attacks');
+check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('cut the stem near the base'));
 // No product-registration section: the app does not try to police chemical use.
 for(const language of ['en','zh','ms']){check(`lang='${language}';openDetail('p-palmivora')`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#detail').innerHTML));check(`route='methods';shell()`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#main').innerHTML))}
 check("lang='en';route='library'");
@@ -66,7 +63,7 @@ assert.equal(check("LOOKALIKES.every(l=>LOOK_KINDS[l.kind]&&l.sources.length&&l.
 check(`LOOKALIKES.push({id:'t-look',kind:'mite',name:L('Test mite damage','测试螨害','Ujian hama'),crops:['chilli'],symptoms:['mosaic'],shows:['leaf'],signs:L('Curled leaves','卷叶','Daun kerinting'),tellApart:L('Look under leaves','看叶背','Lihat bawah daun'),action:L('Do X','做X','Buat X'),sources:[{label:'Test',url:'https://example.org',quote:'test quote text'}]});
  Object.assign(DB.find(d=>d.id==='tylcv'),{recognise:L('Recognise text','识别','Kenal'),tellApart:L('Apart text','区分','Beza'),recogniseSources:[{label:'Src X',url:'https://example.org',quote:'q'}],localNames:[{name:'kerinting daun',lang:'ms',source:{label:'S',url:'https://example.org',quote:'quote'}}]})`);
 check("lang='en';route='library';q='';part='';sickness='mosaic';shell()");assert.ok(element('#main').innerHTML.includes('data-look="t-look"'));
-check("sickness='';part='leaf';shell();updateCards()");assert.ok(element('#cards').innerHTML.includes('data-look="t-look"'));
+check("sickness='';q='mite';shell();updateCards()");assert.ok(element('#cards').innerHTML.includes('data-look="t-look"'));
 check("part='';q='kerinting';shell();updateCards()");assert.ok(check("filterRecords().some(d=>d.id==='tylcv')"));
 check("q='';openDetail('tylcv')");{const h=element('#detail').innerHTML;assert.ok(h.includes('How to recognise it')&&h.includes('Also called')&&h.includes('Src X')&&!/href="https?:/.test(h))}
 check("openLook('t-look')");assert.ok(element('#detail').innerHTML.includes('Not a disease')&&!/href="https?:/.test(element('#detail').innerHTML));
