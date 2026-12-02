@@ -1,0 +1,464 @@
+{
+ "pairs": [
+  {
+   "crop": "breadfruit",
+   "pathogen": "Phytophthora palmivora",
+   "names": [],
+   "disease": "Breadfruit Phytophthora fruit rot",
+   "label": "Pacific Pests, Pathogens, Weeds & Pesticides (online ed. v13) · Breadfruit Phytophthora fruit rot (130)",
+   "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/breadfruit_phytophthora_fruit_rot_130.htm",
+   "quote": "Fruit infection by Phytophthora palmivora on breadfruit."
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Pseudocercospora artocarpicola",
+   "names": [],
+   "disease": "Breadfruit leaf blotch",
+   "label": "Pacific Pests, Pathogens, Weeds & Pesticides (online ed. v13) · Breadfruit leaf blotch (323)",
+   "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/breadfruit_leaf_blotch_323.htm",
+   "quote": "Leaf blotches on the underside of breadfruit, producing spores of Pseudocercospora artocarpicola."
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Uredo artocarpi",
+   "names": [
+    "Uredo artocarpi (spelled \"Uredi articarpi\" in source)"
+   ],
+   "disease": "Breadfruit rust",
+   "label": "Pacific Pests, Pathogens, Weeds & Pesticides (online ed. v13) · Breadfruit rust (473)",
+   "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/breadfruit_rust_473.htm",
+   "quote": "Numerous brown pustules of breadfruit rust, Uredo artocarpi , on the undersurface of a breadfruit leaf."
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Cerotelium fici",
+   "names": [
+    "Phakopsora nishidana"
+   ],
+   "disease": "Fig rust",
+   "label": "Pacific Pests, Pathogens, Weeds & Pesticides (online ed. v13) · Fig rust (307)",
+   "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/fig_rust_307.htm",
+   "quote": "Pustules on the underside of a breadfruit leaf, caused by fig rust, Cerotelium fici."
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Pyrrhoderma noxium",
+   "names": [
+    "Phellinus noxius"
+   ],
+   "disease": "Brown root rot",
+   "label": "Pacific Pests, Pathogens, Weeds & Pesticides (online ed. v13) · Cocoa brown root rot (003)",
+   "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/cocoa_brown_root_rot_003.htm",
+   "quote": "Sterile crust of the cocoa brown root rot fungus, Phellinus noxius , on a breadfruit trunk."
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Rhizopus stolonifer",
+   "names": [
+    "Rhizopus artocarpi",
+    "Rhizopus nigricans"
+   ],
+   "disease": "Rhizopus fruit rot",
+   "label": "Pacific Pests, Pathogens, Weeds & Pesticides (online ed. v13) · Jackfruit Rhizopus rot (324)",
+   "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/jackfruit_rhizopus_rot_324.htm",
+   "quote": "Rhizopus stolonifer ... In the Pacific islands, Rhizopus has been recorded on sweet potato, breadfruit, passionfruit, citrus (mandarin and tangerine), and eggplant."
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Corynespora cassiicola",
+   "names": [],
+   "disease": "Corynespora leaf spot",
+   "label": "Pacific Pests, Pathogens, Weeds & Pesticides (online ed. v13) · Papaya brown spot (300)",
+   "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/papaya_brown_spot_300.htm",
+   "quote": "Corynespora cassiicola ... it is a secondary or a minor pathogen on a number of hosts ( Alocasia , avocado, breadfruit, cassava"
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Cephaleuros virescens",
+   "names": [
+    "Cephaleuros spp."
+   ],
+   "disease": "Algal leaf spot",
+   "label": "Pacific Pests, Pathogens, Weeds & Pesticides (online ed. v13) · Algal leaf spot (148)",
+   "url": "https://apps.lucidcentral.org/pppw_v13/text/web_full/entities/algal_leaf_spot_148.htm",
+   "quote": "Scientific Name Cephaleuros virescens ... algal leaf spots are recorded on avocado, breadfruit, citrus, cocoa, coffee, guava, mango"
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Erythricium salmonicolor",
+   "names": [
+    "Corticium salmonicolor",
+    "Phanerochaete salmonicolor"
+   ],
+   "disease": "Pink disease",
+   "label": "Business Queensland (Qld Government) · Pink disease",
+   "url": "https://www.business.qld.gov.au/industries/farms-fishing-forestry/forests-wood/pests-diseases/trees-timber/pink-disease",
+   "quote": "Erythricium salmonicolor has a very broad host range ... tropical, woody crops such as apple, breadfruit, carambola, cashew"
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Pratylenchus coffeae",
+   "names": [],
+   "disease": "Root-lesion nematode",
+   "label": "Plant Disease (2018) · First Report of Pratylenchus coffeae on Breadfruit (Artocarpus altilis) in the United States",
+   "url": "https://europepmc.org/article/MED/30125213",
+   "quote": "First Report of Pratylenchus coffeae on Breadfruit (Artocarpus altilis) in the United States."
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Helicotylenchus dihystera",
+   "names": [],
+   "disease": "Spiral nematode",
+   "label": "Nematropica (2018) · Plant-parasitic nematodes associated with breadfruit, Artocarpus altilis, in Hawaii",
+   "url": "https://journals.flvc.org/nematropica/article/view/107829",
+   "quote": "Helicotylenchus dihystera was the most frequent species encountered, occurring at 68% of sites surveyed and was the most widespread plant-parasitic nematode of breadfruit"
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Rotylenchulus reniformis",
+   "names": [],
+   "disease": "Reniform nematode",
+   "label": "Nematropica (2018) · Plant-parasitic nematodes associated with breadfruit, Artocarpus altilis, in Hawaii",
+   "url": "https://journals.flvc.org/nematropica/article/view/107829",
+   "quote": "Twenty-five breadfruit plantings ... Helicotylenchus dihystera, Rotylenchulus reniformis, Paratylenchus sp., Pratylenchus coffeae, Meloidogyne spp., and a Heteroderid were found on all islands surveyed."
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Meloidogyne incognita",
+   "names": [],
+   "disease": "Root-knot nematode (breadfruit decline survey)",
+   "label": "Nematropica (1992) · Survey of Root-Inhabiting Microorganisms on Declining and Nondeclining Breadfruit (Artocarpus altilis) in Jamaica",
+   "url": "https://journals.flvc.org/nematropica/article/view/64027",
+   "quote": "associated with roots of breadfruit (Artocarpus altilis) trees ... Helicotylenchus erythrinae, H. multicinctus, and Meloidogyne incognita also occurred within roots in large populations."
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Grovesinia moricola",
+   "names": [
+    "Cristulariella moricola"
+   ],
+   "disease": "Zonate leaf spot",
+   "label": "Plant Disease (2002) · First Report of Zonate Leaf Spot of Artocarpus altilis Caused by Cristulariella moricola in Taiwan",
+   "url": "https://europepmc.org/article/MED/30818526",
+   "quote": "zonate leaf spots of breadfruit were observed at a Taipei nursery ... The fungus was identified as Cristulariella moricola"
+  },
+  {
+   "crop": "breadfruit",
+   "pathogen": "Phytophthora tropicalis",
+   "names": [],
+   "disease": "Leaf blight and fruit rot",
+   "label": "Plant Pathology (2006) · First record of Phytophthora tropicalis causing leaf blight and fruit rot on breadfruit in Brazil",
+   "url": "https://europepmc.org/article/AGR/IND43787834",
+   "quote": "First record of Phytophthora tropicalis causing leaf blight and fruit rot on breadfruit in Brazil"
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Lasiodiplodia theobromae",
+   "names": [
+    "Botryodiplodia theobromae"
+   ],
+   "disease": "Fruit rot",
+   "label": "Kasetsart University via FAO AGRIS (1996) · Fungi caused fruit rot of mangosteens after harvest",
+   "url": "https://agris.fao.org/search/en/records/6472310a53aa8c896301e0d2",
+   "quote": "Mangosteens collected ... had different kinds of fungi causing fruit rot including: Lasiodiplodia theobromae"
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Colletotrichum gloeosporioides",
+   "names": [],
+   "disease": "Fruit rot (anthracnose)",
+   "label": "Kasetsart University via FAO AGRIS (1996) · Fungi caused fruit rot of mangosteens after harvest",
+   "url": "https://agris.fao.org/search/en/records/6472310a53aa8c896301e0d2",
+   "quote": "Mangosteens collected ... fungi causing fruit rot including: Lasiodiplodia theobromae, Colletotrichum gloeosporioides, Phomopsis sp."
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Diaporthe sp.",
+   "names": [
+    "Phomopsis sp."
+   ],
+   "disease": "Fruit rot",
+   "label": "Kasetsart University via FAO AGRIS (1996) · Fungi caused fruit rot of mangosteens after harvest",
+   "url": "https://agris.fao.org/search/en/records/6472310a53aa8c896301e0d2",
+   "quote": "Mangosteens collected ... had different kinds of fungi causing fruit rot including: Lasiodiplodia theobromae, Colletotrichum gloeosporioides, Phomopsis sp."
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Gliocephalotrichum bulbilium",
+   "names": [],
+   "disease": "Postharvest fruit rot",
+   "label": "Plant Disease (2014) · First Report of Gliocephalotrichum bulbilium Causing Fruit Rot of Postharvest Mangosteen in China",
+   "url": "https://europepmc.org/article/MED/30708915",
+   "quote": "First Report of Gliocephalotrichum bulbilium Causing Fruit Rot of Posthavest Mangosteen in China."
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Pestalotiopsis virgatula",
+   "names": [
+    "Pestalotiopsis sp.",
+    "Pestalotia sp."
+   ],
+   "disease": "Pestalotiopsis leaf blotch / leaf blight",
+   "label": "Plant Disease (2013) · First Report of Pestalotiopsis Leaf Blotch on Mangosteen in Hawaii (indexed by ISPI as P. virgatula)",
+   "url": "https://www.pestinfo.org/ISPIdata/public/publications/1S28096P272",
+   "quote": "pest = Pestalotiopsis virgatula crop = Mangosteen and relatives (Garcinia) found 1 publications: 2013 First report of Pestalotiopsis leaf blotch on mangosteen in Hawaii"
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Neopestalotiopsis clavispora",
+   "names": [],
+   "disease": "Leaf spot",
+   "label": "Plant Disease (2023) · First Report of Neopestalotiopsis clavispora Causing Leaf Spots on Garcinia mangostana in China",
+   "url": "https://europepmc.org/article/AGR/IND608055494",
+   "quote": "First Report of Neopestalotiopsis clavispora Causing Leaf Spots on Garcinia mangostana in China"
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Mucor irregularis",
+   "names": [],
+   "disease": "Postharvest fruit rot",
+   "label": "Plant Disease (2022) · First Report of Mucor irregularis Causing Postharvest Fruit Rot on Garcinia mangostana in China",
+   "url": "https://europepmc.org/article/AGR/IND607690014",
+   "quote": "First Report of Mucor irregularis Causing Postharvest Fruit Rot on Garcinia mangostana in China"
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Fusarium sulawesiense",
+   "names": [],
+   "disease": "Fruit rot",
+   "label": "MycoKeys (2025) · Pathogenic fungi (Sordariomycetes) associated with annual and perennial crops in Northern Thailand",
+   "url": "https://mycokeys.pensoft.net/article/137112/",
+   "quote": "Fusarium sulawesiense ... Pathogenic to Mangosteen ( Garcinia mangostana ) and causes small, water-soaked lesions on the fruit surface"
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Erythricium salmonicolor",
+   "names": [
+    "Corticium salmonicolor",
+    "Phanerochaete salmonicolor"
+   ],
+   "disease": "Pink disease",
+   "label": "Business Queensland (Qld Government) · Pink disease",
+   "url": "https://www.business.qld.gov.au/industries/farms-fishing-forestry/forests-wood/pests-diseases/trees-timber/pink-disease",
+   "quote": "Erythricium salmonicolor has a very broad host range ... durian, jackfruit, macadamia, mango, mangosteen, rambutan, rubber and tea"
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Phytophthora palmivora",
+   "names": [],
+   "disease": "Phytophthora (host-range record)",
+   "label": "ACIAR Monograph 114 (2004) · Diversity and management of Phytophthora in Southeast Asia",
+   "url": "https://www.aciar.gov.au/sites/default/files/legacy/node/598/mn114-part1.pdf",
+   "quote": "Studies on the host range revealed that mangosteen, tangerine, lime, coffee, rambutan, black pepper, cocoa and pineapple can be infected with P. palmivora."
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Cephaleuros virescens",
+   "names": [],
+   "disease": "Algal leaf spot",
+   "label": "Prince of Songkla University research report (2019) · Species composition and distribution of plant parasitic algae, Cephaleuros, in Thailand",
+   "url": "https://natres.psu.ac.th/rise/research-office/wp-content/uploads/2024/04/2019_01_plantParasiticAlgae.pdf",
+   "quote": "Cephaleuros virescens Kunze in Fries ... F. microcarpa, Garcinia mangostana, Glycosmis pentaphylla"
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "Pestalotiopsis flagisettula",
+   "names": [
+    "Pestalotia flagisetula"
+   ],
+   "disease": "Leaf spot",
+   "label": "NARO Genebank (Japan) · Database of Plant Diseases in Japan (host search \"Garcinia\")",
+   "url": "https://www.gene.affrc.go.jp/databases-micro_pl_diseases_en.php",
+   "quote": "Mangosteen ††Leaf spot Pestalotia flagisetula"
+  },
+  {
+   "crop": "mangosteen",
+   "pathogen": "'Candidatus Phytoplasma trifolii'",
+   "names": [
+    "clover proliferation phytoplasma",
+    "16SrVI group phytoplasma"
+   ],
+   "disease": "Shoot proliferation and little leaf disease",
+   "label": "New Disease Reports (2025) · First Report of the Association of a Clover Proliferation Phytoplasma Strain With Shoot Proliferation and Little Leaf Disease of Mangosteen (Garcinia mangostana) in Kerala, India",
+   "url": "https://api.crossref.org/works/10.1002/ndr2.70070",
+   "quote": "Clover Proliferation Phytoplasma Strain With Shoot Proliferation and Little Leaf Disease of Mangosteen ( Garcinia mangostana ) in Kerala, India"
+  },
+  {
+   "crop": "langsat",
+   "pathogen": "Ceratocystis fimbriata",
+   "names": [],
+   "disease": "Ceratocystis wilt / lethal wilt",
+   "label": "The Plant Pathology Journal (2021) · Identification and Characterization of Ceratocystis fimbriata Causing Lethal Wilt on the Lansium Tree in Indonesia",
+   "url": "https://europepmc.org/article/MED/33866755",
+   "quote": "Bark canker, wood discoloration, and wilting of the duku tree (Lansium domesticum) ... the aggressive and widely distributed ITS5 haplotype of C. fimbriata."
+  },
+  {
+   "crop": "langsat",
+   "pathogen": "Dolabra nepheliae",
+   "names": [],
+   "disease": "Corky bark disease",
+   "label": "Plant Disease (2013) · First Report of Dolabra nepheliae Associated with Corky Bark Disease of Langsat in Hawaii",
+   "url": "https://europepmc.org/article/MED/30722533",
+   "quote": "First Report of Dolabra nepheliae Associated with Corky Bark Disease of Langsat in Hawaii."
+  },
+  {
+   "crop": "langsat",
+   "pathogen": "Phytophthora nicotianae",
+   "names": [
+    "Phytophthora parasitica"
+   ],
+   "disease": "Longkong root rot",
+   "label": "ACIAR Monograph 114 (2004) · Diversity and management of Phytophthora in Southeast Asia",
+   "url": "https://www.aciar.gov.au/sites/default/files/legacy/node/598/mn114-part1.pdf",
+   "quote": "longkong seedlings on langsat root stock at Chantaburi Province in 1999. Characterisation of the sporangium, chlamydospores and mating types revealed that the pathogen was P. nicotianae."
+  },
+  {
+   "crop": "langsat",
+   "pathogen": "Cephaleuros virescens",
+   "names": [
+    "Cephaleuros sp."
+   ],
+   "disease": "Algal leaf spot",
+   "label": "Prince of Songkla University research report (2019) · Species composition and distribution of plant parasitic algae, Cephaleuros, in Thailand",
+   "url": "https://natres.psu.ac.th/rise/research-office/wp-content/uploads/2024/04/2019_01_plantParasiticAlgae.pdf",
+   "quote": "Cephaleuros virescens Kunze in Fries ... L. indica, Lansium domesticum, L. parasiticum, Magnolia champaca"
+  },
+  {
+   "crop": "langsat",
+   "pathogen": "Phytophthora palmivora",
+   "names": [],
+   "disease": "Crown and root rot (lanzones, Philippines)",
+   "label": "ACIAR Monograph 114 (2004) · Diversity and management of Phytophthora in Southeast Asia (Appendix: Table of Phytophthora pathogens and hosts in Southeast Asia)",
+   "url": "https://www.aciar.gov.au/sites/default/files/legacy/node/598/mn114-part3.pdf",
+   "quote": "Phytophthora palmivora Butler ... Lanzones (Lansium domesticum Corrëa) Crown and root rot Philippines"
+  },
+  {
+   "crop": "langsat",
+   "pathogen": "Geotrichum candidum",
+   "names": [
+    "Galactomyces candidus"
+   ],
+   "disease": "Sour rot of longkong fruit",
+   "label": "New Disease Reports (2021) · First report of Geotrichum candidum causing sour rot of longkong fruits (Lansium domesticum) in Southern Thailand",
+   "url": "https://api.crossref.org/works/10.1002/ndr2.12016",
+   "quote": "First report of Geotrichum candidum causing sour rot of longkong fruits (Lansium domesticum) in Southern Thailand"
+  },
+  {
+   "crop": "cempedak",
+   "pathogen": "Erythricium salmonicolor",
+   "names": [
+    "Corticium salmonicolor"
+   ],
+   "disease": "Cendawan angin (pink disease)",
+   "label": "Jabatan Pertanian Sarawak (2011) · Cempedak (penanaman cempedak)",
+   "url": "https://doa.sarawak.gov.my/web/subpage/webpage_view/124",
+   "quote": "Perosak Dan Penyakit Cempedak ... Cendawan angin -disebabkan oleh fungi, Erythricium salmonicolor ."
+  },
+  {
+   "crop": "cempedak",
+   "pathogen": "Cephaleuros diffusus",
+   "names": [
+    "Cephaleuros spp."
+   ],
+   "disease": "Algal leaf spot",
+   "label": "Prince of Songkla University research report (2019) · Species composition and distribution of plant parasitic algae, Cephaleuros, in Thailand (host table; spelled \"C. diffuses\")",
+   "url": "https://natres.psu.ac.th/rise/research-office/wp-content/uploads/2024/04/2019_01_plantParasiticAlgae.pdf",
+   "quote": "Moraceae Artocarpus heterophyllus Cephaleuros sp. C. karstenii C. solutus C. virescens Artocarpus integer C. diffuses"
+  },
+  {
+   "crop": "salak",
+   "pathogen": "Thielaviopsis paradoxa",
+   "names": [
+    "Ceratocystis paradoxa",
+    "Chalara paradoxa"
+   ],
+   "disease": "Fruit rot (black rot)",
+   "label": "Plant Disease (2001) · First Report of Thielaviopsis paradoxa Causing Fruit Rot on Sala (Salacca edulis) in Thailand",
+   "url": "https://europepmc.org/article/MED/30831957",
+   "quote": "a fruit rot of sala caused by Thielaviopsis paradoxa (2) was observed to occur on immature and mature fruits"
+  },
+  {
+   "crop": "salak",
+   "pathogen": "Thielaviopsis ethacetica",
+   "names": [
+    "Ceratocystis ethacetica"
+   ],
+   "disease": "Fruit rot",
+   "label": "International Journal of Agricultural Technology (2018) · Thielaviopsis spp. from Salak [Salacca zalacca] in Indonesia",
+   "url": "https://li04.tci-thaijo.org/index.php/IJAT/article/view/6103",
+   "quote": "Morphology and molecular analyses showed the causal agents of rotten Salak were Thielaviopsis paradoxa and T. ethacetica."
+  },
+  {
+   "crop": "salak",
+   "pathogen": "Peniophora salaccae",
+   "names": [],
+   "disease": "Fruit rot",
+   "label": "International Journal of Food Microbiology (2025) · Effective control of snake fruit (Salacca zalacca) rot using Trichoderma asperelloides SKRU-01",
+   "url": "https://europepmc.org/article/MED/39721329",
+   "quote": "Rot disease, caused by the fungal pathogen Peniophora salaccae SKRU002, affects the quality of snake fruit production."
+  },
+  {
+   "crop": "salak",
+   "pathogen": "Chalaropsis sp.",
+   "names": [
+    "Thielaviopsis sp. (Chalaropsis-type anamorph)"
+   ],
+   "disease": "White fruit rot (busuk putih buah salak)",
+   "label": "Jurnal Perlindungan Tanaman Indonesia (2009) · Identifikasi dan pengendalian jamur busuk putih buah salak dengan ekstrak bunga kecombrang",
+   "url": "https://journal.ugm.ac.id/jpti/article/download/11767/8699",
+   "quote": "Hasil penelitian menunjukkan bahwa patogen busuk putih buah salak adalah Chalaropsis sp."
+  },
+  {
+   "crop": "salak",
+   "pathogen": "Pestalotiopsis sp.",
+   "names": [],
+   "disease": "Leaf rot (busuk daun)",
+   "label": "Jurnal Perlindungan Tanaman Indonesia (2009) · Identifikasi dan pengendalian jamur busuk putih buah salak dengan ekstrak bunga kecombrang",
+   "url": "https://journal.ugm.ac.id/jpti/article/download/11767/8699",
+   "quote": "penyakit yang terdapat pada tanaman salak antara lain busuk buah (Ceratocystis sp.), busuk daun (Pestalotiopsis sp.), dan busuk lunak buah (Erwinia carotovora)."
+  },
+  {
+   "crop": "salak",
+   "pathogen": "Pectobacterium carotovorum",
+   "names": [
+    "Erwinia carotovora"
+   ],
+   "disease": "Fruit soft rot (busuk lunak buah)",
+   "label": "Jurnal Perlindungan Tanaman Indonesia (2009) · Identifikasi dan pengendalian jamur busuk putih buah salak dengan ekstrak bunga kecombrang",
+   "url": "https://journal.ugm.ac.id/jpti/article/download/11767/8699",
+   "quote": "penyakit yang terdapat pada tanaman salak antara lain ... busuk lunak buah (Erwinia carotovora)."
+  },
+  {
+   "crop": "salak",
+   "pathogen": "Thielaviopsis euricoi",
+   "names": [
+    "Ceratocystis euricoi"
+   ],
+   "disease": "Fruit rot",
+   "label": "Forests (2026) · First Report of Fruit Rot of Snake Fruit (Salacca zalacca) Caused by Thielaviopsis euricoi Based on Morphological and Phylogenetic Analyses",
+   "url": "https://www.mdpi.com/1999-4907/17/2/230",
+   "quote": "This is the first report of T. euricoi causing fruit rot on snake fruit worldwide"
+  },
+  {
+   "crop": "pulasan",
+   "pathogen": "Dolabra nepheliae",
+   "names": [],
+   "disease": "Corky bark disease",
+   "label": "Plant Disease (2012) · First Report of Dolabra nepheliae Associated with Corky Bark Disease of Rambutan and Pulasan in Honduras",
+   "url": "https://europepmc.org/article/MED/30727564",
+   "quote": "First Report of Dolabra nepheliae Associated with Corky Bark Disease of Rambutan and Pulasan in Honduras."
+  },
+  {
+   "crop": "pulasan",
+   "pathogen": "'Candidatus Phytoplasma trifolii'",
+   "names": [
+    "clover proliferation phytoplasma",
+    "16SrVI group phytoplasma"
+   ],
+   "disease": "Little leaf and declining disease",
+   "label": "Plant Disease (2025) · First Report of Association of a Candidatus Phytoplasma trifolii-Related Strain with Little Leaf and Declining Disease of Pulasan (Nephelium mutabile Blume) in Kerala, India",
+   "url": "https://api.crossref.org/works/10.1094/pdis-04-25-0714-pdn",
+   "quote": "Candidatus Phytoplasma trifolii’-Related Strain with Little Leaf and Declining Disease of Pulasan ( Nephelium mutabile Blume) in Kerala, India"
+  }
+ ]
+}

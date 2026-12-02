@@ -110,7 +110,7 @@ A record is named after its pathogen. When the pathogen causes a differently nam
 
 ## Coverage audit
 
-Tests can only check what has been entered; they cannot notice what is missing. `audit/` holds a reference list of host–pathogen pairs collected from outside checklists: the EPPO Global Database host pest lists for every crop, plus reviewed APS common-name spot-checks. `node scripts/coverage-audit.cjs` matches each pair to the library and writes `audit/COVERAGE.md`:
+Tests can only check what has been entered; they cannot notice what is missing. `audit/` holds a reference list of host–pathogen pairs collected from outside checklists: the EPPO Global Database host pest lists for every crop, reviewed APS common-name spot-checks, and regional checklists for the six crops EPPO does not cover (breadfruit, mangosteen, langsat, cempedak, salak, pulasan; `audit/regional-checklists.json`). `node scripts/coverage-audit.cjs` matches each pair to the library and writes `audit/COVERAGE.md`:
 
 - **covered**: a record for the pathogen lists the crop
 - **partial**: the record exists, but the crop is not linked to it

@@ -27,9 +27,19 @@ for row in csv.DictReader(open(CSV)):
     key = key or 'name:' + fold(names[0]).replace(' ', '-')
     note = 'record ' + row['record_id'] if row['record_id'] else ''
     add(crop, key, names, {'source': 'APS common names (spot-check)', 'type': '', 'url': row['source'], **({'note': note} if note else {})})
+# Regional checklists for crops EPPO does not cover (audit/regional-checklists.json)
+REG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'audit', 'regional-checklists.json')
+if os.path.exists(REG):
+    for e in json.load(open(REG))['pairs']:
+        names = [e['pathogen']] + [n for n in e.get('names', []) if n != e['pathogen']]
+        key = None
+        for (c, k), p in pairs.items():
+            if c == e['crop'] and any(fold(a) == fold(n) for a in names for n in p['names']): key = k
+        add(e['crop'], key or 'name:' + fold(names[0]).replace(' ', '-'), names, {'source': 'Regional checklist', 'type': '', 'url': e['url'], 'label': e['label'], 'disease': e.get('disease', '')})
 out = {'collected': raw['collected'],
        'sources': {'EPPO': 'EPPO Global Database, host plant pest lists (gd.eppo.int). Concentrates on regulated pests; record types: Major host, Host, Incidental, Wild/Weed, Unclassified (field records) and Experimental, Artificial, Doubtful host (not field records).',
-                   'APS common names (spot-check)': 'American Phytopathological Society common names of plant diseases, rows from a reviewed spot-check (2026-12).'},
+                   'APS common names (spot-check)': 'American Phytopathological Society common names of plant diseases, rows from a reviewed spot-check (2026-12).',
+                   'Regional checklist': 'Disease reports and checklists for crops EPPO does not cover (breadfruit, mangosteen, langsat, cempedak, salak, pulasan), collected 2026-12 with verbatim quotes (audit/regional-checklists.json).'},
        'crops': {c: {'hosts': v['hosts'], 'eppo': v['codes']} for c, v in raw['crops'].items()},
        'pairs': sorted(pairs.values(), key=lambda p: (p['crop'], p['names'][0].lower()))}
 json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'audit', 'reference.json'), 'w'), indent=1, ensure_ascii=False)

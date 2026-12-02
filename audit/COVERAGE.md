@@ -5,21 +5,19 @@ The reference lists are a research queue: a listed pair is a lead to check, not 
 
 | | Pairs |
 |---|---|
-| Field-host pairs in the reference | 1521 |
-| Covered (a record lists the crop) | 453 |
-| …with the disease described for that crop | 373 |
-| …linked by a host record only (no disease description yet) | 80 |
-| Partial (record exists, crop not linked) | 60 |
-| Missing (no record for the pathogen) | 1008 |
+| Field-host pairs in the reference | 1566 |
+| Covered (a record lists the crop) | 471 |
+| …with the disease described for that crop | 390 |
+| …linked by a host record only (no disease description yet) | 81 |
+| Partial (record exists, crop not linked) | 71 |
+| Missing (no record for the pathogen) | 1024 |
 | …of these, excluded with a reason | 19 |
-| …of these, pending review | 1049 |
+| …of these, pending review | 1076 |
 | Not field hosts (experimental, artificial or doubtful records only) | 172 |
 
 Partial pairs are the quickest wins: the pathogen is already described and only the crop link (with a source naming that crop) is missing. Within each table, pairs EPPO marks as a major host come first.
 
 No overall "percent complete" is given: the reference lists are not complete either, and EPPO concentrates on regulated pests.
-
-**No reference pairs yet** (EPPO has no field-host records for these; they need another checklist): Breadfruit, Mangosteen, Langsat / duku, Cempedak, Salak, Pulasan.
 
 ## By crop
 
@@ -40,7 +38,9 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Dragon fruit | 0 | 0 | 0 | 2 | 0 | 2 |
 | Pineapple | 6 | 0 | 3 | 6 | 2 | 7 |
 | Coconut | 2 | 1 | 0 | 18 | 0 | 18 |
+| Breadfruit | 6 | 1 | 3 | 6 | 0 | 9 |
 | Passion fruit | 1 | 1 | 3 | 9 | 3 | 9 |
+| Mangosteen | 3 | 0 | 3 | 7 | 0 | 10 |
 | Rambutan | 0 | 0 | 0 | 1 | 0 | 1 |
 | Longan | 1 | 1 | 0 | 1 | 0 | 1 |
 | Lychee | 0 | 0 | 0 | 1 | 0 | 1 |
@@ -48,6 +48,9 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Soursop | 1 | 0 | 0 | 1 | 0 | 1 |
 | Sapodilla | 0 | 0 | 0 | 1 | 0 | 1 |
 | Wax apple | 1 | 1 | 0 | 3 | 0 | 3 |
+| Langsat / duku | 3 | 0 | 2 | 1 | 0 | 3 |
+| Cempedak | 1 | 0 | 1 | 0 | 0 | 1 |
+| Salak | 4 | 0 | 1 | 2 | 0 | 3 |
 | Sugar apple | 0 | 0 | 2 | 3 | 0 | 5 |
 | Eggplant | 17 | 4 | 0 | 37 | 0 | 37 |
 | Okra | 8 | 1 | 2 | 8 | 0 | 10 |
@@ -85,6 +88,7 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Lemongrass | 1 | 1 | 1 | 1 | 0 | 2 |
 | Pomelo | 11 | 1 | 0 | 22 | 0 | 22 |
 | Strawberry | 8 | 1 | 0 | 36 | 0 | 36 |
+| Pulasan | 1 | 0 | 1 | 0 | 0 | 1 |
 | Black pepper | 1 | 0 | 0 | 0 | 0 | 0 |
 | Cocoa | 2 | 0 | 1 | 13 | 1 | 13 |
 | Oil palm | 2 | 1 | 0 | 9 | 0 | 9 |
@@ -117,6 +121,9 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Sweet corn | *Aphelenchoides besseyi* | white-tip | EPPO (Major host) | pending: no opened source names maize/sweet corn and Aphelenchoides besseyi as a natural infection; r12 Europe PMC abstract search found none |
 | Banana | *Fusarium fujikuroi* | bakanae, sugarcane-pokkah-boeng, dragonfruit-fusarium-stem-rot | EPPO (Host) | pending: No opened source names banana and Fusarium fujikuroi in the strict sense. A 2026 study of FFSC isolates from banana crown rot in Brazil (J. Fungi, doi 10.3390/jof12110834) identified F. annulatum, F. joanfreemaniae, F. musae, F. pseudocircinatum and F. verticillioides, not F. fujikuroi; the EPPO Musa entries may reflect the old broad Gibberella fujikuroi concept. No section added to bakanae, sugarcane-pokkah-boeng or dragonfruit-fusarium-stem-rot. |
 | Bottle gourd | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending: no opened source names bottle gourd (Lagenaria siceraria) and Rotylenchulus reniformis; Europe PMC title/abstract and OA full-text searches (r12) found none; EPPO lists only the family Cucurbitaceae |
+| Breadfruit | *Corynespora cassiicola* | tomato-target-spot | Regional checklist | pending |
+| Breadfruit | *Pratylenchus coffeae* | banana-lesion-nematode | Regional checklist | pending |
+| Breadfruit | *Rotylenchulus reniformis* | multiple-reniform-nematode | Regional checklist | pending |
 | Cabbage | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending: unchanged: Rusinque et al. 2021 review is self-contradictory (lists B. oleracea in host table but names cauliflower among non-host rotation crops); r12 Europe PMC search found no field report on cabbage |
 | Cabbage | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending: Parrella et al. 2003 host list still has no re-checkable copy; the only opened survey (Ann Appl Biol 2004, Spain, Europe PMC IND43629909) says TSWV was most abundant in 'Brassica crops' without naming cabbage |
 | Cabbage | *Potyvirus batataplumei* | sweetpotato-feathery-mottle | EPPO (Host) | pending: no opened source names cabbage/Brassica oleracea and Sweet potato feathery mottle virus; r12 Europe PMC title/abstract search ('feathery mottle' with Brassica/cabbage) returned 0 hits |
@@ -125,18 +132,24 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Sweet pepper / capsicum | *Rotylenchulus reniformis* | multiple-reniform-nematode | EPPO (Host) | pending: no opened source reports Rotylenchulus reniformis damaging sweet pepper; only Europe PMC hits are biocontrol field trials in Puerto Rico that report reniform populations in mixed tomato/pepper plots without attributing them to pepper; EPPO lists only genus Capsicum |
 | Cauliflower | *Meloidogyne graminicola* | rice-root-knot | EPPO (Host) | pending: unchanged: Rusinque et al. 2021 review both lists cauliflower as host and names it a non-host rotation crop; no field report found in r12 |
 | Cauliflower | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending: only Parrella 2003 host-list row (no re-checkable copy) and a Spanish survey naming 'Brassica crops' generically (Ann Appl Biol 2004); no source naming cauliflower |
+| Cempedak | *Cephaleuros diffusus* | multiple-algal-leaf-spot | Regional checklist | pending |
 | Chilli | *Erwinia chrysanthemi* | pineapple-heart-rot | EPPO (Host) | pending: EPPO lists only the genus Capsicum (1CPSG); no opened source names chilli (Capsicum annuum/frutescens) with Dickeya or Erwinia chrysanthemi as a disease or host record. Pepper soft rots found were caused by Pectobacterium or Raoultella, not Dickeya. |
 | Chilli | *Potyvirus batataplumei* | sweetpotato-feathery-mottle | EPPO (Host) | pending: unchanged: EPPO's only citation is a Syrian alternative-host survey; r12 Europe PMC search ('feathery mottle' with Capsicum/pepper) returned 0 hits |
 | Coffee | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending: no opened source names coffee and TSWV; r12 Europe PMC title/abstract search returned only unrelated hits (Coffee County, GA) |
 | Cowpea | *Aphelenchoides besseyi* | white-tip | EPPO (Host) | pending: unchanged: only source is a greenhouse host test with Brazilian soybean/cotton 'A. besseyi' populations (PMID 34962416), now being assigned to A. pseudobesseyi (Phytopathology 2026, PMID 42044305); no natural-infection report |
 | Cowpea | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | pending: no opened field report of TSWV in cowpea; Europe PMC hits use cowpea only as a mechanically inoculated local-lesion indicator host (e.g. 3 Biotech 2026 China aster report), not a disease report; Parrella 2003 still not re-checkable |
 | Cucumber | *Begomovirus coheni* | tylcv | EPPO (Host) | pending: no opened disease report of TYLCV in cucumber; r12 Europe PMC hits on cucurbit leaf curl in cucumber are tomato leaf curl New Delhi virus (Plant Disease 2023, Shanghai), a different begomovirus |
+| Langsat / duku | *Dolabra nepheliae* | rambutan-corky-bark | Regional checklist | pending |
+| Langsat / duku | *Phytophthora palmivora* | p-palmivora | Regional checklist | pending |
 | Lemongrass | *Potyvirus sacchari* | sugarcane-mosaic | EPPO (Host) | pending: closest opened source (J Phytopathol 2023, Europe PMC IND608152478) characterises SCMV in Java/Ceylon citronella (C. winterianus, C. nardus) and an unidentified Cymbopogon sp., not lemongrass (C. citratus); EPPO's C. citratus lead is annotated asymptomatic |
 | Luffa | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending: no opened source names luffa and Pratylenchus coffeae (r12 Europe PMC hit for Luffa is a reniform nematode report, a different nematode); EPPO lists only Cucurbitaceae |
 | Mango | *Athelia rolfsii* | multiple-southern-blight | APS common names (spot-check) | pending: no opened peer-reviewed source names mango and Athelia/Sclerotium rolfsii; r12 Europe PMC/Crossref searches found only antifungal-extract papers; the 2021 BJSTR paper remains unused |
 | Mango | *Diaporthe citri* | citrus-melanose | EPPO (Host) | pending: EPPO lists Mangifera indica as a Host of Diaporthe citri with no reference; no opened source names mango and D. citri (Europe PMC search found none). |
 | Mango | *Pythium spp. / Globisporangium spp.* | pythium | APS common names (spot-check) | pending: no opened source names mango and Pythium/Globisporangium as a disease; r12 Europe PMC and Crossref searches returned no mango Pythium report |
 | Mango | *Rhizoctonia solani* | rhizoctonia | APS common names (spot-check) | pending: no opened source names mango and Rhizoctonia solani; the only mango 'Rhizoctonia' report found (Experientia 1980) is R. bataticola = Macrophomina phaseolina, a different fungus (used for the charcoal-rot record instead) |
+| Mangosteen | *'Candidatus Phytoplasma trifolii'* | eggplant-little-leaf | Regional checklist | pending |
+| Mangosteen | *Colletotrichum gloeosporioides* | anthracnose | Regional checklist | pending |
+| Mangosteen | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | Regional checklist | pending |
 | Melon | *Pratylenchus coffeae* | banana-lesion-nematode | EPPO (Host) | pending: no opened source names melon (Cucumis melo) and Pratylenchus coffeae; the Vietnam P. coffeae host list (PMC11038238) names cucumber but not melon; EPPO lists only Cucurbitaceae |
 | Okra | *Aphelenchoides besseyi* | white-tip | EPPO (Host) | pending: unchanged: EPPO's only citation is a Pakistani faunal survey; r12 Europe PMC search found no okra report |
 | Okra | *Pseudocercospora griseola* | bean-angular-leaf-spot | EPPO (Host) | pending: EPPO lists Abelmoschus esculentus as a Host of Pseudocercospora griseola with no reference; the MycoKeys 2021 host list for P. griseola (PMC8225595) names only legumes, and records a different Pseudocercospora sp. on Abelmoschus. No opened source names okra and P. griseola. |
@@ -146,7 +159,9 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Papaya | *Potyvirus cucurbitaflavitesselati* | cucurbit-zymv | EPPO (Host) | pending: no opened source names papaya as a host of Zucchini yellow mosaic virus; r12 Europe PMC abstract search (ZYMV + Carica papaya) returned only cucurbit reports |
 | Papaya | *Verticillium dahliae* | verticillium | APS common names (spot-check) | pending: no opened source names papaya and Verticillium dahliae; r12 Europe PMC and Crossref searches found none |
 | Pineapple | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt | EPPO (Host) | pending: No opened source names pineapple with Ceratocystis fimbriata (only an EPPO host row, not opened); the familiar Ceratocystis-type disease of pineapple (black rot/butt rot) is usually attributed to Thielaviopsis (Ceratocystis) paradoxa, a different fungus, so the EPPO row needs checking before any section. |
+| Pulasan | *'Candidatus Phytoplasma trifolii'* | eggplant-little-leaf | Regional checklist | pending |
 | Pumpkin / squash | *Potyvirus batataplumei* | sweetpotato-feathery-mottle | EPPO (Host) | pending: no opened source names pumpkin/squash and Sweet potato feathery mottle virus; r12 Europe PMC search ('feathery mottle' with Cucurbita/pumpkin/squash) returned 0 hits |
+| Salak | *Pectobacterium carotovorum* | cempedak-dieback, soft-rot | Regional checklist | pending |
 | Shallot | *Lasiodiplodia theobromae* | multiple-lasiodiplodia, banana-crown-rot | EPPO (Host) | pending: no opened source names shallot/onion and Lasiodiplodia theobromae; EPPO lists only genus Allium |
 | Sugar apple | *Phytophthora nicotianae* | p-nicotianae | EPPO (Host) | pending: no opened source names Annona squamosa and Phytophthora nicotianae; r12 Europe PMC full-text hits were EFSA opinions and a custard-apple image dataset, none reporting the disease |
 | Sugar apple | *Ralstonia solanacearum species complex* | bacterial-wilt | EPPO (Host) | pending: no opened source names Annona squamosa and Ralstonia solanacearum as a disease; r12 Europe PMC/Crossref searches found none; sources name only genus Annona |
@@ -538,6 +553,12 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Bottle gourd | *Orthotospovirus meloflavi* | — | EPPO (Host) | pending |
 | Bottle gourd | *Phymatotrichopsis omnivora* | — | EPPO (Host) | pending |
 | Bottle gourd | *Ralstonia pseudosolanacearum* | — | EPPO (Host) | pending |
+| Breadfruit | *Grovesinia moricola* | — | Regional checklist | pending |
+| Breadfruit | *Helicotylenchus dihystera* | — | Regional checklist | pending |
+| Breadfruit | *Meloidogyne incognita* | — | Regional checklist | pending |
+| Breadfruit | *Phytophthora tropicalis* | — | Regional checklist | pending |
+| Breadfruit | *Pseudocercospora artocarpicola* | — | Regional checklist | pending |
+| Breadfruit | *Uredo artocarpi* | — | Regional checklist | pending |
 | Cabbage | *Agrobacterium tumefaciens* | — | EPPO (Host) | pending |
 | Cabbage | *Crinivirus tomatichlorosis* | — | EPPO (Host) | pending |
 | Cabbage | *Curtovirus betae* | — | EPPO (Host) | pending |
@@ -771,6 +792,7 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Chinese kale | *Spiroplasma citri* | — | EPPO (Wild/Weed) | pending |
 | Water spinach | *Ipomovirus lenisbatatae* | — | EPPO (Wild/Weed) | pending |
 | Water spinach | *Ralstonia pseudosolanacearum* | — | EPPO (Host) | pending |
+| Langsat / duku | *Geotrichum candidum* | — | Regional checklist | pending |
 | Lemongrass | *Colletotrichum fructicola* | — | EPPO (Host) | pending |
 | Lettuce | *'Candidatus Phytoplasma solani'* | — | EPPO (Host) | pending |
 | Lettuce | *Crinivirus contagichlorosis* | — | EPPO (Host) | pending |
@@ -807,6 +829,13 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Mango | *Colletotrichum fructicola* | — | EPPO (Host) | pending |
 | Mango | *Phymatotrichopsis omnivora* | — | EPPO (Host) | pending |
 | Mango | *Xiphinema rivesi* | — | EPPO (Host) | pending |
+| Mangosteen | *Diaporthe sp.* | — | Regional checklist | pending |
+| Mangosteen | *Fusarium sulawesiense* | — | Regional checklist | pending |
+| Mangosteen | *Gliocephalotrichum bulbilium* | — | Regional checklist | pending |
+| Mangosteen | *Mucor irregularis* | — | Regional checklist | pending |
+| Mangosteen | *Neopestalotiopsis clavispora* | — | Regional checklist | pending |
+| Mangosteen | *Pestalotiopsis flagisettula* | — | Regional checklist | pending |
+| Mangosteen | *Pestalotiopsis virgatula* | — | Regional checklist | pending |
 | Melon | *Alfamovirus AMV* | — | EPPO (Host) | pending |
 | Melon | *Begomovirus gossypigeziraense* | — | EPPO (Host) | pending |
 | Melon | *Carlavirus vignae* | — | EPPO (Host) | pending |
@@ -988,6 +1017,8 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Rice | *Sobemovirus RYMV* | — | EPPO (Host) | pending |
 | Rice | *Tenuivirus zeae* | — | EPPO (Host) | pending |
 | Rice | *Tilletia barclayana* | — | EPPO (Host) | pending |
+| Salak | *Peniophora salaccae* | — | Regional checklist | pending |
+| Salak | *Pestalotiopsis sp.* | — | Regional checklist | pending |
 | Sapodilla | *Phymatotrichopsis omnivora* | — | EPPO (Host) | pending |
 | Shallot | *Botryotinia squamosa* | — | EPPO (Host) | pending |
 | Shallot | *Ciborinia allii* | — | EPPO (Host) | pending |

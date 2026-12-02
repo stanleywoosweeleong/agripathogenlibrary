@@ -114,6 +114,11 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
+ "banana|name:colletotrichum-musae": {
+  "status": "pending",
+  "reason": "Covered only as one cause of banana crown rot; banana anthracnose on fruit needs its own presentation (spot-check, 2026-12).",
+  "reviewed": "2026-12-02"
+ },
  "banana|PHYPNO": {
   "status": "pending",
   "reason": "",
@@ -152,11 +157,6 @@
  "banana|XANTMU": {
   "status": "pending",
   "reason": "",
-  "reviewed": "2026-12-02"
- },
- "banana|name:colletotrichum-musae": {
-  "status": "pending",
-  "reason": "Covered only as one cause of banana crown rot; banana anthracnose on fruit needs its own presentation (spot-check, 2026-12).",
   "reviewed": "2026-12-02"
  },
  "bean|AMV000": {
@@ -485,6 +485,51 @@
   "reviewed": "2026-12-02"
  },
  "bottlegourd|ZLCV00": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "breadfruit|name:corynespora-cassiicola": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "breadfruit|name:grovesinia-moricola": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "breadfruit|name:helicotylenchus-dihystera": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "breadfruit|name:meloidogyne-incognita": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "breadfruit|name:phytophthora-tropicalis": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "breadfruit|name:pratylenchus-coffeae": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "breadfruit|name:pseudocercospora-artocarpicola": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "breadfruit|name:rotylenchulus-reniformis": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "breadfruit|name:uredo-artocarpi": {
   "status": "pending",
   "reason": "",
   "reviewed": "2026-12-02"
@@ -1022,6 +1067,11 @@
  "cauliflower|TSWV00": {
   "status": "pending",
   "reason": "only Parrella 2003 host-list row (no re-checkable copy) and a Spanish survey naming 'Brassica crops' generically (Ann Appl Biol 2004); no source naming cauliflower",
+  "reviewed": "2026-12-02"
+ },
+ "cempedak|name:cephaleuros-diffusus": {
+  "status": "pending",
+  "reason": "",
   "reviewed": "2026-12-02"
  },
  "chilli|AMV000": {
@@ -2204,6 +2254,21 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
+ "langsat|name:dolabra-nepheliae": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "langsat|name:geotrichum-candidum": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "langsat|name:phytophthora-palmivora": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
  "lemongrass|COLLFC": {
   "status": "pending",
   "reason": "",
@@ -2414,16 +2479,6 @@
   "reason": "EPPO lists Mangifera indica as a Host of Diaporthe citri with no reference; no opened source names mango and D. citri (Europe PMC search found none).",
   "reviewed": "2026-12-02"
  },
- "mango|PHMPOM": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "mango|XIPHRI": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
  "mango|name:athelia-rolfsii": {
   "status": "pending",
   "reason": "no opened peer-reviewed source names mango and Athelia/Sclerotium rolfsii; r12 Europe PMC/Crossref searches found only antifungal-extract papers; the 2021 BJSTR paper remains unused",
@@ -2437,6 +2492,66 @@
  "mango|name:rhizoctonia-solani": {
   "status": "pending",
   "reason": "no opened source names mango and Rhizoctonia solani; the only mango 'Rhizoctonia' report found (Experientia 1980) is R. bataticola = Macrophomina phaseolina, a different fungus (used for the charcoal-rot record instead)",
+  "reviewed": "2026-12-02"
+ },
+ "mango|PHMPOM": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mango|XIPHRI": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mangosteen|name:candidatus-phytoplasma-trifolii": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mangosteen|name:colletotrichum-gloeosporioides": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mangosteen|name:diaporthe-sp": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mangosteen|name:fusarium-sulawesiense": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mangosteen|name:gliocephalotrichum-bulbilium": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mangosteen|name:lasiodiplodia-theobromae": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mangosteen|name:mucor-irregularis": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mangosteen|name:neopestalotiopsis-clavispora": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mangosteen|name:pestalotiopsis-flagisettula": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mangosteen|name:pestalotiopsis-virgatula": {
+  "status": "pending",
+  "reason": "",
   "reviewed": "2026-12-02"
  },
  "melon|AMV000": {
@@ -2859,6 +2974,11 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
+ "papaya|name:verticillium-dahliae": {
+  "status": "pending",
+  "reason": "no opened source names papaya and Verticillium dahliae; r12 Europe PMC and Crossref searches found none",
+  "reviewed": "2026-12-02"
+ },
  "papaya|PAPMV0": {
   "status": "pending",
   "reason": "",
@@ -2892,11 +3012,6 @@
  "papaya|ZYMV00": {
   "status": "pending",
   "reason": "no opened source names papaya as a host of Zucchini yellow mosaic virus; r12 Europe PMC abstract search (ZYMV + Carica papaya) returned only cucurbit reports",
-  "reviewed": "2026-12-02"
- },
- "papaya|name:verticillium-dahliae": {
-  "status": "pending",
-  "reason": "no opened source names papaya and Verticillium dahliae; r12 Europe PMC and Crossref searches found none",
   "reviewed": "2026-12-02"
  },
  "passionfruit|CABMV0": {
@@ -3614,6 +3729,11 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
+ "pulasan|name:candidatus-phytoplasma-trifolii": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
  "pumpkin|AMV000": {
   "status": "pending",
   "reason": "",
@@ -3925,6 +4045,21 @@
   "reviewed": "2026-12-02"
  },
  "rice|TILLBA": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "salak|name:pectobacterium-carotovorum": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "salak|name:peniophora-salaccae": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "salak|name:pestalotiopsis-sp": {
   "status": "pending",
   "reason": "",
   "reviewed": "2026-12-02"
