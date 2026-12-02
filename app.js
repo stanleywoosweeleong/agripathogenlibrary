@@ -125,4 +125,12 @@ document.addEventListener('input',e=>{if(!e.target.classList?.contains('search-i
  if(route!=='library'||part||sickness){keepQuery=true;location.hash='library';return}if(!$('#cards')||!q.trim())render();else updateCards()});
 document.addEventListener('change',async e=>{const el=e.target;switch(el.classList?.contains('lang-select')?'language':el.id){case'language':lang=el.value;persist('fw-lang',lang);shell();if($('#detail').open)openDetail($('#detail').dataset.id);break;case'review':review=el.value;updateCards();break;}});
 window.addEventListener('hashchange',()=>{if($('#detail').open)$('#detail').close();syncRoute();if(!keepQuery)q='';const typing=keepQuery;keepQuery=false;shell();if(typing){const f=$(innerWidth<=760?'#search-m':'#search');f?.focus?.();f?.setSelectionRange?.(q.length,q.length)}else $('#main').focus();window.scrollTo(0,0)});syncRoute();for(const event of ['online','offline'])window.addEventListener(event,()=>{const el=$('#connection');if(el)el.textContent=t(!navigator.onLine?'offline':swReady?'offlineReady':'online')});shell();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{swReady=true;$('#connection').textContent=t(navigator.onLine?'offlineReady':'offline')}).catch(()=>{});
+if('serviceWorker'in navigator){let current=navigator.serviceWorker.controller,reloading=false;
+ // A newer version took over: reload once so the phone runs it (the very first install needs no reload).
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{const was=current;current=navigator.serviceWorker.controller;if(was&&!reloading){reloading=true;location.reload()}});
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+  // Phones resume an installed app without reloading it, so check for a new version whenever it comes back on screen.
+  const check=()=>{if(navigator.onLine)reg.update().catch(()=>{})};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+  setInterval(check,30*60*1000);
+  return navigator.serviceWorker.ready}).then(()=>{swReady=true;const c=$('#connection');if(c)c.textContent=t(navigator.onLine?'offlineReady':'offline')}).catch(()=>{});}
