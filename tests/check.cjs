@@ -39,7 +39,8 @@ check("q='';sickness=''");
 // Handling guides: every pathogen type has works / does-not-work / confirm points, each cited with a quote, in all three languages.
 assert.equal(check("GROUP_ORDER.filter(g=>DB.some(d=>d.group===g)).every(g=>['works','doesNot','confirm'].every(k=>PLAYBOOKS[g]?.[k]?.length>0))"),true);
 assert.equal(check("Object.values(PLAYBOOKS).flatMap(p=>Object.values(p).flat()).every(b=>['en','zh','ms'].every(l=>b[l]?.length>10)&&b.sources.length&&b.sources.every(s=>/^https:\\/\\//.test(s.url)&&s.quote.length>10))"),true);
-check("lang='en';sickness='wilt';render()");assert.ok(element('#main').innerHTML.includes('Common advice that does not work'));
+check("lang='en';sickness='wilt';render()");assert.ok(element('#main').innerHTML.includes('data-route="guide/fungus"'),'lists link to the handling guide');
+check("location.hash='#guide/fungus';syncRoute();shell()");assert.ok(element('#main').innerHTML.includes('Common advice that does not work'),'guide page shows the playbook');check("location.hash='';syncRoute()");
 check("sickness=''");
 // Never send growers to DOA or MARDI for help (they may still be cited as sources).
 assert.equal(check("JSON.stringify([DB.map(d=>[d.prevent,d.action,d.spread,d.sign,d.recognise,d.tellApart,d.notes]),PLAYBOOKS,T,LOOKALIKES.map(l=>[l.signs,l.tellApart,l.action])])").match(/report (it |suspected cases |outbreaks )?to the Department|agricultural officer|pegawai pertanian|农业官员|农业局|extension advice|crop adviser/gi),null);
@@ -93,7 +94,7 @@ assert.equal(element('#detail').dataset.id,'p-palmivora');assert.ok(det.includes
 assert.equal(check("[...cropSources(DB.find(d=>d.id==='p-palmivora'))].every(([c,s])=>CROPS[c]&&s&&/^https:/.test(s.url))"),true,'every listed crop of a merged entry has a source');
 check("openDetail('tr4')");assert.ok(element('#detail').innerHTML.includes('does not spread from one crop to unrelated crops'));
 check("q='durian';sickness=''");assert.ok(check("filterRecords().some(d=>d.id==='p-palmivora')&&filterRecords().some(d=>d.id==='durian-heterospora-canker')"));check("q=''");
-assert.ok(check("card(DB.find(d=>d.id==='anthracnose'))").includes('Mango'));
+assert.ok(check("row(DB.find(d=>d.id==='anthracnose'))").includes('Mango'));
 check("openDetail('ginger-wilt')");
 assert.ok(element('#detail').innerHTML.indexOf('Prevention')<element('#detail').innerHTML.indexOf('What to look for'));
 assert.ok(element('#detail').innerHTML.includes('does not eliminate bacteria inside rhizomes'));
