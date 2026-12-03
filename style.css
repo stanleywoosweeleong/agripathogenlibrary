@@ -320,3 +320,11 @@ html:has(dialog[open]),html:has(body.picking){overflow:hidden;padding-right:var(
 :root[data-mode=dark] .ev-tag{background:#20402f;color:#cfe9da}
 :root[data-mode=dark] .ev-tag.weak{background:#4a3a17;color:#f3dfb4}
 .known-as{margin:2px 0 6px}
+/* Printing always uses light colours, whatever the screen theme */
+@media print{
+ :root[data-mode=dark]{--bg:#fff;--ink:#111;--muted:#444;--line:#ccc;--mint:#eef5ef;--green:#2d6656;--forest:#143f35;color-scheme:light}
+ :root[data-mode=dark] *{color:#111!important;background-color:transparent!important;border-color:#ccc!important;box-shadow:none!important}
+ :root[data-mode=dark] body,:root[data-mode=dark] dialog{background:#fff!important}
+ :root[data-mode=dark] .sci,:root[data-mode=dark] .muted,:root[data-mode=dark] .small{color:#444!important}
+ :root[data-mode=dark] .badge,:root[data-mode=dark] .ev-tag{background-color:#eee!important;border:1px solid #bbb!important}
+}

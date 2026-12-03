@@ -137,6 +137,12 @@ for(const name of fs.readdirSync('dist'))if(fs.statSync('dist/'+name).isFile())a
 assert.equal(check("ONCROP.length>0&&ONCROP.every(o=>{const d=DB.find(x=>x.id===o.id);return d&&d.onCrop&&(o.primary?.crops||[]).every(c=>CROPS[c]&&d.crops.includes(c))&&o.sections.every(s=>s.crops.every(c=>{const src=s.sources[s.cropSource?.[c]??0];return CROPS[c]&&s.cropSource&&c in s.cropSource&&src&&src.url&&src.label&&d.hostSources.some(h=>h.crop===c&&h.url===src.url)})&&s.sources.length&&s.sources.every(x=>/^https:\\/\\//.test(x.url)&&x.quote.length>10&&x.label)&&['disease report','pathogenicity test','host record'].includes(s.evidence)&&['en','zh','ms'].every(l=>s.name[l]&&s.signs[l]))})"),true);
 for(const [query,id] of [['cucurbit leaf curl','cucurbit-leaf-curl'],['pineapple bacterial heart rot','pineapple-heart-rot'],['duku ceratocystis wilt','langsat-ceratocystis-wilt']]){check(`review='';group='';q=${JSON.stringify(query)}`);assert.equal(check('filterRecords()[0]?.id'),id,'search by old or crop disease name: '+query)}
 check("q=''");
+// Per-crop sections carry structured plant parts and symptom types that feed browsing; 'described' is kept separate
+// from the evidence level (a disease report without a description of the disease on that crop is not 'described').
+assert.equal(check("ONCROP.every(o=>o.sections.every(s=>typeof s.described==='boolean'&&(s.described?s.attacks.length&&s.shows.length&&s.symptoms.length:!s.attacks.length&&!s.shows.length&&!s.symptoms.length)&&[...s.attacks,...s.shows].every(p=>PLANT_PARTS[p])&&s.symptoms.every(k=>SYMPTOMS[k])))"),true);
+assert.equal(check("(d=>partMatches(d,'stem')&&partMatches(d,'root')&&d.symptoms.includes('rot'))(DB.find(x=>x.id==='pineapple-heart-rot'))"),true,'Dickeya sections (maize stalk rot, potato blackleg) reach stem and root browsing');
+{const {audit}=require('../scripts/coverage-audit.cjs');const r=audit().rows.find(r=>r.crop==='soybean'&&r.records.includes('cucurbit-leaf-curl'));
+ assert.equal(r&&r.depth,'reported','a disease report with no description on that crop is not counted as described')}
 // Coverage audit: every reference host–pathogen pair is covered, or has a reviewed decision (pending or excluded).
 {const {audit}=require('../scripts/coverage-audit.cjs');const a=audit();const open=a.rows.filter(r=>r.field&&r.state!=='covered'&&!r.decision);
  assert.deepEqual(open.map(r=>r.keyFull),[],'reference pairs with no decision: run node scripts/coverage-audit.cjs --init, then review');

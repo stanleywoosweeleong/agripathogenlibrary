@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Re-audit the citations in dist/malaysia.js, the per-crop sections in dist/oncrop.js and the handling guides in dist/sickness.js.
+"""Usage: python3 scripts/audit-citations.py [--strict]
+
+Re-audit the citations in dist/malaysia.js, the per-crop sections in dist/oncrop.js and the handling guides in dist/sickness.js.
 
 For every record source, Malaysian report and added host, download the cited page and
 check that the stored quote still appears in it. Needs network access; PDFs need
@@ -10,7 +12,7 @@ check that the stored quote still appears in it. Needs network access; PDFs need
 Exit code 1 if any citation is not found. Pages that block automated downloads are
 reported as UNREACHABLE and must be checked by hand in a browser.
 """
-import html, json, re, shutil, subprocess, sys, tempfile, urllib.request
+import html, json, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -126,13 +128,27 @@ MANUAL = {
 }
 
 
+def doi_check(url, quote):
+    doi = urllib.parse.unquote(url.split('doi.org/', 1)[1])
+    try:
+        meta = json.loads(fetch('https://api.crossref.org/works/' + urllib.parse.quote(doi, safe='/')))['message']
+    except urllib.error.HTTPError as e:
+        return 'DOI-NOT-FOUND' if e.code == 404 else f'UNREACHABLE (HTTP {e.code})'
+    except RuntimeError:            # curl fallback: a 404 makes curl fail too, so ask once more without -f
+        r = subprocess.run(['curl', '-sL', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '60', '-A', UA,
+                            'https://api.crossref.org/works/' + doi], capture_output=True, text=True)
+        return 'DOI-NOT-FOUND' if r.stdout == '404' else 'UNREACHABLE (Crossref)'
+    text = ' '.join(meta.get('title', []) + meta.get('subtitle', []) + meta.get('container-title', []) + [meta.get('abstract', '')])
+    return 'OK' if found(quote, re.sub(r'<[^>]+>', ' ', text)) else 'NOT-FOUND'
+
+
 def audit(item):
     label, url, quote = item
     if label in MANUAL:
         return 'MANUAL', label, url
-    if 'doi.org/' in url:
-        return 'CHECK-DOI', label, url  # publisher pages block scripts; title quotes are confirmed via Crossref
     try:
+        if 'doi.org/' in url:   # publisher pages block scripts: verify the DOI and the quote against Crossref
+            return doi_check(url, quote), label, url
         return ('OK' if found(quote, page_text(url)) else 'NOT-FOUND'), label, url
     except Exception as e:  # noqa: BLE001 - report any network failure
         return f'UNREACHABLE ({type(e).__name__})', label, url
@@ -193,7 +209,14 @@ def main():
             print(f'{status:24} {label:40} {url}')
     ok = sum(r[0] == 'OK' for r in results)
     print(f'{ok}/{len(results)} citations re-found automatically.')
-    sys.exit(1 if any(r[0] == 'NOT-FOUND' for r in results) else 0)
+    # Default: fail when a quote is missing from its page or a DOI does not exist.
+    # --strict (for releases): fail on anything not verified automatically or recorded in MANUAL, including
+    # pages that stayed unreachable after the retry.
+    strict = '--strict' in sys.argv
+    bad = [r for r in results if (r[0] not in ('OK', 'MANUAL') if strict else r[0] in ('NOT-FOUND', 'DOI-NOT-FOUND'))]
+    if bad:
+        print(f'{len(bad)} citation(s) failed{" in strict mode" if strict else ""}.')
+    sys.exit(1 if bad else 0)
 
 
 if __name__ == '__main__':

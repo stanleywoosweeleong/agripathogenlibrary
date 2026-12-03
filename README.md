@@ -106,7 +106,7 @@ Automated checks cover data integrity, translations, search/filter logic, the pr
 
 ## One pathogen, many crops
 
-A record is named after its pathogen. When the pathogen causes a differently named disease on other crops, the record carries one section per crop (`dist/oncrop.js`): the disease name growers use there, what it looks like, the evidence level and a verified source. For example, *Tomato leaf curl New Delhi virus* holds "Cucurbit leaf curl", "Tomato leaf curl", "Chilli leaf curl", "Okra yellow vein mosaic" and others; *Dickeya* soft rot holds pineapple heart rot, bacterial foot rot of rice and stalk rot of maize. These names appear under the title ("Known as"), in the Recognise tab ("The disease on each crop"), and in search. A record's own names rank above another record's crop-section names. Evidence levels are shown as tags: **disease report**, **pathogenicity test**, or **host record only** (a host list with no description of the disease on that crop).
+A record is named after its pathogen. When the pathogen causes a differently named disease on other crops, the record carries one section per crop (`dist/oncrop.js`): the disease name growers use there, what it looks like, the evidence level and a verified source. For example, *Tomato leaf curl New Delhi virus* holds "Cucurbit leaf curl", "Tomato leaf curl", "Chilli leaf curl", "Okra yellow vein mosaic" and others; *Dickeya* soft rot holds pineapple heart rot, bacterial foot rot of rice and stalk rot of maize. Each section also records the plant parts it attacks and shows on and its symptom types, which join the record's, so plant-part and symptom browsing find the pathogen through any crop. These names appear under the title ("Known as"), in the Recognise tab ("The disease on each crop"), and in search. A record's own names rank above another record's crop-section names. Evidence levels are shown as tags: **disease report**, **pathogenicity test**, or **host record only** (a host list with no description of the disease on that crop).
 
 ## Coverage audit
 
@@ -116,7 +116,7 @@ Tests can only check what has been entered; they cannot notice what is missing. 
 - **partial**: the record exists, but the crop is not linked to it
 - **missing**: there is no record for the pathogen
 
-Covered pairs are further split into those where the crop's disease is described and those linked by a host record only.
+Covered pairs are further split by two separate questions: is the disease **described** for that crop (the record's own text, or a crop section with a usable description), and if not, is it **reported** there (a disease report or pathogenicity test) or known from a **host record only**. Evidence that infection occurred is not the same as having symptom guidance for growers.
 
 Every pair that is not covered needs a reviewed decision in `audit/decisions.json`: `pending` (still to research) or `excluded` with a reason (e.g. not in the tropics, an old record, a name now in another genus). `tests/check.cjs` fails when a pair has no decision, so a gap cannot go unnoticed. EPPO's experimental, artificial and doubtful host records are tracked but need no decision.
 
@@ -127,6 +127,8 @@ The reference is a research queue, not evidence. A listed pair says only that a 
 On the very first launch (no saved language) a full-screen picker asks for 中文 / English / Bahasa Melayu; the choice is remembered on the device. The Settings cog (bottom bar on phones, sidebar on desktop) changes language, appearance (light, dark, or follow the phone; light is the default for daylight use) and text size (standard, large, extra large). All three are saved in this browser only.
 
 ## Tests
+
+- `python3 scripts/audit-citations.py [--strict]` — re-fetches every cited page and checks its quote (DOIs through Crossref: the DOI must exist and the quote must be in its title or abstract). It fails on a missing quote or an unknown DOI; `--strict`, for releases, also fails on any citation not verified automatically or recorded as hand-checked (`MANUAL`), including pages still unreachable after a retry.
 
 - `node tests/check.cjs` — coverage audit decisions (see above), data integrity, translations, search (including punctuation such as `root-knot`, `(TR4)`, `f. sp.`), citations (every cited URL appears on the Sources page), record types, routes.
 - `node tests/update-test.cjs dist` and `node tests/release-test.cjs dist [old-build-dir ...]` — browser tests (Playwright + Chromium) for the update flow: staged releases, a file failing mid-update, pages pinned to the release they loaded from, an incomplete first install, and upgrades from older builds.

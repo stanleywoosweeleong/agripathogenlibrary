@@ -49,5 +49,21 @@ let bad=0;const ok=(n,v)=>{console.log(v?'PASS':'FAIL',n);if(!v)bad++};const set
  ok('print: tabs and Share hidden',await p.evaluate(()=>['.rec-tabs','#share','#close'].every(s=>getComputedStyle(document.querySelector(s)).display==='none')));
  await p.evaluate(()=>window.dispatchEvent(new Event('afterprint')));await p.emulateMedia({media:'screen'});
  ok('after print: page restored',await p.evaluate(()=>!document.querySelector('#detail details.crops-affected').open&&document.getElementById('panel-rec').hidden));
+// An invalid link while a record is open closes the record and shows the note.
+ p=await page();await p.goto(U+'#pathogen/fusarium');await settle(300);await p.evaluate(()=>{location.hash='pathogen/no-such-thing'});await settle(500);
+ ok('invalid link over an open record: record closed, note shown',!(await p.$eval('#detail',d=>d.open))&&/does not match/.test(await p.$eval('#toast',e=>e.textContent)));
+ // The record dialog is named by its title; "link copied" is visible above the modal backdrop.
+ {const c3=await b.newContext({...devices['iPhone 13'],serviceWorkers:'block',permissions:['clipboard-read','clipboard-write']});const p3=await c3.newPage();p3.on('pageerror',e=>errs.push(String(e)));
+  await p3.addInitScript(()=>{localStorage.setItem('fw-lang','"en"');Object.defineProperty(navigator,'share',{value:undefined})});await p3.goto(U+'#pathogen/fusarium');await settle(400);
+  ok('record dialog is named by its title',await p3.evaluate(()=>{const d=document.querySelector('#detail');const h=document.getElementById(d.getAttribute('aria-labelledby'));return !!h&&h.textContent===d.querySelector('h1').textContent}));
+  await p3.click('#share');await settle(200);
+  ok('copy confirmation visible above the open record',await p3.evaluate(()=>{const t=document.querySelector('#toast');const r=t.getBoundingClientRect();const el=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return getComputedStyle(t).display!=='none'&&(el===t||t.contains(el))}));
+  // Printing in dark mode uses dark text on white.
+  await p3.evaluate(()=>{document.documentElement.dataset.mode='dark'});await p3.emulateMedia({media:'print'});
+  ok('dark mode prints dark text on white',await p3.evaluate(()=>['#detail','#detail h1','#detail .sci'].every(sel=>{const cs=getComputedStyle(document.querySelector(sel));const lum=c=>{const [r,g,b]=c.match(/\d+/g).map(Number);return (r+g+b)/3};return lum(cs.color)<110})&&getComputedStyle(document.querySelector('#detail')).backgroundColor==='rgb(255, 255, 255)'));
+  await c3.close()}
+ // Disease presentations in per-crop sections reach plant-part browsing.
+ p=await page();for(const part of ['stem','root']){await p.goto(U+'#part/'+part+'/all');await settle(400);
+  ok(`Dickeya listed under ${part} browsing`,(await p.$$eval('.row strong',x=>x.map(e=>e.textContent))).some(n=>/Dickeya/.test(n)))}
  ok('no page errors',errs.length===0);if(errs.length)console.log(errs);
  await b.close();srv.close();process.exit(bad?1:0)})();
