@@ -208,3 +208,5 @@ check("lang='en';route='settings';shell()");assert.equal((element('#main').inner
  const onDisk=[];const walk=d=>{for(const n of fs.readdirSync(d)){const p=d+'/'+n;fs.statSync(p).isDirectory()?walk(p):onDisk.push(p)}};walk('d');
  assert.deepEqual(onDisk.filter(p=>!files.has(p)),[],'stale findable pages');
  const sm=files.get('sitemap.xml');assert.equal((sm.match(/<loc>/g)||[]).length,ids.length*3+4);}
+// Google Search Console ownership: removing this file loses verification.
+assert.equal(fs.readFileSync('google0acc3044b0d9dd4d.html','utf8').trim(),'google-site-verification: google0acc3044b0d9dd4d.html');
