@@ -152,6 +152,19 @@ assert.equal(check("(d=>partMatches(d,'stem')&&partMatches(d,'root')&&d.symptoms
  const shown=(check("JSON.stringify([CHEM_GROUPS.map(({notIncluded,sources,...g})=>g),CHEM_PROFILES.map(p=>({...p,leftOut:null,groups:p.groups.map(({sources,...g})=>g),doesNotWork:p.doesNotWork.map(x=>x.text),rotationSources:null})),DB.map(d=>[d.name,d.sign,d.prevent,d.action,d.spread,d.recognise,d.tellApart,d.onCrop&&d.onCrop.sections.map(s=>[s.name,s.signs])]),JSON.parse(JSON.stringify([PLAYBOOKS,METHODS,LOOKALIKES],(k,v)=>k==='sources'||k==='quote'||k==='url'?undefined:v))])")).toLowerCase();
  const named=ex.filter(a=>new RegExp('(^|[^a-z0-9-])'+a.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9-])').test(shown)||(ZH[a]&&shown.includes(ZH[a])));
  assert.deepEqual(named,[],'excluded active ingredients named in the app')}
+// Group coverage: every code in the FRAC Code List 2026 and the IRAC nematicide classification is accounted for —
+// shown (CHEM_GROUPS), shown as left out by the EU/China screen (CHEM_LEFT_OUT), or not included with a sourced reason.
+{const cov=JSON.parse(fs.readFileSync('audit/frac-coverage.json','utf8'));assert.ok(cov.codes.length>=100,'coverage list loaded');
+ const norm=c=>String(c).replace(/\s+/g,'').toUpperCase().replace(/^N-1[AB]$/,'N-1');
+ const shown=new Set(JSON.parse(check("JSON.stringify([...CHEM_GROUPS,...CHEM_LEFT_OUT].map(g=>g.system+' '+g.code))")).map(x=>{const [s,c]=x.split(' ');return s+' '+norm(c)}));
+ const missing=[],badReason=[];
+ for(const c of cov.codes){const k=c.system+' '+norm(c.code);
+  if(c.status==='not included'){if(!(c.reason&&c.reason.length>10&&c.sources&&c.sources.length))badReason.push(k)}
+  else if(!shown.has(k))missing.push(k+' ('+c.status+')')}
+ assert.deepEqual(missing,[],'groups in the official lists that the app neither shows nor lists as left out');
+ assert.deepEqual(badReason,[],'groups left out of the app without a sourced reason');
+ const listed=new Set(cov.codes.map(c=>c.system+' '+norm(c.code)));
+ assert.deepEqual([...shown].filter(k=>!listed.has(k)),[],'app groups that are not in the coverage list')}
 // Branch diebacks of trees managed by pruning are never filed with wilts whose advice is to remove the tree.
 assert.equal(check("['durian-fusarium-dieback','cocoa-vascular-streak-dieback'].every(id=>CHEM_ASSIGN[id]==='woody-dieback')&&!JSON.stringify(CHEM_PROFILES.find(p=>p.id==='woody-dieback')).match(/remove and destroy infected trees/i)"),true);
 // Coverage audit: every reference host–pathogen pair is covered, or has a reviewed decision (pending or excluded).
@@ -159,4 +172,4 @@ assert.equal(check("['durian-fusarium-dieback','cocoa-vascular-streak-dieback'].
  assert.deepEqual(open.map(r=>r.keyFull),[],'reference pairs with no decision: run node scripts/coverage-audit.cjs --init, then review');
  assert.deepEqual(a.missingCrops,[],'crops with no reference list');
  for(const [k,d] of Object.entries(a.decisions)){assert.ok(['pending','excluded'].includes(d.status),k);if(d.status==='excluded')assert.ok(d.reason&&d.reason.length>8,'excluded without a reason: '+k)}}
-console.log('PASS: chemical control (EU/China screen), per-crop disease sections, coverage audit, catalogue integrity, all three language dictionaries, search and filters, five page renders, library-first lookup by name and sickness type, one entry per pathogen with sourced crop lists, plant-part filter, typo-tolerant search, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');
+console.log('PASS: FRAC/IRAC group coverage, chemical control (EU/China screen), per-crop disease sections, coverage audit, catalogue integrity, all three language dictionaries, search and filters, five page renders, library-first lookup by name and sickness type, one entry per pathogen with sourced crop lists, plant-part filter, typo-tolerant search, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');

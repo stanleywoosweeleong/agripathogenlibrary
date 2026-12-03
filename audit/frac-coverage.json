@@ -1,0 +1,2382 @@
+{
+ "_about": "Every group code in the FRAC Code List 2026 and the IRAC nematicide classification, and what Fieldwise does with it: in the reference (shown, or listed as left out when the EU/China screen removes every ingredient), or not included with a sourced reason. tests/check.cjs fails if a code is unaccounted for.",
+ "fracListVersion": "FRAC Code List 2026 (last update May 2026; next update decisions March 2027), https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf; IRAC Nematicide MoA Classification v2.0 (April 2021) and IRAC nematicide poster ed. 2.2 (March 2024)",
+ "checked": "2026-12-03",
+ "codes": [
+  {
+   "system": "FRAC",
+   "code": "4",
+   "name": "PA-fungicides (PhenylAmides)",
+   "members": [
+    "benalaxyl",
+    "benalaxyl-M (=kiralaxyl)",
+    "furalaxyl",
+    "metalaxyl",
+    "metalaxyl-M (=mefenoxam)",
+    "oxadixyl",
+    "ofurace"
+   ],
+   "targets": "List comment: \"resistance and cross-resistance well known in various Oomycetes\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 4.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "resistance and cross-resistance well known in various Oomycetes but mechanism unknown High Risk"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "8",
+   "name": "hydroxy-(2-amino-) pyrimidines",
+   "members": [
+    "bupirimate",
+    "dimethirimol",
+    "ethirimol"
+   ],
+   "targets": "List comment: \"resistance and cross-resistance known in powdery mildews\".",
+   "status": "include",
+   "reason": "Controls powdery mildews (FRAC Group 8 recommendations: powdery mildews of pome and stone fruit, grape, cucurbits, strawberries and other crops).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "hydroxy- (2-amino-) pyrimidines bupirimate dimethirimol ethirimol resistance and cross-resistance known in powdery mildews Medium Risk"
+    },
+    {
+     "label": "FRAC recommendations, Group 8 bupirimate, 2023",
+     "url": "https://www.frac.info/media/0dip0r4y/group-8-a2-bupirimate-recommendations-october-2023.pdf",
+     "quote": "Control of powdery mildews in various crops"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "32",
+   "name": "heteroaromatics (isoxazoles, isothiazolones, imino-tosyl pyrimidinone)",
+   "members": [
+    "hymexazole",
+    "octhilinone",
+    "flumetylsulforim"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Hymexazol is a soil fungicide against Pythium, Aphanomyces and Fusarium damping-off and root rots, used on rice and vegetables (PPDB).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "heteroaromatics isoxazoles hymexazole resistance not known 32 isothiazolones octhilinone imino-tosyl pyrimidinone flumetylsulforim"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, hymexazol (report 388)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/388.htm",
+     "quote": "A systemic fungicide used to control soil-borne diseases caused by Fusaruim, Aphanomyces and Pythium spp."
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "31",
+   "name": "carboxylic acids",
+   "members": [
+    "oxolinic acid"
+   ],
+   "targets": "List comment: \"bactericide, resistance known, risk in fungi unknown\".",
+   "status": "include",
+   "reason": "Bactericide used against seed-borne Burkholderia glumae (rice grain rot, bacterial panicle blight) - fits the bacterial profile (PPDB).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "carboxylic acids carboxylic acids oxolinic acid bactericide, resistance known, risk in fungi unknown"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, oxolinic acid (report 1879)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1879.htm",
+     "quote": "Seed-borne pathogenic 'Burkholderia glumae' that causes grain rot, seedling rot, fire blight and bacterial panicle blight."
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "52",
+   "name": "DHODHI-fungicides",
+   "members": [
+    "ipflufenoquin",
+    "quinofumelin",
+    "feneptamidoquin"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Grey mould, scab, rice blast, white mould (Sclerotinia) and anthracnose (PPDB) - fits fungal-leaf-fruit and botrytis-sclerotinia.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "DHODHI- fungicides phenyl-propanol ipflufenoquin Medium to High Risk Resistance Management required 52 dihydroisoquinoline quinofumelin quinoline amide feneptamidoquin"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, ipflufenoquin (report 3192)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/3192.htm",
+     "quote": "Grey mold; Scab; Rice blast"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, quinofumelin (report 3094)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/3094.htm",
+     "quote": "White mold ( Sclerotinia sclerotiorum ); Head blight ( Fusarium graminearum ); Rice blast"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "56",
+   "name": "HDAC inhibitors",
+   "members": [
+    "flufenoxadiazam"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Asian soybean rust (Phakopsora pachyrhizi) per PPDB; soybean is grown in Southeast Asia - fits the rust profile. New compound.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "class II histone deacetylase HDAC inhibitors oxadiazol benzamides flufenoxadiazam resistance not known Medium Risk"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, flufenoxadiazam (report 3351)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/3351.htm",
+     "quote": "Asian soybean rust ( Phakopsora pachyrhizi )"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "1",
+   "name": "MBC-fungicides (Methyl Benzimidazole Carbamates)",
+   "members": [
+    "benomyl",
+    "carbendazim",
+    "fuberidazole",
+    "thiabendazole",
+    "thiophanate",
+    "thiophanate-methyl"
+   ],
+   "targets": "List comment: \"resistance common in many fungal species\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 1.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "resistance common in many fungal species"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "10",
+   "name": "N-phenyl carbamates",
+   "members": [
+    "diethofencarb"
+   ],
+   "targets": "List comment: \"negative cross-resistance to benzimidazoles\".",
+   "status": "include",
+   "reason": "Grey mould including benzimidazole-resistant Botrytis (PPDB); also black Sigatoka of banana (FRAC Banana WG gives N-phenylcarbamate guidelines).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "N-phenyl carbamates diethofencarb resistance known, target site mutation E198K, negative cross- resistance to benzimidazoles High Risk"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, diethofencarb (report 228)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/228.htm",
+     "quote": "Botrytis cinerea and benzimidazole-resistant strains of Botryis spp."
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "22",
+   "name": "benzamides (toluamides; ethylamino-thiazole-carboxamide)",
+   "members": [
+    "zoxamide",
+    "ethaboxam"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC 22.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "benzamides toluamides zoxamide Low to Medium Risk Resistance Management required 22"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "20",
+   "name": "phenylureas",
+   "members": [
+    "pencycuron"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "handled separately",
+   "reason": "FRAC 20 (pencycuron) is being researched by another agent.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "phenylureas phenylureas pencycuron resistance not known 20"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "43",
+   "name": "benzamides (pyridinylmethyl-benzamides)",
+   "members": [
+    "fluopicolide",
+    "fluopimomide"
+   ],
+   "targets": "List comment: \"resistant isolates detected in grapevine downy mildew\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 43.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "fluopicolide fluopimomide resistant isolates detected in grapevine downy mildew Medium Risk"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "47",
+   "name": "cyanoacrylates (aminocyanoacrylates)",
+   "members": [
+    "phenamacril"
+   ],
+   "targets": "List comment: \"resistance known in Fusarium graminearum\".",
+   "status": "include",
+   "reason": "Fusarium-specific; used for over a decade in China as a seed treatment against rice bakanae (Fusarium fujikuroi), a disease of Southeast Asian rice. Included for completeness; it does not fit an existing profile closely (seed-borne Fusarium).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "cyanoacrylates aminocyanoacrylates phenamacril resistance known in Fusarium graminearum"
+    },
+    {
+     "label": "J. Agric. Food Chem. (2025), phenamacril and resistance in Fusarium fujikuroi (Europe PMC record)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1021/acs.jafc.5c01578%22&resultType=core&format=json",
+     "quote": "In China, phenamacril has been applied for over a decade to control bakanae disease in rice, caused by"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "50",
+   "name": "aryl-phenyl-ketones",
+   "members": [
+    "metrafenone",
+    "pyriofenone"
+   ],
+   "targets": "List comment: \"less sensitive isolates detected in powdery mildews (Blumeria and Sphaerotheca)\".",
+   "status": "in reference",
+   "reason": "Reference extra group FRAC 50 (screen.json extraGroups).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "less sensitive isolates detected in powdery mildews (Blumeria and Sphaerotheca)"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "53",
+   "name": "pyridazine",
+   "members": [
+    "pyridachlometyl"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Broad activity on Ascomycota and Basidiomycota (PPDB; cereals, sugar beet). Unsure whether used on Southeast Asian crops; included because the owner prefers completeness.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "B7 tubulin dynamics modulator pyridazine pyridazine pyridachlometyl High risk 53"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, pyridachlometyl (report 3203)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/3203.htm",
+     "quote": "A broad range of fungal species belonging to the Ascomycota and Basidiomycota classes"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "39",
+   "name": "complex I NADH oxido-reductase inhibitors (pyrimidinamines, pyrazole-MET1, quinazoline)",
+   "members": [
+    "diflumetorim",
+    "tolfenpyrad",
+    "fenpyroximate",
+    "fenazaquin"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Diflumetorim controls powdery mildew and rust (PPDB); tolfenpyrad has some activity against powdery mildew. Fenpyroximate and fenazaquin are acaricides (PPDB) and are not used as fungicides.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "complex I NADH oxido-reductase pyrimidinamines pyrimidinamines diflumetorim resistance not known 39"
+    },
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "pyrazole-MET1 pyrazole-5- carboxamides tolfenpyrad 4-benzyloxyimino- methyl-pyrazole fenpyroximate Quinazoline quinazoline fenazaquin"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, diflumetorim (report 1216)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1216.htm",
+     "quote": "Powdery mildew; Rust"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, tolfenpyrad (report 1687)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1687.htm",
+     "quote": "Also shows some fungidal activity against powdery mildew."
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "7",
+   "name": "SDHI-fungicides (Succinate-dehydrogenase inhibitors)",
+   "members": [
+    "benodanil",
+    "flutolanil",
+    "mepronil",
+    "isofetamid",
+    "fluopyram",
+    "cyclobutrifluram",
+    "fenfuram",
+    "carboxin",
+    "oxycarboxin",
+    "thifluzamide",
+    "benzovindiflupyr",
+    "bixafen",
+    "fluindapyr",
+    "fluxapyroxad",
+    "furametpyr",
+    "inpyrfluxam",
+    "isopyrazam",
+    "penflufen",
+    "penthiopyrad",
+    "sedaxane",
+    "isoflucypram",
+    "pydiflumetofen",
+    "boscalid",
+    "pyraziflumid"
+   ],
+   "targets": "List comment: \"resistance known for several fungal species in field populations\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 7.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "resistance known for several fungal species in field populations and lab mutants"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "11",
+   "name": "QoI-fungicides (Quinone outside Inhibitors)",
+   "members": [
+    "azoxystrobin",
+    "bifemetstrobin",
+    "coumoxystrobin",
+    "enoxastrobin",
+    "flufenoxystrobin",
+    "picoxystrobin",
+    "pyraoxystrobin",
+    "mandestrobin",
+    "pyraclostrobin",
+    "pyrametostrobin",
+    "triclopyricarb",
+    "kresoxim-methyl",
+    "trifloxystrobin",
+    "dimoxystrobin",
+    "fenaminstrobin",
+    "metominostrobin",
+    "orysastrobin",
+    "famoxadone",
+    "fluoxastrobin",
+    "fenamidone",
+    "pyribencarb"
+   ],
+   "targets": "List comment: \"resistance known in various fungal species\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 11.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "resistance known in various fungal species, target site mutations in cyt b gene"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "11A",
+   "name": "QoI-fungicides (Quinone outside Inhibitors; Subgroup A)",
+   "members": [
+    "metyltetraprole"
+   ],
+   "targets": "List comment: \"not cross-resistant with Code 11 fungicides on G143A mutants\".",
+   "status": "include",
+   "reason": "Ascomycete leaf diseases such as Septoria (PPDB); useful where QoI (FRAC 11) resistance occurs - fits fungal-leaf-fruit.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "tetrazolinones metyltetraprole Resistance not known, not cross-resistant with Code 11 fungicides on G143A mutants High Risk"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, metyltetraprole (report 3198)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/3198.htm",
+     "quote": "Ascomycetes spp.; Septoria diseases"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "21",
+   "name": "QiI-fungicides (Quinone inside Inhibitors)",
+   "members": [
+    "cyazofamid",
+    "amisulbrom",
+    "fenpicoxamid",
+    "florylpicoxamid",
+    "metarylpicoxamid"
+   ],
+   "targets": "List comment: \"no spectrum overlap with the Oomycete-fungicides cyazofamid and amisulbrom\" (for the picolinamides).",
+   "status": "in reference",
+   "reason": "Reference group FRAC 21.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "no spectrum overlap with the Oomycete-fungicides cyazofamid and amisulbrom"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "29",
+   "name": "uncouplers of oxidative phosphorylation (dinitrophenyl-crotonates; 2,6-dinitro-anilines)",
+   "members": [
+    "binapacryl",
+    "meptyldinocap",
+    "dinocap",
+    "fluazinam"
+   ],
+   "targets": "List comment: \"resistance claimed in Botrytis in Japan\"; dinocaps \"also acaricidal activity\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 29 (reference examples: fluazinam).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "dinitrophenyl- crotonates binapacryl meptyldinocap dinocap resistance not known, also acaricidal activity 29"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "30",
+   "name": "organo tin compounds (tri-phenyl tin compounds)",
+   "members": [
+    "fentin acetate",
+    "fentin chloride",
+    "fentin hydroxide"
+   ],
+   "targets": "List comment: \"some resistance cases known\".",
+   "status": "include",
+   "reason": "Late and early blight, leaf spots, anthracnose and rusts (PPDB); used on rice, coffee, peanuts.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "organo tin compounds tri-phenyl tin compounds fentin acetate fentin chloride fentin hydroxide some resistance cases known Low to Medium Risk 30"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, fentin hydroxide (report 312)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/312.htm",
+     "quote": "Early and late blight; Septoria leaf spot; Rusts; Scab"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "38",
+   "name": "thiophene-carboxamides",
+   "members": [
+    "silthiofam"
+   ],
+   "targets": "List comment: \"resistance reported\".",
+   "status": "not included",
+   "reason": "Used only as a cereal seed dressing against take-all (Gaeumannomyces graminis) of wheat and barley (PPDB); no use against diseases of Fieldwise profiles or Southeast Asian crops found.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "thiophene- carboxamides silthiofam resistance reported Low Risk 38"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, silthiofam (report 591)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/591.htm",
+     "quote": "A protectant fungicide seed dressing for cereals used mainly to control 'take-all'"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "45",
+   "name": "QioSI fungicide",
+   "members": [
+    "ametoctradin"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC 45.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "triazolo-pyrimidylamine ametoctradin not cross-resistant to QoI fungicides"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "9",
+   "name": "AP-fungicides (Anilino-Pyrimidines)",
+   "members": [
+    "cyprodinil",
+    "mepanipyrim",
+    "pyrimethanil"
+   ],
+   "targets": "List comment: \"resistance known in Botrytis and Venturia, sporadically in Oculimacula\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 9.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "resistance known in Botrytis and Venturia, sporadically in Oculimacula"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "23",
+   "name": "enopyranuronic acid antibiotic",
+   "members": [
+    "blasticidin-S"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Rice blast (Pyricularia oryzae) fungicide (BPDB) - fits fungal-leaf-fruit (blast).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "enopyranuronic acid antibiotic blasticidin-S Low to Medium Risk Resistance Management required 23"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, blasticidin-S (report 1325)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/1325.htm",
+     "quote": "A foliar applied rice blast fungicide"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "24",
+   "name": "hexopyranosyl antibiotic",
+   "members": [
+    "kasugamycin"
+   ],
+   "targets": "List comment: \"resistance known in fungal and bacterial (P. glumae) pathogens\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 24.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "kasugamycin resistance known in fungal and bacterial (P. glumae) pathogens Medium Risk"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "25",
+   "name": "glucopyranosyl antibiotic",
+   "members": [
+    "streptomycin"
+   ],
+   "targets": "List comment: \"bactericide\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 25.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "glucopyranosyl antibiotic streptomycin bactericide, resistance known High Risk"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "41",
+   "name": "tetracycline antibiotic",
+   "members": [
+    "oxytetracycline"
+   ],
+   "targets": "List comment: \"bactericide\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 41.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "tetracycline antibiotic oxytetracycline bactericide, resistance known High Risk"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "54",
+   "name": "benzoxaboroles",
+   "members": [
+    "tavaborole"
+   ],
+   "targets": "List comment: \"Low Risk due to exclusive post-harvest use\".",
+   "status": "not included",
+   "reason": "The list states the group is for exclusive post-harvest use; Fieldwise profiles cover field, nursery and soil treatments, not packing-house treatments.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "benzoxaboroles benzoxaboroles tavaborole Low Risk due to exclusive post-harvest use 54"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "13",
+   "name": "aza-naphthalenes",
+   "members": [
+    "quinoxyfen",
+    "proquinazid"
+   ],
+   "targets": "List comment: \"cross-resistance found in Erysiphe necator but not in Blumeria graminis\".",
+   "status": "in reference",
+   "reason": "Reference extra group FRAC 13 (screen.json extraGroups).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "cross-resistance found in Erysiphe necator but not in Blumeria graminis"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "12",
+   "name": "PP-fungicides (PhenylPyrroles)",
+   "members": [
+    "fenpiclonil",
+    "fludioxonil"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC 12.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "phenylpyrroles fenpiclonil fludioxonil resistance found sporadically, mechanism speculative"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "2",
+   "name": "dicarboximides",
+   "members": [
+    "chlozolinate",
+    "dimethachlone",
+    "iprodione",
+    "procymidone",
+    "vinclozolin"
+   ],
+   "targets": "List comment: \"resistance common in Botrytis and some other pathogens\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 2.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "resistance common in Botrytis and some other pathogens"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "6",
+   "name": "phosphoro-thiolates; dithiolanes",
+   "members": [
+    "edifenphos",
+    "iprobenfos (IBP)",
+    "pyrazophos",
+    "isoprothiolane"
+   ],
+   "targets": "List comment: \"resistance known in specific fungi\".",
+   "status": "include",
+   "reason": "Rice blast, rice stem rot and sheath blight (PPDB); pyrazophos against powdery mildews. Fits fungal-leaf-fruit (blast) and soilborne-fungal (sheath blight).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "phosphoro-thiolates edifenphos iprobenfos (IBP) pyrazophos resistance known in specific fungi Low to Medium Risk"
+    },
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "Dithiolanes dithiolanes isoprothiolane"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, iprobenfos (report 1207)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1207.htm",
+     "quote": "Rice leaf and ear blast; Stem rot; Rice Sheath blight"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "14",
+   "name": "AH-fungicides (Aromatic Hydrocarbons); 1,2,4-thiadiazoles",
+   "members": [
+    "biphenyl",
+    "chloroneb",
+    "dicloran",
+    "quintozene (PCNB)",
+    "tecnazene (TCNB)",
+    "tolclofos-methyl",
+    "etridiazole"
+   ],
+   "targets": "List comment: \"resistance known in some fungi\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 14.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "resistance known in some fungi Low to Medium Risk"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "28",
+   "name": "carbamates",
+   "members": [
+    "iodocarb",
+    "propamocarb",
+    "prothiocarb"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC 28.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "Carbamates carbamates iodocarb propamocarb prothiocarb Low to Medium Risk"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "48",
+   "name": "polyene",
+   "members": [
+    "natamycin (pimaricin)"
+   ],
+   "targets": "List comment: \"agricultural, food and topical medical uses\".",
+   "status": "not included",
+   "reason": "Agricultural use is against Fusarium basal rot of ornamental bulbs and the substance is considered obsolete (BPDB); no use against diseases of Fieldwise profiles on Southeast Asian crops found.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "natamycin (pimaricin) resistance not known, agricultural, food and topical medical uses 48"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, natamycin (report 2062)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/2062.htm",
+     "quote": "Fungal diseases, in particular, basal rot caused by Fusarium oxysporum"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, natamycin (report 2062)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/2062.htm",
+     "quote": "Considered obsolete but may be available in some countries"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "49",
+   "name": "OSBPI-fungicides",
+   "members": [
+    "oxathiapiprolin",
+    "fluoxapiprolin"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC 49.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "piperidinyl-thiazole- isoxazolines oxathiapiprolin fluoxapiprolin"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "51",
+   "name": "polypeptide (protein fragment)",
+   "members": [
+    "polypeptide ASFBIOF01-02"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "New protein-based biofungicide registered in the USA in 2025 against grey mould and powdery mildew on fruit, vegetables and grapes (BPDB). Included for completeness.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "protein fragment polypeptide polypeptide ASFBIOF01-02 resistance not known 51"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, ASFBIOF01-02 (report 4166)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/4166.htm",
+     "quote": "Grey mould ( Botrytis cinerea ); Powdery mildew"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "3",
+   "name": "DMI-fungicides (DeMethylation Inhibitors) (SBI: Class I)",
+   "members": [
+    "triforine",
+    "pyrifenox",
+    "pyrisoxazole",
+    "fenarimol",
+    "nuarimol",
+    "imazalil",
+    "oxpoconazole",
+    "pefurazoate",
+    "prochloraz",
+    "triflumizole",
+    "azaconazole",
+    "bitertanol",
+    "bromuconazole",
+    "cyproconazole",
+    "difenoconazole",
+    "diniconazole",
+    "epoxiconazole",
+    "etaconazole",
+    "fenbuconazole",
+    "fluquinconazole",
+    "flusilazole",
+    "flutriafol",
+    "hexaconazole",
+    "imibenconazole",
+    "ipconazole",
+    "mefentrifluconazole",
+    "metconazole",
+    "myclobutanil",
+    "penconazole",
+    "propiconazole",
+    "simeconazole",
+    "tebuconazole",
+    "tetraconazole",
+    "triadimefon",
+    "triadimenol",
+    "triticonazole",
+    "prothioconazole"
+   ],
+   "targets": "List comment: \"there are big differences in the activity spectra of DMI fungicides\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 3.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "there are big differences in the activity spectra of DMI fungicides"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "5",
+   "name": "Amines (\"morpholines\") (SBI: Class II)",
+   "members": [
+    "aldimorph",
+    "dodemorph",
+    "fenpropimorph",
+    "tridemorph",
+    "fenpropidin",
+    "piperalin",
+    "spiroxamine"
+   ],
+   "targets": "List comment: \"decreased sensitivity for powdery mildews\".",
+   "status": "include",
+   "reason": "Powdery mildews, rusts, leaf spots and black/yellow Sigatoka of banana (PPDB; FRAC Banana WG amine guidelines).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "morpholines aldimorph dodemorph fenpropimorph tridemorph decreased sensitivity for powdery mildews"
+    },
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "piperidines fenpropidin piperalin spiroketal-amines spiroxamine"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, spiroxamine (report 599)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/599.htm",
+     "quote": "Powdery mildew; Leaf spots; Rusts"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "17",
+   "name": "KRI-fungicides (KetoReductase Inhibitors) (SBI: Class III)",
+   "members": [
+    "fenhexamid",
+    "fenpyrazamine"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC 17.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "hydroxyanilides fenhexamid Low to Medium Risk"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "18",
+   "name": "(SBI class IV) thiocarbamates; allylamines",
+   "members": [
+    "pyributicarb",
+    "naftifine",
+    "terbinafine"
+   ],
+   "targets": "List comments: pyributicarb \"fungicidal and herbicidal activity\"; allylamines \"medical fungicides only\".",
+   "status": "not included",
+   "reason": "Allylamines are medical fungicides only (list); pyributicarb is used as a rice paddy herbicide against grasses (PPDB) and no crop-disease use was found. Flagged as uncertain.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "thiocarbamates pyributicarb resistance not known, fungicidal and herbicidal activity 18 allylamines naftifine terbinafine medical fungicides only"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, pyributicarb (report 1431)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1431.htm",
+     "quote": "A herbicide for the control of grasses in rice paddy fields and in other situations"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "19",
+   "name": "polyoxins",
+   "members": [
+    "polyoxin"
+   ],
+   "targets": "List comment: \"resistance known\".",
+   "status": "include",
+   "reason": "Rice sheath blight (Rhizoctonia solani), grey moulds, powdery mildew, leaf spots and Alternaria (BPDB) - fits soilborne-fungal, botrytis-sclerotinia, powdery-mildew and fungal-leaf-fruit.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "polyoxins peptidyl pyrimidine nucleoside polyoxin resistance known Medium Risk Resistance Management required 19"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, polyoxorim-zinc (report 4153)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/4153.htm",
+     "quote": "Rice sheath blight ( Rhizoctonia solani ); Apple and pear cankers; Powdery mildew; Grey moulds; Leaf spots"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "40",
+   "name": "CAA-fungicides (Carboxylic Acid Amides)",
+   "members": [
+    "dimethomorph",
+    "flumorph",
+    "pyrimorph",
+    "benthiavalicarb",
+    "iprovalicarb",
+    "valifenalate",
+    "mandipropamid"
+   ],
+   "targets": "List comment: \"resistance known in Plasmopara viticola but not in Phytophthora infestans\".",
+   "status": "in reference",
+   "reason": "Reference group FRAC 40.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "resistance known in Plasmopara viticola but not in Phytophthora infestans"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "55",
+   "name": "GWT-1 inhibitors",
+   "members": [
+    "aminopyrifen"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Grey mould and powdery mildew (PPDB).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "GWT-1 inhibitors pyridine carboxylates aminopyrifen resistance not known Medium Risk Resistance Management required 55"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, aminopyrifen (report 3295)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/3295.htm",
+     "quote": "Grey mold; Powdery mildew"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "16.1",
+   "name": "MBI-R (Melanin Biosynthesis Inhibitors - Reductase)",
+   "members": [
+    "fthalide",
+    "pyroquilon",
+    "tricyclazole"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference extra group FRAC 16.1 (screen.json extraGroups).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "isobenzo-furanone fthalide resistance not known 16.1"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "16.2",
+   "name": "MBI-D (Melanin Biosynthesis Inhibitors - Dehydratase)",
+   "members": [
+    "carpropamid",
+    "diclocymet",
+    "fenoxanil"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Rice blast (PPDB) - fits fungal-leaf-fruit (blast).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "cyclopropane- carboxamide carpropamid resistance known Medium Risk Resistance Management required 16.2 carboxamide diclocymet propionamide fenoxanil"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, fenoxanil (report 1213)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1213.htm",
+     "quote": "Blast ( Magnaporthe grisea )"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "16.3",
+   "name": "MBI-P (Melanin Biosynthesis Inhibitors - Polyketide synthase)",
+   "members": [
+    "tolprocarb"
+   ],
+   "targets": "List comment: \"additional activity against bacteria and fungi through induction of host plant defence\".",
+   "status": "include",
+   "reason": "Rice blast (PPDB) - fits fungal-leaf-fruit (blast).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "trifluoroethyl- carbamate tolprocarb resistance not known additional activity against bacteria and fungi through induction of host plant defence 16.3"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, tolprocarb (report 3080)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/3080.htm",
+     "quote": "Rice blast ( Magnaporthe grisea )"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "57",
+   "name": "RNAi-fungicides",
+   "members": [
+    "erysichrona"
+   ],
+   "targets": "Target site stated as Erysiphe necator's cytochrome P450 sterol 14-alpha demethylase (grapevine powdery mildew).",
+   "status": "include",
+   "reason": "Specific to grapevine powdery mildew (Erysiphe necator), a crop grown in parts of Southeast Asia; fits powdery-mildew. Included for completeness.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "J1 Erysiphe necator’s cytochrome P450 sterol 14-alpha demethylase; CYP51 (ERG11); OR896534 RNAi-fungicides RNA interference mediated target suppressor erysichrona"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "P01",
+   "listedAs": "P 01",
+   "name": "salicylate-related benzo-thiadiazole (BTH)",
+   "members": [
+    "acibenzolar-S-methyl"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC P01.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "acibenzolar-S-methyl resistance not known P 01"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "P02",
+   "listedAs": "P 02",
+   "name": "salicylate-related benzisothiazole",
+   "members": [
+    "probenazole"
+   ],
+   "targets": "List comment: \"also antibacterial and antifungal activity\".",
+   "status": "include",
+   "reason": "Rice blast, brown spot, bacterial leaf blight (Xanthomonas oryzae), black rot and soft rot (PPDB) - fits fungal-leaf-fruit and bacterial.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "probenazole (also antibacterial and antifungal activity) resistance not known P 02"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, probenazole (report 2928)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/2928.htm",
+     "quote": "Bacteria blight ( Xanthomonas oryzae ); Black rot ( Xanthomonas campestris ); Soft rot"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "P03",
+   "listedAs": "P 03",
+   "name": "salicylate-related thiadiazole-carboxamide",
+   "members": [
+    "tiadinil",
+    "isotianil"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Rice blast and some bacterial diseases of rice (PPDB) - fits fungal-leaf-fruit and bacterial.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "thiadiazole- carboxamide thiadiazole- carboxamide tiadinil isotianil resistance not known P 03"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, isotianil (report 1363)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1363.htm",
+     "quote": "A fungicide to control rice blast"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, tiadinil (report 2798)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/2798.htm",
+     "quote": "An anilide fungicide that was used mainly to control fungal and some bacterial diseases in rice"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "P04",
+   "listedAs": "P 04",
+   "name": "polysaccharide elicitors",
+   "members": [
+    "laminarin"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Botrytis, Phytophthora and bacterial diseases (Erwinia, Pseudomonas) (BPDB); low-level support for several profiles.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "polysaccharide elicitors natural compound polysaccharides laminarin resistance not known P 04"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, laminarin (report 416)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/416.htm",
+     "quote": "Moulds and rots caused by Botrytis spp.; Phytophthora spp.; Erwinia amylovora, Pseudomonas syringae"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "P05",
+   "listedAs": "P 05",
+   "name": "anthraquinone elicitors",
+   "members": [
+    "extract from Reynoutria sachalinensis (giant knotweed)"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Grey mould and powdery mildews (BPDB).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "anthraquinone elicitors plant extract complex mixture, ethanol extract (anthraquinones, resveratrol) extract from Reynoutria sachalinensis (giant knotweed) resistance not known P 05"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, Reynoutria sachalinensis extract (report 2341)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/2341.htm",
+     "quote": "Grey mould ( Botrytis cinerea ); Powdery mildew"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "P06",
+   "listedAs": "P 06",
+   "name": "microbial elicitors",
+   "members": [
+    "Bacillus mycoides isolate J",
+    "cell walls of Saccharomyces cerevisiae strain LAS117"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Cercospora leaf spot, grey mould, Pythium damping-off and downy mildew (BPDB).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "microbial elicitors microbial bacterial Bacillus spp. Bacillus mycoides isolate J resistance not known P 06"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, Bacillus mycoides isolate J (report 4085)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/4085.htm",
+     "quote": "Cercospora leaf spot ( Cercospora beticola ); Botrytis grey mold; Pythium damping-off; Downy mildew; Gummy stem blight"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, cerevisane (report 2602)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/2602.htm",
+     "quote": "Yeast based substance used to control downy mildew"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "P07",
+   "listedAs": "P 07",
+   "name": "phosphonates",
+   "members": [
+    "fosetyl-Al",
+    "phosphorous acid and salts"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC P07.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "phosphonates phosphonates ethyl phosphonates fosetyl-Al few resistance cases reported in few pathogens Low Risk"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "P08",
+   "listedAs": "P 08",
+   "name": "salicylate-related isothiazole",
+   "members": [
+    "dichlobentiazox"
+   ],
+   "targets": "List comment: \"activates SAR both up- and downstream of SA\".",
+   "status": "include",
+   "reason": "Rice blast and powdery mildew (PPDB).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "isothiazolylmethyl ether dichlobentiazox activates SAR both up- and downstream of SA, resistance not known P 08"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, dichlobentiazox (report 3099)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/3099.htm",
+     "quote": "Powdery mildew; Rice blast"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "P09",
+   "listedAs": "P 09",
+   "name": "peptide elicitors",
+   "members": [
+    "Flg22-Bt peptide"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Broad-spectrum suppression of fungal and bacterial diseases, including citrus canker (BPDB). New; included for completeness.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "flagellin peptide peptide derived from Bacillus thuringiensis flagellin Flg22-Bt peptide resistance not known P 09"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, Flg22-Bt peptide (report 4163)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/4163.htm",
+     "quote": "Shot hole disease caused by Wilsonomyces carpophilus ; Citrus Greening; Citrus Canker; Fusarium species"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "P10",
+   "listedAs": "P 10",
+   "name": "defence priming agents",
+   "members": [
+    "ascr#18"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Primes plant immunity against diverse microbial pathogens (peer-reviewed study); not yet a common product. Included for completeness.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "defence priming agents natural small molecule metabolite ascaroside ascr#18 resistance not known P 10"
+    },
+    {
+     "label": "Manohar et al. (2026) Communications Biology, The conserved nematode pheromone ascr#18 primes plant immunity (Europe PMC full text, PMC13350848)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13350848/fullTextXML",
+     "quote": "primes immune genes for enhanced expression upon pathogen challenge, thereby increasing resistance to diverse microbial pathogens"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "P11",
+   "listedAs": "P 11",
+   "name": "SAR elicitor-activation of PR protein genes and phytoalexins",
+   "members": [
+    "beet extract (Beta vulgaris) - trimethylglycine (TMG, glycine betaine)"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Botrytis on grapes, berries and vegetables (BPDB). Included for completeness.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "botanical (plant-deri- ved) lead compound: trimethylglycine (TMG, glycine betaine) beet extract (Beta vulgaris) resistance not known P 11"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, trimethylglycine (report 4121)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/4121.htm",
+     "quote": "Botrytis; Yield; Quality"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "27",
+   "name": "cyanoacetamide-oxime",
+   "members": [
+    "cymoxanil"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC 27.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "cyanoacetamide- oxime cyanoacetamide-oxime cymoxanil resistance claims described Low to Medium Risk"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "34",
+   "name": "phthalamic acids",
+   "members": [
+    "tecloftalam (Bactericide)"
+   ],
+   "targets": "List: \"(Bactericide)\".",
+   "status": "include",
+   "reason": "Bacterial leaf blight of rice (PPDB) - fits bacterial.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "unknown phthalamic acids phthalamic acids tecloftalam (Bactericide) resistance not known 34"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, tecloftalam (report 1214)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1214.htm",
+     "quote": "Bacterial leaf blight"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "35",
+   "name": "benzotriazines",
+   "members": [
+    "triazoxide"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "not included",
+   "reason": "Used only as a barley seed treatment against seed-borne diseases (barley stripe, net blotch) (PPDB); no use on Fieldwise profile diseases or Southeast Asian crops found.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "unknown benzotriazines benzotriazines triazoxide resistance not known 35"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, triazoxide (report 654)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/654.htm",
+     "quote": "A highly selective fungicide used as a seed treatment for control of barley seed-borne diseases"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "36",
+   "name": "benzene-sulphonamides",
+   "members": [
+    "flusulfamide"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC 36.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "benzene- sulfonamides benzene- sulphonamides flusulfamide resistance not known 36"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "37",
+   "name": "pyridazinones",
+   "members": [
+    "diclomezine"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Rice sheath blight (Rhizoctonia) and other diseases of rice and peanut (PPDB) - fits soilborne-fungal.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "unknown pyridazinones pyridazinones diclomezine resistance not known 37"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, diclomezine (report 1215)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1215.htm",
+     "quote": "Twig rot; Rice sheath blight; White mildew"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "U06",
+   "listedAs": "U 06",
+   "name": "phenyl-acetamide",
+   "members": [
+    "cyflufenamid"
+   ],
+   "targets": "List comment: \"resistance in Sphaerotheca\".",
+   "status": "in reference",
+   "reason": "Reference extra group FRAC U06 (screen.json extraGroups).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "phenyl- acetamide phenyl-acetamide cyflufenamid resistance in Sphaerotheca Resistance Management required U 06"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "U12",
+   "listedAs": "U 12",
+   "name": "guanidines",
+   "members": [
+    "dodine"
+   ],
+   "targets": "List comment: \"resistance known in Venturia inaequalis\".",
+   "status": "include",
+   "reason": "Scab, leaf spots and black Sigatoka of banana (FRAC Group U12 recommendations) - fits fungal-leaf-fruit.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "guanidines guanidines dodine resistance known in Venturia inaequalis, Low to Medium Risk"
+    },
+    {
+     "label": "FRAC recommendations, Group U12 dodine, 2022",
+     "url": "https://www.frac.info/media/eaelhv1g/group-u12-guanidines-dodine-recommendations-20th-october-2022.pdf",
+     "quote": "Used mainly to control diseases in perennial crops including scab on pome fruit and pecan"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "U13",
+   "listedAs": "U 13",
+   "name": "thiazolidine (cyano-methylene-thiazolidines)",
+   "members": [
+    "flutianil"
+   ],
+   "targets": "List comment: \"resistance in Sphaerotheca and Podosphaera xanthii\" (powdery mildews).",
+   "status": "include",
+   "reason": "Powdery mildews (list comment; PPDB).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "cyano-methylene- thiazolidines flutianil resistance in Sphaerotheca and Podosphaera xanthii Resistance Management required U 13"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, flutianil (report 2608)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/2608.htm",
+     "quote": "Powdery mildew ( Uncinula necator, Golovinomyces spp.)"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "U14",
+   "listedAs": "U 14",
+   "name": "pyrimidinone-hydrazones",
+   "members": [
+    "ferimzone"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Rice brown spot, narrow brown leaf spot, Cercospora leaf spot and blast (PPDB) - fits fungal-leaf-fruit.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "pyrimidinone- hydrazones pyrimidinone- hydrazones ferimzone resistance not known (previously C5) U 14"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, ferimzone (report 719)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/719.htm",
+     "quote": "Brown spot ( Helminthosporium oryzae ); Narrow brown leaf spot; Cercospora leaf spot ( Cercospora oryzae ); Rice blast"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "U16",
+   "listedAs": "U 16",
+   "name": "4-quinolyl-acetate",
+   "members": [
+    "tebufloquin"
+   ],
+   "targets": "List comment: \"not cross-resistant to QoI\".",
+   "status": "include",
+   "reason": "Rice blast, leaf spot, anthracnose and powdery mildew (PPDB).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "4-quinolyl- acetate 4-quinolyl-acetates tebufloquin not cross-resistant to QoI, resistance risk unknown but assumed to be medium"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, tebufloquin (report 1658)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1658.htm",
+     "quote": "Rice blast ( Magnaporthe grisea ); Purple soya stain; Powdery mildew; Leaf spot; Grey blight; Anthracnose"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "U17",
+   "listedAs": "U 17",
+   "name": "tetrazolyloxime",
+   "members": [
+    "picarbutrazox"
+   ],
+   "targets": "List comment: \"not cross-resistant to PA, QoI, CAA\" (oomycete groups).",
+   "status": "include",
+   "reason": "Downy mildews and Pythium/Phytophthora diseases (PPDB) - fits oomycete-foliar and oomycete-soil.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "tetrazolyloxime tetrazolyloximes picarbutrazox resistance not known, not cross-resistant to PA, QoI, CAA U 17"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, picarbutrazox (report 2667)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/2667.htm",
+     "quote": "Downy mildew; Pythium and Phytophthora diseases"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "U18",
+   "listedAs": "U 18",
+   "name": "glucopyranosyl antibiotic",
+   "members": [
+    "validamycin"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference extra group FRAC U18 (screen.json extraGroups).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "glucopyranosyl antibiotics validamycin resistance not known"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "U19",
+   "listedAs": "U 19",
+   "name": "nereistoxin analogues",
+   "members": [
+    "cartap"
+   ],
+   "targets": "List comment: \"not cross-resistant to DMI, QoI, SDHI\".",
+   "status": "include",
+   "reason": "Newly listed by FRAC; PPDB describes cartap only as an insecticide and no disease target was found in sources available. Included because the owner prefers completeness; no profile addition is made.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "nereistoxin analogues nereistoxin analogues cartap resistance not known, not cross-resistant to DMI, QoI, SDHI U 19"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, cartap (report 124)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/124.htm",
+     "quote": "A nereistoxin analogue insecticide used to control chewing and sucking pests usually used as the hydrochloride salt"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "NC",
+   "name": "not classified (diverse)",
+   "members": [
+    "mineral oils",
+    "organic oils",
+    "inorganic salts",
+    "material of biological origin"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Includes potassium and sodium hydrogen carbonate and paraffin oils used against powdery mildews and other diseases (PPDB) - fits powdery-mildew.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "unknown diverse diverse mineral oils, organic oils, inorganic salts, material of biological origin resistance not known NC"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, potassium bicarbonate (report 1624)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1624.htm",
+     "quote": "Powdery mildew; Blight; Anthracnose, Grey mould"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M01",
+   "listedAs": "M 01",
+   "name": "inorganic (copper, different salts)",
+   "members": [
+    "copper (different salts)"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC M01.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "copper (different salts) also applies to organic copper complexes"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M02",
+   "listedAs": "M 02",
+   "name": "inorganic (sulphur)",
+   "members": [
+    "sulphur"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC M02.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "inorganic (electrophiles) inorganic sulphur M 02"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M03",
+   "listedAs": "M 03",
+   "name": "dithio-carbamates and relatives",
+   "members": [
+    "amobam",
+    "ferbam",
+    "mancozeb",
+    "maneb",
+    "metiram",
+    "propineb",
+    "thiram",
+    "zinc thiazole",
+    "zineb",
+    "ziram"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC M03.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "amobam ferbam mancozeb maneb metiram propineb thiram zinc thiazole zineb ziram M 03"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M04",
+   "listedAs": "M 04",
+   "name": "phthalimides",
+   "members": [
+    "captan",
+    "captafol",
+    "folpet"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC M04.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "phthalimides captan captafol folpet M 04"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M05",
+   "listedAs": "M 05",
+   "name": "chloronitriles (phthalonitriles)",
+   "members": [
+    "chlorothalonil"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC M05.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "chloronitriles (phthalonitriles) chlorothalonil M 05"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M06",
+   "listedAs": "M 06",
+   "name": "sulfamides",
+   "members": [
+    "dichlofluanid",
+    "tolylfluanid"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Botrytis, Alternaria, scab, black spot and rust on fruit (PPDB) - fits botrytis-sclerotinia and fungal-leaf-fruit.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "sulfamides (electrophiles) sulfamides dichlofluanid tolylfluanid M 06"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, dichlofluanid (report 216)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/216.htm",
+     "quote": "Rust; Brown spot; Botrytis cinerea ; Alternaria; Storage diseases; Scab; Black spot"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M07",
+   "listedAs": "M 07",
+   "name": "bis-guanidines",
+   "members": [
+    "guazatine",
+    "iminoctadine"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Alternaria diseases and blotch on fruit including citrus (PPDB) - fits fungal-leaf-fruit.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "bis-guanidines (membrane disruptors, detergents) bis-guanidines guazatine iminoctadine M 07"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, iminoctadine tris(albesilate) (report 2397)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/2397.htm",
+     "quote": "Alternaria diseases; Blotch ( Gloeodes spp.)"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M08",
+   "listedAs": "M 08",
+   "name": "triazines",
+   "members": [
+    "anilazine"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "not included",
+   "reason": "The only member, anilazine, is described as an obsolete fungicide (PPDB); no current commercial use found.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "triazines (unspecified mechanism) triazines anilazine M 08"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, anilazine (report 39)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/39.htm",
+     "quote": "An obsolete fungicide once used to control various fungal pathogens"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M09",
+   "listedAs": "M 09",
+   "name": "quinones (anthraquinones)",
+   "members": [
+    "dithianon"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Scab, leaf spots and downy mildew (PPDB) - fits fungal-leaf-fruit and oomycete-foliar.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "quinones (anthraquinones) (electrophiles) quinones (anthraquinones) dithianon M 09"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, dithianon (report 258)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/258.htm",
+     "quote": "Scab (reduction); Downy mildew"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M10",
+   "listedAs": "M 10",
+   "name": "quinoxalines",
+   "members": [
+    "chinomethionat / quinomethionate"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Powdery mildew and mites (PPDB) - fits powdery-mildew.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "quinoxalines (electrophiles) quinoxalines chinomethionat / quinomethionate M 10"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, chinomethionat (report 127)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/127.htm",
+     "quote": "Spidermites; Powder mildew"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M11",
+   "listedAs": "M 11",
+   "name": "maleimide",
+   "members": [
+    "fluoroimide"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "not included",
+   "reason": "The only member, fluoroimide, is described as an obsolete fungicide (PPDB). Flagged as uncertain: it may still be sold in Japan.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "maleimide (electrophiles) maleimide fluoroimide M 11"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, fluoroimide (report 2926)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/2926.htm",
+     "quote": "An obsolete multi-use foliar fungicide that was mainly used to control a range of common fruit diseases"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M12",
+   "listedAs": "M 12",
+   "name": "thiocarbamate",
+   "members": [
+    "methasulfocarb"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Soil-applied in rice against Fusarium, Pythium and Rhizoctonia (PPDB) - fits soilborne-fungal and oomycete-soil (rice nursery damping-off).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "thiocarbamate (electrophiles) thiocarbamate methasulfocarb reclassified from U42 in 2018 M 12"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, methasulfocarb (report 1218)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1218.htm",
+     "quote": "Fusarium, Mucor, Pseudomonas, Pythium and Rhizoctonia spp."
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "M13",
+   "listedAs": "M 13",
+   "name": "inorganic (zinc oxide)",
+   "members": [
+    "zinc oxide"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "not included",
+   "reason": "No crop-disease use found: PPDB lists zinc oxide uses on hard surfaces (moss) and as a formulant. Flagged as uncertain (new code; the use behind it was not found).",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "inorganic (electrophiles) inorganic zinc oxide M 13"
+    },
+    {
+     "label": "University of Hertfordshire PPDB, zinc oxide (report 1321)",
+     "url": "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1321.htm",
+     "quote": "Moss on hard surfaces; General fungi control"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "BM01",
+   "listedAs": "BM 01",
+   "name": "plant extracts (biologicals with multiple modes of action)",
+   "members": [
+    "extract from the cotyledons of lupine plantlets (\"BLAD\")",
+    "extracts from Swinglea glutinosa",
+    "extract from Melaleuca alternifolia (tea tree oil)",
+    "plant oils (mixtures): eugenol, geraniol, thymol"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Powdery mildews, grey mould, Alternaria leaf spot and black Sigatoka (BPDB) - fits powdery-mildew, botrytis-sclerotinia and fungal-leaf-fruit.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "extract from Melaleuca alternifolia (tea tree oil) resistance not known (previously F7) plant oils (mixtures): eugenol, geraniol, thymol"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, Swinglea glutinosa extract (report 3817)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/3817.htm",
+     "quote": "Alternaria leaf spot; Black spigatoka; Blossom blight; Powdery mildew; Bunch rot; Soft rot; Grey mould Botrytis cinerea"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "BM02",
+   "listedAs": "BM 02",
+   "name": "microbial (living microbes, or extracts from microbes or metabolites)",
+   "members": [
+    "Trichoderma spp.",
+    "Clonostachys spp.",
+    "Coniothyrium spp.",
+    "Hanseniaspora spp.",
+    "Talaromyces spp.",
+    "Saccharomyces spp.",
+    "Bacillus spp.",
+    "Erwinia spp. (peptide)",
+    "Gluconobacter spp.",
+    "Pseudomonas spp.",
+    "Rhizobium spp.",
+    "Streptomyces spp.",
+    "Willaertia spp."
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "in reference",
+   "reason": "Reference group FRAC BM02.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "Bacillus amyloliquefaciens reclassified from F6, Code 44 in 2020"
+    }
+   ]
+  },
+  {
+   "system": "FRAC",
+   "code": "BM03",
+   "listedAs": "BM 03",
+   "name": "purified metabolites from plant or microbial sources, or synthetic versions",
+   "members": [
+    "cinnamaldehyde",
+    "D-tagatose",
+    "choline pelargonate"
+   ],
+   "targets": "No target organisms stated in the FRAC Code List for this group.",
+   "status": "include",
+   "reason": "Downy mildew, powdery mildew, grey mould, Alternaria, rust and rice sheath blight (BPDB) - low-level support for several profiles.",
+   "sources": [
+    {
+     "label": "FRAC Code List 2026",
+     "url": "https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf",
+     "quote": "cinnamaldehyde resistance not known BM 03"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, D-tagatose (report 3649)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/3649.htm",
+     "quote": "Downy mildew; Grey mold; Alternaria sooty spot; Brown rust; Rice sheath blight"
+    },
+    {
+     "label": "University of Hertfordshire BPDB, cinnamaldehyde (report 1069)",
+     "url": "https://sitem.herts.ac.uk/aeru/bpdb/Reports/1069.htm",
+     "quote": "Multi-action pesticide used to control downy mildew, powdery mildew, aphids and mites."
+    }
+   ]
+  },
+  {
+   "system": "IRAC",
+   "code": "N-1A",
+   "name": "Acetylcholinesterase (AChE) inhibitors - carbamates",
+   "members": [
+    "aldicarb",
+    "benfuracarb",
+    "carbofuran",
+    "carbosulfan",
+    "oxamyl",
+    "thiodicarb"
+   ],
+   "targets": "Plant-parasitic nematodes.",
+   "status": "in reference",
+   "reason": "Reference group IRAC N-1 (N-1A carbamates; N-1B organophosphates).",
+   "sources": [
+    {
+     "label": "IRAC Nematicide MoA Classification Groups (v2.0)",
+     "url": "https://irac-online.org/documents/nematicides-moa-classification/",
+     "quote": "Nerve Action. Acetylcholinesterase (AChE) inhibitors A. Carbamates B. Organophosphates"
+    }
+   ]
+  },
+  {
+   "system": "IRAC",
+   "code": "N-1B",
+   "name": "Acetylcholinesterase (AChE) inhibitors - organophosphates",
+   "members": [
+    "cadusafos",
+    "ethoprophos",
+    "fenamiphos",
+    "fosthiazate",
+    "imicyafos",
+    "phorate",
+    "terbufos"
+   ],
+   "targets": "Plant-parasitic nematodes.",
+   "status": "in reference",
+   "reason": "Reference group IRAC N-1.",
+   "sources": [
+    {
+     "label": "IRAC Nematicide Mode of Action Classification poster (ed. 2.2, 2024)",
+     "url": "https://irac-online.org/documents/nematicides-poster/",
+     "quote": "N-1B Organophosphates"
+    }
+   ]
+  },
+  {
+   "system": "IRAC",
+   "code": "N-2",
+   "name": "Glutamate-gated chloride channel (GluCl) allosteric modulators - avermectins",
+   "members": [
+    "abamectin"
+   ],
+   "targets": "Plant-parasitic nematodes.",
+   "status": "in reference",
+   "reason": "Reference group IRAC N-2.",
+   "sources": [
+    {
+     "label": "IRAC Nematicide MoA Classification Groups (v2.0)",
+     "url": "https://irac-online.org/documents/nematicides-moa-classification/",
+     "quote": "allosteric modulators Avermectins IRAC: 6"
+    }
+   ]
+  },
+  {
+   "system": "IRAC",
+   "code": "N-3",
+   "name": "Mitochondrial complex II electron transport inhibitors - pyridinyl-ethyl-benzamides; phenethyl pyridineamides",
+   "members": [
+    "fluopyram",
+    "cyclobutrifluram"
+   ],
+   "targets": "Plant-parasitic nematodes.",
+   "status": "in reference",
+   "reason": "Reference group IRAC N-3.",
+   "sources": [
+    {
+     "label": "IRAC Nematicide Mode of Action Classification poster (ed. 2.2, 2024)",
+     "url": "https://irac-online.org/documents/nematicides-poster/",
+     "quote": "Fluopyram Cyclobutrifluram"
+    }
+   ]
+  },
+  {
+   "system": "IRAC",
+   "code": "N-4",
+   "name": "Lipid synthesis, growth regulation. Inhibitors of acetyl CoA carboxylase - tetronic and tetramic acid derivatives",
+   "members": [
+    "spirotetramat"
+   ],
+   "targets": "Plant-parasitic nematodes.",
+   "status": "include",
+   "reason": "Spirotetramat (insecticide, IRAC 23) applied to foliage moves down to the roots and suppresses several plant-parasitic nematodes, with variable results - fits the nematode profile as \"limited\".",
+   "sources": [
+    {
+     "label": "IRAC Nematicide MoA Classification Groups (v2.0)",
+     "url": "https://irac-online.org/documents/nematicides-moa-classification/",
+     "quote": "Lipid synthesis, growth regulation. Inhibitors of acetyl CoA carboxylase Tetronic and Tetramic acid derivatives IRAC: 23"
+    },
+    {
+     "label": "IRAC Nematicide Mode of Action Classification poster (ed. 2.2, 2024)",
+     "url": "https://irac-online.org/documents/nematicides-poster/",
+     "quote": "Spirotetramat"
+    },
+    {
+     "label": "Desaeger et al. (2020) J. Nematology, New reduced-risk agricultural nematicides - rationale and review (Europe PMC full text, PMC8015323)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8015323/fullTextXML",
+     "quote": "While initially marketed as an insecticide, spirotetramat began to receive attention as a nematicide in 2009"
+    }
+   ]
+  },
+  {
+   "system": "IRAC",
+   "code": "N-UN",
+   "name": "Compounds of unknown or uncertain MoA",
+   "members": [
+    "fluensulfone",
+    "fluazaindolizine",
+    "furfural",
+    "iprodione"
+   ],
+   "targets": "Plant-parasitic nematodes.",
+   "status": "in reference",
+   "reason": "Reference group IRAC N-UN.",
+   "sources": [
+    {
+     "label": "IRAC Nematicide MoA Classification Groups (v2.0)",
+     "url": "https://irac-online.org/documents/nematicides-moa-classification/",
+     "quote": "N-UN Compounds of unknown or uncertain MoA Various chemistries"
+    }
+   ]
+  },
+  {
+   "system": "IRAC",
+   "code": "N-UNX",
+   "name": "Compounds of unknown or uncertain MoA: presumed multi-site inhibitor (fumigants)",
+   "members": [
+    "dimethyl disulfide",
+    "carbon disulfide liberators",
+    "methyl iodide",
+    "methyl bromide",
+    "1,3-dichloropropene",
+    "DBCP",
+    "ethylene dibromide",
+    "chloropicrin",
+    "dazomet",
+    "metam potassium",
+    "metam sodium",
+    "allyl isothiocyanate"
+   ],
+   "targets": "Plant-parasitic nematodes.",
+   "status": "in reference",
+   "reason": "Reference group IRAC N-UNX.",
+   "sources": [
+    {
+     "label": "IRAC Nematicide MoA Classification Groups (v2.0)",
+     "url": "https://irac-online.org/documents/nematicides-moa-classification/",
+     "quote": "Compounds of unknown or uncertain MoA: Presumed multi-site inhibitor Various fumigants"
+    }
+   ]
+  },
+  {
+   "system": "IRAC",
+   "code": "N-UNB",
+   "name": "Bacterial agents (non-Bt) of unknown or uncertain MoA",
+   "members": [
+    "Bacillus spp.",
+    "Pasteuria spp.",
+    "Burkholderia spp.",
+    "Pseudomonas spp.",
+    "Streptomyces spp."
+   ],
+   "targets": "Plant-parasitic nematodes.",
+   "status": "in reference",
+   "reason": "Reference group IRAC N-UNB.",
+   "sources": [
+    {
+     "label": "IRAC Nematicide MoA Classification Groups (v2.0)",
+     "url": "https://irac-online.org/documents/nematicides-moa-classification/",
+     "quote": "Bacterial agents (non-Bt) of unknown or uncertain MoA"
+    }
+   ]
+  },
+  {
+   "system": "IRAC",
+   "code": "N-UNF",
+   "name": "Fungal agents of unknown or uncertain MoA",
+   "members": [
+    "Arthrobotrys spp.",
+    "Pochonia spp.",
+    "Paecilomyces spp. (Purpureocillium lilacinum)",
+    "Trichoderma spp.",
+    "Muscodor spp.",
+    "Myrothecium spp.",
+    "Aspergillus spp."
+   ],
+   "targets": "Plant-parasitic nematodes.",
+   "status": "in reference",
+   "reason": "Reference group IRAC N-UNF.",
+   "sources": [
+    {
+     "label": "IRAC Nematicide MoA Classification Groups (v2.0)",
+     "url": "https://irac-online.org/documents/nematicides-moa-classification/",
+     "quote": "Fungal agents of unknown or uncertain MoA"
+    }
+   ]
+  },
+  {
+   "system": "IRAC",
+   "code": "N-UNE",
+   "name": "Botanical or animal derived agents including synthetic, extracts and unrefined oils with unknown or uncertain MoA",
+   "members": [
+    "camellia seed cake",
+    "garlic extract",
+    "azadirachtin",
+    "terpenes (e.g. carvacrol)",
+    "Quillaja saponaria extract",
+    "pongamia oil",
+    "essential oils",
+    "chitin"
+   ],
+   "targets": "Plant-parasitic nematodes.",
+   "status": "in reference",
+   "reason": "Reference group IRAC N-UNE.",
+   "sources": [
+    {
+     "label": "IRAC Nematicide MoA Classification Groups (v2.0)",
+     "url": "https://irac-online.org/documents/nematicides-moa-classification/",
+     "quote": "Botanical or animal derived agents including synthetic, extracts and unrefined oils with unknown or uncertain MoA"
+    }
+   ]
+  }
+ ],
+ "notes": "Scope: every FRAC group code printed in the FRAC Code List 2026 (90 codes, listed in the order of the list; codes printed with a space such as \"P 01\", \"M 01\", \"U 06\", \"BM 01\" are written without the space to match groups.json, the printed form is kept in \"listedAs\") and every IRAC nematicide group (N-1A and N-1B listed separately although the reference merges them as N-1; N-4 included). Retired codes printed only as reclassification notes are not counted as codes: 26 (validamycin, now U18), 33 (phosphonates, now P07), 42 (methasulfocarb, now M12), 44 (Bacillus amyloliquefaciens, now BM02), 46 (tea tree oil and plant oils, now BM01), U8 (now 50), U15 (now 49), the former F1 and F5 headings, and ferimzone's former C5 placement (now U14). \"In reference\" means the code has an entry in groups.json or in screen.json extraGroups. FRAC 20 (pencycuron) is handled by another agent. Decisions: a code was included whenever a source shows use against a disease type covered by a Fieldwise profile (or the evidence was unclear, following the owner's preference); it was not included only with a specific sourced reason (cereal-only seed treatments 35 and 38, post-harvest-only 54, ornamental-bulb/obsolete 48, herbicide/medical-only 18, obsolete-only members M08 and M11, no crop-disease use found M13). EU/China status never decided a group; it is screened per example ingredient in \"screen\" (EU Pesticides Database API record or name query, cross-checked by name and CAS against the full export; China against the 2026 MARA banned/restricted list, which lists none of the new examples). Many new groups are Asian rice products or new chemistry that are not EU-approved: in 36 of the 46 new groups every example fails the EU screen, so only 10 new groups add a usable active (8 bupirimate, 32 hymexazol, 5 spiroxamine/fenpropidin, P04 laminarin, P06 cerevisane, U12 dodine, U13 flutianil, NC bicarbonates/paraffin oil, M09 dithianon, BM01 plant extracts); groups.json-style notes of those all-excluded groups say so. Target organisms: the FRAC Code List rarely names target diseases, so \"targets\" in \"codes\" quotes only what the list says (often nothing) and the decision sources add the University of Hertfordshire PPDB/BPDB \"Example pests/issues controlled\" fields, FRAC recommendation sheets, the FRAC Banana WG page, the University of Kentucky FRAC-group fact sheet and Europe PMC records. All 584 quotes were checked offline against the downloaded sources with the project's normalisation (alphanumeric, case-insensitive; \"...\" joins parts), all <= 30 words. Profile additions only add groups not already in that profile, each with a source naming that disease type; roles follow BRIEF.md (P-groups, multisites and low-risk fluazinam as partner; biologicals/elicitors and weakly evidenced groups as limited). No additions were found with acceptable evidence for vascular-wilt-fungal, algal or woody-dieback. Uncertain: 18 (pyributicarb has a FRAC fungicide code but only herbicide uses were found), M11 (fluoroimide may still be sold in Japan), M13 (zinc oxide: no crop-disease use found), U19 (cartap: included but no disease target found, so no profile addition), 53/56/57/P09/P10/P11/51 (new products with little field evidence), 47 (phenamacril fits no profile well: rice bakanae seed treatment). PPDB is a curated database, not an extension guide; where a profile addition rests only on a PPDB \"pests controlled\" entry this is weaker evidence than an efficacy trial. Side observation: the FRAC by-group page now links the tricyclazole recommendations under a new URL (/media/lvqdvoo3/...), but the URL used in screen.json (/media/v33aq5un/...) still downloads."
+}
