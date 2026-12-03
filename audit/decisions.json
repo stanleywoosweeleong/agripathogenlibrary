@@ -114,11 +114,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "banana|name:colletotrichum-musae": {
-  "status": "pending",
-  "reason": "Covered only as one cause of banana crown rot; banana anthracnose on fruit needs its own presentation (spot-check, 2026-12).",
-  "reviewed": "2026-12-02"
- },
  "banana|PHYPNO": {
   "status": "pending",
   "reason": "",
@@ -157,6 +152,11 @@
  "banana|XANTMU": {
   "status": "pending",
   "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "banana|name:colletotrichum-musae": {
+  "status": "pending",
+  "reason": "Covered only as one cause of banana crown rot; banana anthracnose on fruit needs its own presentation (spot-check, 2026-12).",
   "reviewed": "2026-12-02"
  },
  "bean|AMV000": {
@@ -2149,6 +2149,11 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
+ "eggplant|TYLCV0": {
+  "status": "excluded",
+  "reason": "Eggplant shows symptoms only in mixed infection with tomato chlorosis virus; inoculated eggplant stayed symptomless. Listing it as an affected crop would mislead.",
+  "reviewed": "2026-12-03"
+ },
  "ginger|PSDMS1": {
   "status": "pending",
   "reason": "",
@@ -2459,51 +2464,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "mango|AGRBTU": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "mango|CERAFI": {
-  "status": "excluded",
-  "reason": "Mango wilt (seca) is attributed to the split-off species Ceratocystis manginecans (incl. C. mangicola, C. mangivora): Harrington et al. 2024, Mycologia, DOI 10.1080/00275514.2023.2284070, 'C. manginecans is recognized as a Brazilian species that is important on Mangifera'. The duku isolate was only weakly pathogenic on mango in tests (Suwandi et al. 2021, PMC8053844: 'less pathogenic on mango'). Caveat: the duku pathogen is the ITS5 haplotype of C. fimbriata s.l., and under the 2024 concept it may itself fall in C. manginecans; revisit if a source places duku isolates there.",
-  "reviewed": "2026-12-02"
- },
- "mango|COLLFC": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "mango|DIAPCI": {
-  "status": "pending",
-  "reason": "EPPO lists Mangifera indica as a Host of Diaporthe citri with no reference; no opened source names mango and D. citri (Europe PMC search found none).",
-  "reviewed": "2026-12-02"
- },
- "mango|name:athelia-rolfsii": {
-  "status": "pending",
-  "reason": "no opened peer-reviewed source names mango and Athelia/Sclerotium rolfsii; r12 Europe PMC/Crossref searches found only antifungal-extract papers; the 2021 BJSTR paper remains unused",
-  "reviewed": "2026-12-02"
- },
- "mango|name:pythium-spp-globisporangium-spp": {
-  "status": "pending",
-  "reason": "no opened source names mango and Pythium/Globisporangium as a disease; r12 Europe PMC and Crossref searches returned no mango Pythium report",
-  "reviewed": "2026-12-02"
- },
- "mango|name:rhizoctonia-solani": {
-  "status": "pending",
-  "reason": "no opened source names mango and Rhizoctonia solani; the only mango 'Rhizoctonia' report found (Experientia 1980) is R. bataticola = Macrophomina phaseolina, a different fungus (used for the charcoal-rot record instead)",
-  "reviewed": "2026-12-02"
- },
- "mango|PHMPOM": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "mango|XIPHRI": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
  "mangosteen|name:candidatus-phytoplasma-trifolii": {
   "status": "pending",
   "reason": "",
@@ -2552,6 +2512,51 @@
  "mangosteen|name:pestalotiopsis-virgatula": {
   "status": "pending",
   "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mango|AGRBTU": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mango|CERAFI": {
+  "status": "excluded",
+  "reason": "Mango wilt (seca) is attributed to the split-off species Ceratocystis manginecans (incl. C. mangicola, C. mangivora): Harrington et al. 2024, Mycologia, DOI 10.1080/00275514.2023.2284070, 'C. manginecans is recognized as a Brazilian species that is important on Mangifera'. The duku isolate was only weakly pathogenic on mango in tests (Suwandi et al. 2021, PMC8053844: 'less pathogenic on mango'). Caveat: the duku pathogen is the ITS5 haplotype of C. fimbriata s.l., and under the 2024 concept it may itself fall in C. manginecans; revisit if a source places duku isolates there.",
+  "reviewed": "2026-12-02"
+ },
+ "mango|COLLFC": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mango|DIAPCI": {
+  "status": "pending",
+  "reason": "EPPO lists Mangifera indica as a Host of Diaporthe citri with no reference; no opened source names mango and D. citri (Europe PMC search found none).",
+  "reviewed": "2026-12-02"
+ },
+ "mango|PHMPOM": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mango|XIPHRI": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "mango|name:athelia-rolfsii": {
+  "status": "pending",
+  "reason": "no opened peer-reviewed source names mango and Athelia/Sclerotium rolfsii; r12 Europe PMC/Crossref searches found only antifungal-extract papers; the 2021 BJSTR paper remains unused",
+  "reviewed": "2026-12-02"
+ },
+ "mango|name:pythium-spp-globisporangium-spp": {
+  "status": "pending",
+  "reason": "no opened source names mango and Pythium/Globisporangium as a disease; r12 Europe PMC and Crossref searches returned no mango Pythium report",
+  "reviewed": "2026-12-02"
+ },
+ "mango|name:rhizoctonia-solani": {
+  "status": "pending",
+  "reason": "no opened source names mango and Rhizoctonia solani; the only mango 'Rhizoctonia' report found (Experientia 1980) is R. bataticola = Macrophomina phaseolina, a different fungus (used for the charcoal-rot record instead)",
   "reviewed": "2026-12-02"
  },
  "melon|AMV000": {
@@ -2974,11 +2979,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "papaya|name:verticillium-dahliae": {
-  "status": "pending",
-  "reason": "no opened source names papaya and Verticillium dahliae; r12 Europe PMC and Crossref searches found none",
-  "reviewed": "2026-12-02"
- },
  "papaya|PAPMV0": {
   "status": "pending",
   "reason": "",
@@ -3012,6 +3012,11 @@
  "papaya|ZYMV00": {
   "status": "pending",
   "reason": "no opened source names papaya as a host of Zucchini yellow mosaic virus; r12 Europe PMC abstract search (ZYMV + Carica papaya) returned only cucurbit reports",
+  "reviewed": "2026-12-02"
+ },
+ "papaya|name:verticillium-dahliae": {
+  "status": "pending",
+  "reason": "no opened source names papaya and Verticillium dahliae; r12 Europe PMC and Crossref searches found none",
   "reviewed": "2026-12-02"
  },
  "passionfruit|CABMV0": {
@@ -4184,16 +4189,6 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
- "soybean|name:diaporthe-longicolla": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
- "soybean|name:mungbean-yellow-mosaic-india-virus": {
-  "status": "pending",
-  "reason": "",
-  "reviewed": "2026-12-02"
- },
  "soybean|PHIAGR": {
   "status": "pending",
   "reason": "",
@@ -4249,7 +4244,22 @@
   "reason": "",
   "reviewed": "2026-12-02"
  },
+ "soybean|TSWV00": {
+  "status": "excluded",
+  "reason": "Soybean is a symptomless host: the Korean first report saw no typical TSWV symptoms in infected soybean, and a Georgia (USA) report also describes it as symptomless. Listing it as an affected crop would mislead.",
+  "reviewed": "2026-12-03"
+ },
  "soybean|XANTCV": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|name:diaporthe-longicolla": {
+  "status": "pending",
+  "reason": "",
+  "reviewed": "2026-12-02"
+ },
+ "soybean|name:mungbean-yellow-mosaic-india-virus": {
   "status": "pending",
   "reason": "",
   "reviewed": "2026-12-02"

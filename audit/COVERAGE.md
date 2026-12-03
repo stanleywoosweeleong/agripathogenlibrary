@@ -6,13 +6,13 @@ The reference lists are a research queue: a listed pair is a lead to check, not 
 | | Pairs |
 |---|---|
 | Field-host pairs in the reference | 1616 |
-| Covered (a record lists the crop) | 496 |
-| …with the disease described for that crop | 235 |
-| …reported on that crop, but no description of it there yet | 183 |
+| Covered (a record lists the crop) | 494 |
+| …with the disease described for that crop | 392 |
+| …reported on that crop, but no description of it there yet | 24 |
 | …linked by a host record only (no disease report or description) | 78 |
-| Partial (record exists, crop not linked) | 72 |
+| Partial (record exists, crop not linked) | 74 |
 | Missing (no record for the pathogen) | 1048 |
-| …of these, excluded with a reason | 18 |
+| …of these, excluded with a reason | 20 |
 | …of these, pending review | 1102 |
 | Not field hosts (experimental, artificial or doubtful records only) | 175 |
 
@@ -25,77 +25,77 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Crop | Covered | …not described | Partial | Missing | Excluded | Pending |
 |---|---|---|---|---|---|---|
 | Durian | 1 | 0 | 0 | 1 | 0 | 1 |
-| Tomato | 36 | 8 | 1 | 91 | 1 | 91 |
-| Chilli | 29 | 6 | 5 | 51 | 2 | 54 |
+| Tomato | 36 | 6 | 1 | 91 | 1 | 91 |
+| Chilli | 29 | 5 | 5 | 51 | 2 | 54 |
 | Rice | 14 | 0 | 1 | 30 | 1 | 30 |
-| Banana | 20 | 5 | 2 | 12 | 1 | 13 |
-| Citrus | 9 | 2 | 0 | 17 | 0 | 17 |
-| Papaya | 11 | 7 | 3 | 12 | 0 | 15 |
-| Potato | 30 | 13 | 1 | 99 | 1 | 99 |
-| Avocado | 3 | 1 | 0 | 14 | 0 | 14 |
-| Mango | 8 | 6 | 5 | 4 | 1 | 8 |
+| Banana | 20 | 0 | 2 | 12 | 1 | 13 |
+| Citrus | 9 | 1 | 0 | 17 | 0 | 17 |
+| Papaya | 11 | 3 | 3 | 12 | 0 | 15 |
+| Potato | 30 | 4 | 1 | 99 | 1 | 99 |
+| Avocado | 3 | 0 | 0 | 14 | 0 | 14 |
+| Mango | 8 | 4 | 5 | 4 | 1 | 8 |
 | Guava | 2 | 2 | 0 | 8 | 0 | 8 |
 | Jackfruit | 0 | 0 | 0 | 3 | 0 | 3 |
 | Dragon fruit | 0 | 0 | 0 | 2 | 0 | 2 |
-| Pineapple | 6 | 4 | 3 | 6 | 2 | 7 |
+| Pineapple | 6 | 1 | 3 | 6 | 2 | 7 |
 | Coconut | 2 | 1 | 0 | 18 | 0 | 18 |
-| Breadfruit | 6 | 3 | 3 | 6 | 0 | 9 |
+| Breadfruit | 6 | 1 | 3 | 6 | 0 | 9 |
 | Passion fruit | 1 | 1 | 3 | 9 | 3 | 9 |
 | Mangosteen | 3 | 1 | 3 | 7 | 0 | 10 |
 | Rambutan | 0 | 0 | 0 | 1 | 0 | 1 |
 | Longan | 1 | 1 | 0 | 1 | 0 | 1 |
 | Lychee | 0 | 0 | 0 | 1 | 0 | 1 |
 | Star fruit | 0 | 0 | 0 | 2 | 0 | 2 |
-| Soursop | 1 | 1 | 0 | 1 | 0 | 1 |
+| Soursop | 1 | 0 | 0 | 1 | 0 | 1 |
 | Sapodilla | 0 | 0 | 0 | 1 | 0 | 1 |
 | Wax apple | 1 | 1 | 0 | 3 | 0 | 3 |
-| Langsat / duku | 3 | 1 | 2 | 1 | 0 | 3 |
-| Cempedak | 1 | 1 | 1 | 0 | 0 | 1 |
+| Langsat / duku | 3 | 0 | 2 | 1 | 0 | 3 |
+| Cempedak | 1 | 0 | 1 | 0 | 0 | 1 |
 | Salak | 4 | 0 | 1 | 2 | 0 | 3 |
 | Sugar apple | 0 | 0 | 2 | 3 | 0 | 5 |
-| Eggplant | 17 | 14 | 0 | 37 | 0 | 37 |
-| Okra | 8 | 6 | 2 | 8 | 0 | 10 |
-| Cucumber | 17 | 12 | 1 | 32 | 0 | 33 |
-| Watermelon | 16 | 7 | 0 | 25 | 0 | 25 |
-| Melon | 12 | 8 | 1 | 28 | 0 | 29 |
-| Pumpkin / squash | 15 | 8 | 1 | 30 | 0 | 31 |
+| Eggplant | 16 | 4 | 1 | 37 | 1 | 37 |
+| Okra | 8 | 1 | 2 | 8 | 0 | 10 |
+| Cucumber | 17 | 2 | 1 | 32 | 0 | 33 |
+| Watermelon | 16 | 6 | 0 | 25 | 0 | 25 |
+| Melon | 12 | 2 | 1 | 28 | 0 | 29 |
+| Pumpkin / squash | 15 | 2 | 1 | 30 | 0 | 31 |
 | Bitter gourd | 6 | 3 | 0 | 8 | 0 | 8 |
-| Bottle gourd | 5 | 4 | 1 | 11 | 0 | 12 |
-| Luffa | 8 | 5 | 1 | 10 | 0 | 11 |
+| Bottle gourd | 5 | 2 | 1 | 11 | 0 | 12 |
+| Luffa | 8 | 3 | 1 | 10 | 0 | 11 |
 | Winter melon | 3 | 1 | 1 | 5 | 0 | 6 |
 | Yardlong bean | 1 | 1 | 0 | 2 | 0 | 2 |
-| Cowpea | 3 | 2 | 2 | 14 | 1 | 15 |
-| French / common bean | 17 | 15 | 1 | 34 | 0 | 35 |
+| Cowpea | 3 | 0 | 2 | 14 | 1 | 15 |
+| French / common bean | 17 | 8 | 1 | 34 | 0 | 35 |
 | Winged bean | 0 | 0 | 0 | 1 | 0 | 1 |
-| Cabbage | 5 | 4 | 3 | 13 | 0 | 16 |
-| Bok choy | 6 | 6 | 0 | 11 | 0 | 11 |
-| Mustard greens | 3 | 2 | 0 | 7 | 0 | 7 |
+| Cabbage | 5 | 2 | 3 | 13 | 0 | 16 |
+| Bok choy | 6 | 4 | 0 | 11 | 0 | 11 |
+| Mustard greens | 3 | 1 | 0 | 7 | 0 | 7 |
 | Chinese kale | 1 | 0 | 0 | 5 | 0 | 5 |
 | Leaf amaranth | 0 | 0 | 0 | 3 | 0 | 3 |
-| Water spinach | 3 | 3 | 0 | 2 | 0 | 2 |
-| Lettuce | 9 | 8 | 0 | 21 | 0 | 21 |
-| Onion | 6 | 3 | 2 | 20 | 0 | 22 |
+| Water spinach | 3 | 1 | 0 | 2 | 0 | 2 |
+| Lettuce | 9 | 1 | 0 | 21 | 0 | 21 |
+| Onion | 6 | 2 | 2 | 20 | 0 | 22 |
 | Shallot | 4 | 2 | 1 | 9 | 0 | 10 |
-| Ginger | 3 | 2 | 0 | 3 | 0 | 3 |
-| Turmeric | 4 | 4 | 0 | 2 | 0 | 2 |
+| Ginger | 3 | 0 | 0 | 3 | 0 | 3 |
+| Turmeric | 4 | 0 | 0 | 2 | 0 | 2 |
 | Taro | 7 | 4 | 2 | 5 | 0 | 7 |
 | Cassava | 5 | 3 | 0 | 16 | 0 | 16 |
-| Sweet potato | 13 | 5 | 0 | 16 | 0 | 16 |
-| Yam | 1 | 1 | 0 | 2 | 0 | 2 |
+| Sweet potato | 13 | 3 | 0 | 16 | 0 | 16 |
+| Yam | 1 | 0 | 0 | 2 | 0 | 2 |
 | Sweet corn | 8 | 0 | 4 | 40 | 1 | 43 |
-| Sweet pepper / capsicum | 29 | 23 | 5 | 50 | 2 | 53 |
-| Cauliflower | 2 | 2 | 2 | 9 | 0 | 11 |
-| Carrot | 4 | 4 | 0 | 9 | 0 | 9 |
+| Sweet pepper / capsicum | 29 | 4 | 5 | 50 | 2 | 53 |
+| Cauliflower | 2 | 0 | 2 | 9 | 0 | 11 |
+| Carrot | 4 | 1 | 0 | 9 | 0 | 9 |
 | Lemongrass | 1 | 1 | 1 | 1 | 0 | 2 |
-| Pomelo | 11 | 3 | 0 | 22 | 0 | 22 |
-| Strawberry | 8 | 5 | 0 | 36 | 0 | 36 |
+| Pomelo | 11 | 1 | 0 | 22 | 0 | 22 |
+| Strawberry | 8 | 1 | 0 | 36 | 0 | 36 |
 | Pulasan | 1 | 0 | 1 | 0 | 0 | 1 |
-| Black pepper | 1 | 1 | 0 | 0 | 0 | 0 |
-| Cocoa | 2 | 1 | 1 | 13 | 1 | 13 |
+| Black pepper | 1 | 0 | 0 | 0 | 0 | 0 |
+| Cocoa | 2 | 0 | 1 | 13 | 1 | 13 |
 | Oil palm | 2 | 1 | 0 | 9 | 0 | 9 |
-| Sugarcane | 10 | 5 | 1 | 28 | 1 | 28 |
-| Coffee | 3 | 1 | 1 | 20 | 0 | 21 |
-| Soybean | 24 | 16 | 1 | 25 | 0 | 26 |
+| Sugarcane | 10 | 2 | 1 | 28 | 1 | 28 |
+| Coffee | 3 | 0 | 1 | 20 | 0 | 21 |
+| Soybean | 23 | 1 | 2 | 25 | 1 | 26 |
 
 ## Partial: the record exists but the crop is not linked
 
@@ -110,6 +110,7 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Chilli | *Begomovirus coheni* | tylcv | EPPO (Host) | excluded: Pepper is mostly a symptomless (dead-end) host of TYLCV; listing it as an affected crop would mislead growers. |
 | Cocoa | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt, sweetpotato-black-rot | EPPO (Host) | excluded: Ceratocystis wilt of cacao is caused by a split-off, cacao-specialised species, Ceratocystis cacaofunesta (Engelbrecht & Harrington 2005, Mycologia 97:57, DOI 10.3852/mycologia.97.1.57: 'We describe the cacao pathogen as a new species, Ceratocystis cacaofunesta'), not the duku wilt fungus. |
 | Cowpea | *Meloidogyne graminicola* | rice-root-knot | EPPO (Non-host) | excluded: EPPO itself lists Vigna unguiculata as a Non-host of Meloidogyne graminicola (https://gd.eppo.int/taxon/VIGSI/pests); the lead is not a host association |
+| Eggplant | *Begomovirus coheni* | tylcv | EPPO (Host) | excluded: Eggplant shows symptoms only in mixed infection with tomato chlorosis virus; inoculated eggplant stayed symptomless. Listing it as an affected crop would mislead. |
 | Mango | *Ceratocystis fimbriata* | langsat-ceratocystis-wilt, sweetpotato-black-rot | EPPO (Host); APS common names (spot-check) | excluded: Mango wilt (seca) is attributed to the split-off species Ceratocystis manginecans (incl. C. mangicola, C. mangivora): Harrington et al. 2024, Mycologia, DOI 10.1080/00275514.2023.2284070, 'C. manginecans is recognized as a Brazilian species that is important on Mangifera'. The duku isolate was only weakly pathogenic on mango in tests (Suwandi et al. 2021, PMC8053844: 'less pathogenic on mango'). Caveat: the duku pathogen is the ITS5 haplotype of C. fimbriata s.l., and under the 2024 concept it may itself fall in C. manginecans; revisit if a source places duku isolates there. |
 | Passion fruit | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | excluded: EPPO's only cited source for Passiflora edulis (Cutler et al. 2018, Rev. Colomb. Cienc. Hortic. 12(2):390-396, https://revistas.uptc.edu.co/index.php/ciencias_horticolas/article/download/7799/7094/24465) tested purple passion fruit for Tomato spotted wilt virus (TSWV) by ELISA and Table 1 shows zero positives (0/33/112 infected/tested/collected); the lead is unsupported. Reopen only if another source reports natural infection of passion fruit |
 | Passion fruit | *Potyvirus yituberosi* | potato-virus-y | EPPO (Host) | excluded: EPPO's only cited source for Passiflora edulis (Cutler et al. 2018, Rev. Colomb. Cienc. Hortic. 12(2):390-396, https://revistas.uptc.edu.co/index.php/ciencias_horticolas/article/download/7799/7094/24465) tested purple passion fruit for Potato virus Y (PVY) by ELISA and Table 1 shows zero positives (0/68/112 infected/tested/collected); the lead is unsupported. Reopen only if another source reports natural infection of passion fruit |
@@ -117,6 +118,7 @@ No overall "percent complete" is given: the reference lists are not complete eit
 | Pineapple | *Fusarium fujikuroi* | bakanae, sugarcane-pokkah-boeng, dragonfruit-fusarium-stem-rot | EPPO (Host) | excluded: Pineapple fusariosis / fruit rot is caused by Fusarium guttiforme (Americas) and F. ananatum (South Africa), separate species of the F. fujikuroi species complex, not F. fujikuroi itself (Jacobs et al. 2010, Fungal Biology, doi 10.1016/j.funbio.2010.03.013: 'The disease is caused by Fusarium guttiforme'). EPPO's Ananas entry appears to stem from the old broad Gibberella fujikuroi concept (G. fujikuroi var. subglutinans). |
 | Pineapple | *Radopholus similis* | banana-burrowing-nematode | EPPO (Host) | excluded: Current source treats pineapple as a non-host: Mol Plant Pathol (2010) 'Emerging molecular knowledge on Radopholus similis' (https://pmc.ncbi.nlm.nih.gov/articles/PMC6640332/) says populations are reduced 'by fallow or crop rotation with non-host plants (e.g. sweet potato, pineapple)'. EPPO's Host listing rests only on O'Bannon (1977). |
 | Rice | *Acidovorax avenae* | cucurbit-bacterial-fruit-blotch | EPPO (Host) | excluded: bad name match: record cucurbit-bacterial-fruit-blotch is Acidovorax citrulli; the rice association is Acidovorax avenae (subsp. avenae), cause of bacterial brown stripe of rice, a different organism that does not cause cucurbit fruit blotch |
+| Soybean | *Orthotospovirus tomatomaculae* | tswv | EPPO (Host) | excluded: Soybean is a symptomless host: the Korean first report saw no typical TSWV symptoms in infected soybean, and a Georgia (USA) report also describes it as symptomless. Listing it as an affected crop would mislead. |
 | Sugarcane | *Acidovorax avenae* | cucurbit-bacterial-fruit-blotch | EPPO (Host) | excluded: bad name match: EPPO pathogen is Acidovorax avenae (cause of red stripe of sugarcane), but the matched record cucurbit-bacterial-fruit-blotch covers Acidovorax citrulli (bacterial fruit blotch of cucurbits), a different species |
 | Sweet corn | *Acidovorax avenae* | cucurbit-bacterial-fruit-blotch | EPPO (Host) | excluded: bad name match: EPPO pathogen is Acidovorax avenae (maize bacterial leaf blight/stalk rot); record cucurbit-bacterial-fruit-blotch covers Acidovorax citrulli, a different species causing bacterial fruit blotch of cucurbits |
 | Sweet corn | *Aphelenchoides besseyi* | white-tip, aphelenchoides-pseudobesseyi | EPPO (Major host) | pending: no opened source names maize/sweet corn and Aphelenchoides besseyi as a natural infection; r12 Europe PMC abstract search found none |
