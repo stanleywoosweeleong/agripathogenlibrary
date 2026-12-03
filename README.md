@@ -68,7 +68,16 @@ The app credits every source by name next to the information it supports, but ne
 
 ## No referrals to government agencies
 
-The app never tells growers to seek help from the Department of Agriculture (DOA) or MARDI. Confirmation steps point to a plant diagnostic lab, and response steps use actions growers control themselves (removing plants, warning neighbours, sanitation). DOA documents may still be cited as sources.
+The app never tells growers to seek help from the Department of Agriculture (DOA) or MARDI. Confirmation steps point to a plant diagnostic lab, and response steps use actions growers control themselves (removing plants, warning neighbours, sanitation). DOA documents may still be cited as sources. The one general reminder is in chemical control: growers check with their local authorities which products are registered for their crop.
+
+## Chemical control by mode of action
+
+The app is used in several Southeast Asian countries, where product names, registrations and bans differ and change every year. So it does not act as a regulator and keeps nothing that needs yearly updating:
+
+- It names **active ingredients** and their **FRAC** (fungicide and bactericide) or **IRAC** (nematicide) **mode-of-action groups** — never brand names, rates, doses or spray intervals.
+- Each fungal, water-mould, bacterial, nematode, algal and clubroot record is assigned a chemical-control profile (`dist/chem.js`): the groups that work (main groups to rotate, multisite partners, groups with limited effect), each group's resistance risk from the FRAC/IRAC lists, how to rotate, common mistakes (e.g. no fungicide cures a vascular wilt; DMI fungicides do not control water moulds) and the non-chemical measures to combine with it. An example season sequence never repeats a group in a row.
+- Every chemical-control section starts with the reminder to check with local authorities which products are registered for the crop in the grower's country, and to follow the label.
+- Viruses, viroids and phytoplasmas have no chemical-control section: no product cures them; their handling guide covers vector control.
 
 ## Evidence policy
 
@@ -84,7 +93,7 @@ A treatment entry should separate:
 4. source and geographic scope;
 5. expert review and local registration status.
 
-Chemical instructions must be checked against the current local crop/product label, including rate, personal protective equipment, pre-harvest interval, re-entry interval and resistance group. This edition does not import overseas product registrations as Malaysian approvals or give unverified pesticide doses. Biological products also require crop- and pathogen-specific evidence.
+Chemical instructions must be checked against the current local crop/product label, including rate, personal protective equipment, pre-harvest interval and re-entry interval. The app gives mode-of-action groups and active ingredients only; it does not import product registrations from any country or give pesticide doses. Biological products also require crop- and pathogen-specific evidence.
 
 
 ## Development and publication

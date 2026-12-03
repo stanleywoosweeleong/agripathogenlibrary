@@ -209,6 +209,16 @@ def main():
         for sec in o['sections']:
             for src in sec['sources']:
                 items.append((f"{o['id']} on {'+'.join(sec['crops'])}", src['url'], src['quote']))
+    chem = (DIST / 'chem.js').read_text(encoding='utf8')   # chemical-control groups and profiles
+    for g in block(chem, 'CHEM_GROUPS'):
+        for src in g['sources']:
+            items.append((f"chem {g['system']} {g['code']}", src['url'], src['quote']))
+    for pr in block(chem, 'CHEM_PROFILES'):
+        for part in pr['groups'] + pr['doesNotWork']:
+            for src in part['sources']:
+                items.append((f"chem {pr['id']}", src['url'], src['quote']))
+        for src in pr.get('rotationSources', []):
+            items.append((f"chem {pr['id']} rotation", src['url'], src['quote']))
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(audit, items))
     retry_unreachable(items, results)
