@@ -21,6 +21,16 @@ SRC = DIST / 'malaysia.js'
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
 
 
+def read(name):
+    """A dist data file with its verbatim quotes put back (they ship separately in audit/quotes, see scripts/quotes.cjs)."""
+    text = (DIST / name).read_text(encoding='utf8')
+    store = DIST.parent / 'audit' / 'quotes' / name.replace('.js', '.json')
+    if store.exists():
+        quotes = json.loads(store.read_text(encoding='utf8'))
+        text = re.sub(r'"q": (\d+)', lambda m: '"quote": ' + json.dumps(quotes[int(m.group(1))], ensure_ascii=False), text)
+    return text
+
+
 def block(js, name):
     body = js.split(f'const {name}=[\n', 1)[1].split('\n];', 1)[0] if f'const {name}=[\n' in js else ''
     return [json.loads(line.rstrip(',')) for line in body.splitlines() if line.strip()]
@@ -173,20 +183,20 @@ def retry_unreachable(items, results, check=None, pause=2):
 
 
 def main():
-    js = SRC.read_text(encoding='utf8')
+    js = read('malaysia.js')
     items = []
     for r in block(js, 'MY_RECORDS'):
         items.append((f"{r['id']} source", r['source']['url'], r['source']['quote']))
         if r.get('malaysia'):
             items.append((f"{r['id']} malaysia", r['malaysia']['url'], r['malaysia']['quote']))
-    pb = (DIST / 'sickness.js').read_text(encoding='utf8').split('const PLAYBOOKS={\n', 1)[1].split('\n};', 1)[0]
+    pb = read('sickness.js').split('const PLAYBOOKS={\n', 1)[1].split('\n};', 1)[0]
     for line in pb.splitlines():
         g, _, body = line.strip().rstrip(',').partition(':')
         for k, bullets in json.loads(body).items():
             for i, b in enumerate(bullets):
                 for src in b['sources']:
                     items.append((f"pb {json.loads(g)}.{k}.{i}", src['url'], src['quote']))
-    ej = (DIST / 'enrich.js').read_text(encoding='utf8')
+    ej = read('enrich.js')
     for e in block(ej, 'ENRICH'):
         for src in e.get('sources', []):
             items.append((f"{e['id']} recognise", src['url'], src['quote']))
@@ -210,11 +220,11 @@ def main():
                     items.append((f"pb {json.loads(g)}.{k}.{i}", src['url'], src['quote']))
     for h in block(js, 'MY_HOSTS'):
         items.append((f"{h['record']} + {h['crop']}", h['url'], h['quote']))
-    for o in block((DIST / 'oncrop.js').read_text(encoding='utf8'), 'ONCROP'):   # per-crop disease sections
+    for o in block(read('oncrop.js'), 'ONCROP'):   # per-crop disease sections
         for sec in o['sections']:
             for src in sec['sources']:
                 items.append((f"{o['id']} on {'+'.join(sec['crops'])}", src['url'], src['quote']))
-    chem = (DIST / 'chem.js').read_text(encoding='utf8')   # chemical-control groups and profiles
+    chem = read('chem.js')   # chemical-control groups and profiles
     for g in block(chem, 'CHEM_GROUPS'):
         for src in g['sources']:
             items.append((f"chem {g['system']} {g['code']}", src['url'], src['quote']))

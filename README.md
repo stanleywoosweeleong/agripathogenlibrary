@@ -109,6 +109,11 @@ node scripts/sync-pages.cjs
 node tests/check.cjs
 ```
 
+Before mirroring, the sync script does two things that keep the first visit fast:
+
+- It moves the verbatim source quotes out of the shipped data files into `audit/quotes/<file>.json`, leaving a `"q": <n>` reference. The app never shows the quotes, so visitors no longer download them; the tests and `scripts/audit-citations.py` put them back (`scripts/quotes.cjs`). A data file freshly written with inline quotes is stripped again on the next sync.
+- It pre-renders the home screen in all three languages into `dist/index.html` (`scripts/prerender.cjs`). The page shows it, with the saved theme and text size, as soon as `index.html` arrives, while the library downloads; on a first visit the language picker appears at once. Taps on page buttons made meanwhile are remembered. A test fails if the pre-rendered screen is out of date.
+
 The sync script mirrors the maintained app to the repository root, where GitHub Pages serves `main`. `.nojekyll` disables Jekyll processing. Commit both source and mirrored files. The tests enforce their equality. There is no cache version to bump: just push. GitHub Pages publishes in a minute or two; installed apps check every file with the server when they open or come back on screen and show "A new version is ready · Refresh". The service worker keeps one fixed cache (`fieldwise-shell`) and only ever deletes caches whose names start with `fieldwise-`, so other apps on the same github.io domain are untouched.
 
 The original private Sites identity is retained in `.openai/hosting.json`; GitHub Pages is the user-requested public deployment. Publishing to GitHub does not automatically update that separate private Site.
@@ -144,6 +149,7 @@ On the very first launch (no saved language) a full-screen picker asks for 中�
 - `python3 scripts/audit-citations.py [--strict]` — re-fetches every cited page and checks its quote (DOIs through Crossref: the DOI must exist and the quote must be in its title or abstract). It fails on a missing quote or an unknown DOI; `--strict`, for releases, also fails on any citation not verified automatically or recorded as hand-checked (`MANUAL`), including pages still unreachable after a retry.
 
 - `node tests/check.cjs` — coverage audit decisions (see above), data integrity, translations, search (including punctuation such as `root-knot`, `(TR4)`, `f. sp.`), citations (every cited URL appears on the Sources page), record types, routes.
+- `node tests/boot-test.cjs` — browser test (Playwright + Chromium) that the pre-rendered home screen, language picker, theme and remembered taps work before the data scripts arrive.
 - `node tests/update-test.cjs dist` and `node tests/release-test.cjs dist [old-build-dir ...]` — browser tests (Playwright + Chromium) for the update flow: staged releases, a file failing mid-update, pages pinned to the release they loaded from, an incomplete first install, and upgrades from older builds.
 - `python3 tests/citation-retry-test.py` — offline check that a retried citation is verified with its own quote.
 - `node tests/ui-test.cjs dist` — browser checks for record navigation ("same sickness" links, malformed or unknown record links) and the list filter's punctuation handling.
