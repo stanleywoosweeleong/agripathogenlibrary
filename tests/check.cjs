@@ -152,6 +152,8 @@ assert.equal(check("(d=>partMatches(d,'stem')&&partMatches(d,'root')&&d.symptoms
  const shown=(check("JSON.stringify([CHEM_GROUPS.map(({notIncluded,sources,...g})=>g),CHEM_PROFILES.map(p=>({...p,groups:p.groups.map(({sources,...g})=>g),doesNotWork:p.doesNotWork.map(x=>x.text),rotationSources:null})),DB.map(d=>[d.name,d.sign,d.prevent,d.action,d.spread,d.recognise,d.tellApart,d.onCrop&&d.onCrop.sections.map(s=>[s.name,s.signs])]),JSON.parse(JSON.stringify([PLAYBOOKS,METHODS,LOOKALIKES],(k,v)=>k==='sources'||k==='quote'||k==='url'?undefined:v))])")).toLowerCase();
  const named=ex.filter(a=>new RegExp('(^|[^a-z0-9-])'+a.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9-])').test(shown)||(ZH[a]&&shown.includes(ZH[a])));
  assert.deepEqual(named,[],'excluded active ingredients named in the app')}
+// Branch diebacks of trees managed by pruning are never filed with wilts whose advice is to remove the tree.
+assert.equal(check("['durian-fusarium-dieback','cocoa-vascular-streak-dieback'].every(id=>CHEM_ASSIGN[id]==='woody-dieback')&&!JSON.stringify(CHEM_PROFILES.find(p=>p.id==='woody-dieback')).match(/remove and destroy infected trees/i)"),true);
 // Coverage audit: every reference host–pathogen pair is covered, or has a reviewed decision (pending or excluded).
 {const {audit}=require('../scripts/coverage-audit.cjs');const a=audit();const open=a.rows.filter(r=>r.field&&r.state!=='covered'&&!r.decision);
  assert.deepEqual(open.map(r=>r.keyFull),[],'reference pairs with no decision: run node scripts/coverage-audit.cjs --init, then review');
