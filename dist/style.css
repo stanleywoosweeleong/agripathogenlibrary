@@ -334,3 +334,7 @@ html:has(dialog[open]),html:has(body.picking){overflow:hidden;padding-right:var(
 .chem-groups li:first-child{border-top:0}
 .moa{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:#e8eef8;color:#2f4a73;white-space:nowrap}
 :root[data-mode=dark] .moa{background:#253247;color:#cfdcf2}
+.chem-left{list-style:none;padding:0;opacity:.85}
+.chem-left li{padding:4px 0}
+.chem-left .moa{background:#eee;color:#555;text-decoration:line-through}
+:root[data-mode=dark] .chem-left .moa{background:#2a2f2d;color:#aab}
