@@ -22,13 +22,17 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 
 
 def read(name):
-    """A dist data file with its verbatim quotes put back (they ship separately in audit/quotes, see scripts/quotes.cjs)."""
+    """A dist data file in full form: sources spelled out, verbatim quotes back inline (see scripts/quotes.cjs)."""
     text = (DIST / name).read_text(encoding='utf8')
     store = DIST.parent / 'audit' / 'quotes' / name.replace('.js', '.json')
-    if store.exists():
-        quotes = json.loads(store.read_text(encoding='utf8'))
-        text = re.sub(r'"q": (\d+)', lambda m: '"quote": ' + json.dumps(quotes[int(m.group(1))], ensure_ascii=False), text)
-    return text
+    quotes = json.loads(store.read_text(encoding='utf8')) if store.exists() else []
+    data = (DIST / 'data.js').read_text(encoding='utf8')
+    m = re.search(r'const SRC_TABLE=(\[.*\]);', data)
+    table = json.loads(m.group(1)) if m else []
+    q = lambda n: json.dumps(quotes[int(n)], ensure_ascii=False)
+    text = re.sub(r'\.\.\.S\((\d+),(\d+)\)', lambda m: '"label": %s, "url": %s, "quote": %s' % (
+        json.dumps(table[int(m.group(1))][0], ensure_ascii=False), json.dumps(table[int(m.group(1))][1], ensure_ascii=False), q(m.group(2))), text)
+    return re.sub(r'"q": (\d+)', lambda m: '"quote": ' + q(m.group(1)), text)
 
 
 def block(js, name):
