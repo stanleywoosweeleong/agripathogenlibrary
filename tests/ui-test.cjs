@@ -58,6 +58,12 @@ let bad=0;const ok=(n,v)=>{console.log(v?'PASS':'FAIL',n);if(!v)bad++};const set
   ok('record dialog is named by its title',await p3.evaluate(()=>{const d=document.querySelector('#detail');const h=document.getElementById(d.getAttribute('aria-labelledby'));return !!h&&h.textContent===d.querySelector('h1').textContent}));
   await p3.click('#share');await settle(200);
   ok('copy confirmation visible above the open record',await p3.evaluate(()=>{const t=document.querySelector('#toast');const r=t.getBoundingClientRect();const el=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return getComputedStyle(t).display!=='none'&&(el===t||t.contains(el))}));
+  // The toast survives opening another record (its content is replaced), and still works for an invalid link.
+  const toastShown=()=>p3.evaluate(()=>{const t=document.querySelector('#toast');if(!t)return false;const r=t.getBoundingClientRect();const el=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return getComputedStyle(t).display!=='none'&&(el===t||t.contains(el))});
+  await p3.evaluate(()=>{location.hash='pathogen/tswv'});await settle(400);await p3.click('#share');await settle(200);
+  ok('copy confirmation still visible after opening another record',await toastShown());
+  const before=errs.length;await p3.evaluate(()=>{location.hash='pathogen/%E0%A4%A'});await settle(500);
+  ok('…and an invalid link afterwards shows its note and resets the address',await toastShown()&&/does not match/.test(await p3.$eval('#toast',e=>e.textContent))&&await p3.evaluate(()=>location.hash)==='#library'&&errs.length===before);
   // Printing in dark mode uses dark text on white.
   await p3.evaluate(()=>{document.documentElement.dataset.mode='dark'});await p3.emulateMedia({media:'print'});
   ok('dark mode prints dark text on white',await p3.evaluate(()=>['#detail','#detail h1','#detail .sci'].every(sel=>{const cs=getComputedStyle(document.querySelector(sel));const lum=c=>{const [r,g,b]=c.match(/\d+/g).map(Number);return (r+g+b)/3};return lum(cs.color)<110})&&getComputedStyle(document.querySelector('#detail')).backgroundColor==='rgb(255, 255, 255)'));

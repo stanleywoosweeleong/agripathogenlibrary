@@ -132,6 +132,7 @@ On the very first launch (no saved language) a full-screen picker asks for 中�
 
 - `node tests/check.cjs` — coverage audit decisions (see above), data integrity, translations, search (including punctuation such as `root-knot`, `(TR4)`, `f. sp.`), citations (every cited URL appears on the Sources page), record types, routes.
 - `node tests/update-test.cjs dist` and `node tests/release-test.cjs dist [old-build-dir ...]` — browser tests (Playwright + Chromium) for the update flow: staged releases, a file failing mid-update, pages pinned to the release they loaded from, an incomplete first install, and upgrades from older builds.
+- `python3 tests/citation-retry-test.py` — offline check that a retried citation is verified with its own quote.
 - `node tests/ui-test.cjs dist` — browser checks for record navigation ("same sickness" links, malformed or unknown record links) and the list filter's punctuation handling.
 
 Each pathogen has its own address, e.g. `#pathogen/fusarium` (old ids such as `#pathogen/tr4` resolve to the merged entry), and look-alikes use `#look/<id>`.

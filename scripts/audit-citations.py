@@ -154,6 +154,19 @@ def audit(item):
         return f'UNREACHABLE ({type(e).__name__})', label, url
 
 
+def retry_unreachable(items, results, check=None, pause=2):
+    """Some servers (e.g. the Sarawak agriculture site) drop connections under parallel load: retry those one at a
+    time. results[n] belongs to items[n] (pool.map keeps order); several items can share a label and URL with
+    different quotes, so the retry must use the same item, never one looked up by label and URL."""
+    import time
+    check = check or audit
+    for n, r in enumerate(results):
+        if r[0].startswith('UNREACHABLE'):
+            time.sleep(pause)
+            results[n] = check(items[n])
+    return results
+
+
 def main():
     js = SRC.read_text(encoding='utf8')
     items = []
@@ -198,12 +211,7 @@ def main():
                 items.append((f"{o['id']} on {'+'.join(sec['crops'])}", src['url'], src['quote']))
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(audit, items))
-    # Some servers (e.g. the Sarawak agriculture site) drop connections under parallel load: retry those one at a time.
-    import time
-    for n, r in enumerate(results):
-        if r[0].startswith('UNREACHABLE'):
-            time.sleep(2)
-            results[n] = audit(next(i for i in items if i[0] == r[1] and i[1] == r[2]))
+    retry_unreachable(items, results)
     for status, label, url in sorted(results):
         if status != 'OK':
             print(f'{status:24} {label:40} {url}')
