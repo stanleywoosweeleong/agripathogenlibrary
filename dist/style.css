@@ -352,3 +352,16 @@ html.booting #main::before{content:attr(data-loading);display:block;margin:0 0 1
 #footer .textbtn{display:inline;padding:0 0 0 6px;font-size:13px}
 :root[data-mode=dark] .share-app,:root[data-mode=dark] .share-btn:not(.wa){background:var(--mint);color:var(--ink);border-color:var(--line)}
 .home-share{margin:18px 0 0}.home-share .textbtn{font-size:15px}
+/* Findable pages (scripts/pages.cjs): a record as a plain document */
+.static-page{background:var(--bg)}
+.sp-top{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:12px 20px;background:var(--forest);color:#fff}
+.sp-brand{color:#fff;font-weight:750;font-size:20px;text-decoration:none;display:flex;gap:9px;align-items:center}.sp-brand img{border-radius:7px}
+.sp-langs{display:flex;gap:14px;font-size:14px;flex-wrap:wrap}.sp-langs a{color:#d1e2d8}.sp-langs span{color:#fff;font-weight:650}
+.sp-main{max-width:860px;margin:0 auto;padding:22px 20px 36px}
+.sp-open{margin:0 0 16px}.sp-open .share-btn{display:inline-flex}
+.sp-record h1{margin-top:8px}.sp-record .dialog-top{display:flex}
+.sp-section{margin:34px 0 8px;padding-top:16px;border-top:2px solid var(--line);font-size:22px}
+.sp-chip{display:inline-block;padding:3px 10px;margin:2px 2px 2px 0;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px}
+.sp-list{columns:2 260px;column-gap:28px;padding-left:18px}.sp-list li{margin:5px 0;break-inside:avoid}.sp-list i{color:var(--muted);font-size:14px}
+.sp-foot{max-width:860px;margin:0 auto;padding:18px 20px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+:root[data-mode=dark] .sp-chip{background:var(--mint)}

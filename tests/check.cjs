@@ -200,3 +200,11 @@ check("lang='en';route='settings';shell()");assert.equal((element('#main').inner
  {const run=src=>{const c={console};vm.createContext(c);for(const f of ['data.js','tropical.js','malaysia.js','sickness.js','pathogens.js','enrich.js','oncrop.js','chem.js'])vm.runInContext(src(f),c);return JSON.stringify(vm.runInContext('[MY_RECORDS,MY_HOSTS,ENRICH,ONCROP,CHEM_PROFILES,PLAYBOOKS]',c),(k,v)=>k==='q'||k==='quote'?undefined:v)};
   assert.equal(run(f=>fs.readFileSync('dist/'+f,'utf8')),run(f=>Q.unpack(f)),'packed and full data differ')}
  const html=fs.readFileSync('dist/index.html','utf8');assert.ok(html.includes(require('../scripts/prerender.cjs').block()),'pre-rendered home screen is stale: run node scripts/sync-pages.cjs');}
+// Findable pages: current, one per record and language, no outside links in the page body, all in the sitemap.
+{const P=require('../scripts/pages.cjs');const files=P.build();const ids=check('DB.map(d=>d.id)');
+ for(const l of ['en','zh','ms'])for(const id of ids)assert.ok(files.has(`d/${l}/${id}/index.html`),`no ${l} page for ${id}`);
+ for(const [rel,content] of files){assert.ok(fs.existsSync(rel)&&fs.readFileSync(rel,'utf8')===content,`findable page out of date: ${rel} (run node scripts/sync-pages.cjs)`);
+  if(rel.endsWith('.html')){const body=content.split('<body')[1];assert.ok(!/href="https?:/.test(body),`outside link in ${rel}`);assert.ok(!/<button/.test(body),`button in ${rel}`)}}
+ const onDisk=[];const walk=d=>{for(const n of fs.readdirSync(d)){const p=d+'/'+n;fs.statSync(p).isDirectory()?walk(p):onDisk.push(p)}};walk('d');
+ assert.deepEqual(onDisk.filter(p=>!files.has(p)),[],'stale findable pages');
+ const sm=files.get('sitemap.xml');assert.equal((sm.match(/<loc>/g)||[]).length,ids.length*3+4);}

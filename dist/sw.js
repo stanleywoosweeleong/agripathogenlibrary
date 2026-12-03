@@ -142,6 +142,14 @@ self.addEventListener('fetch', e => {
   let url;
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
+  // Findable record pages (d/<lang>/<id>/, scripts/pages.cjs): someone who already has the app gets the same record in
+  // the app, which works offline. The A-Z lists and visitors without the app get the page itself from the network.
+  if (req.mode === 'navigate') {
+    const rel = url.pathname.slice(new URL(self.registration.scope).pathname.length);
+    const m = rel.match(/^d\/(?:en|zh|ms)\/([^/]+)\/(?:index\.html)?$/);
+    if (m) { e.respondWith((async () => (await getCurrent()) ? Response.redirect(new URL('./#pathogen/' + m[1], self.registration.scope).href, 302) : fetch(req))()); return; }
+    if (/^d\//.test(rel)) return;
+  }
   e.respondWith((async () => {
     let name;
     if (req.mode === 'navigate') { name = await getCurrent(); e.waitUntil(bind(e.resultingClientId, name)); }
