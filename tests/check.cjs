@@ -190,3 +190,5 @@ console.log('PASS: FRAC/IRAC group coverage, chemical control (EU/China screen),
  assert.ok(/soil fumigation/.test(html('bacterial-wilt')));
  assert.ok(!/Durian Fusarium isolates were highly resistant/.test(html('cocoa-vascular-streak-dieback'))&&/Durian Fusarium isolates were highly resistant/.test(html('durian-fusarium-dieback'))&&/vascular-streak dieback, and soil drenches/.test(html('cocoa-vascular-streak-dieback')));
  assert.ok(check("CHEM_PROFILES.every(p=>(p.doesNotWork||[]).every(x=>!x.only||x.only.every(r=>DB.some(d=>d.id===r))))"));}
+// Every record with a chemical block shows at least one sourced common mistake of its own or a general one.
+assert.deepEqual([...check("DB.filter(d=>d.chem).filter(d=>!(CHEM_PROFILES.find(p=>p.id===d.chem).doesNotWork||[]).some(x=>!x.only||x.only.includes(d.id))).map(d=>d.id)")],[]);
