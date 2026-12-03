@@ -13,7 +13,7 @@ const LEGACY = 'fieldwise-shell';       // the single cache used before staged r
 const POINTER = './__current-release';
 const INDEX = './index.html';
 const SHELL = [INDEX, './style.css', './data.js', './tropical.js', './malaysia.js', './sickness.js', './pathogens.js',
-  './enrich.js', './oncrop.js', './chem.js', './app.js', './manifest.webmanifest', './icon-v2.svg', './icon-192-v2.png', './icon-512-v2.png',
+  './enrich.js', './oncrop.js', './chem.js', './app.js', './manifest.webmanifest', './icon-v2.svg', './qr-app.svg', './icon-192-v2.png', './icon-512-v2.png',
   './icon-maskable-512-v2.png', './apple-touch-icon-v2.png'];
 
 let current = null;   // name of the current release cache (memoised)

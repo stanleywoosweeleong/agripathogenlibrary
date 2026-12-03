@@ -341,3 +341,14 @@ html:has(dialog[open]),html:has(body.picking){overflow:hidden;padding-right:var(
 
 /* Pre-rendered home screen shown while the library downloads (scripts/prerender.cjs) */
 html.booting #main::before{content:attr(data-loading);display:block;margin:0 0 12px;padding:8px 12px;border-radius:10px;background:var(--mint);color:var(--muted);font-size:.9em}
+/* Share this app (Settings) */
+.share-app{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 24px}
+.share-app img{width:176px;height:176px;background:#fff;padding:6px;border-radius:10px;border:1px solid var(--line);flex:none}
+.share-app>div{flex:1;min-width:220px}.share-app .opt-note{margin-top:0}
+.share-url{font-size:14px;overflow-wrap:anywhere;color:var(--green);margin:6px 0 12px;user-select:all;-webkit-user-select:all}
+.share-actions{display:flex;flex-wrap:wrap;gap:8px}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;text-decoration:none}
+.share-btn.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}.share-btn.wa:hover{background:#17643e;color:#fff}
+#footer .textbtn{display:inline;padding:0 0 0 6px;font-size:13px}
+:root[data-mode=dark] .share-app,:root[data-mode=dark] .share-btn:not(.wa){background:var(--mint);color:var(--ink);border-color:var(--line)}
+.home-share{margin:18px 0 0}.home-share .textbtn{font-size:15px}

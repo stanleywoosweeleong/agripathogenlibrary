@@ -83,7 +83,7 @@ check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes(
 for(const language of ['en','zh','ms']){check(`lang='${language}';openDetail('p-palmivora')`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#detail').innerHTML));check(`route='methods';shell()`);assert.ok(!/SISMARP|Before choosing a product|选择产品前|Sebelum memilih produk/.test(element('#main').innerHTML))}
 check("lang='en';route='library'");
 // Sources are credited by name; the app never links growers out to other websites.
-for(const language of ['en','zh','ms']){check(`lang='${language}'`);for(const r of ['library','methods','sources','settings']){check(`route='${r}';q=sickness=part='';shell()`);assert.ok(!/href="https?:/.test(element('#main').innerHTML),`external link on ${r}`)}
+for(const language of ['en','zh','ms']){check(`lang='${language}'`);for(const r of ['library','methods','sources','settings']){check(`route='${r}';q=sickness=part='';shell()`);assert.ok(!/href="https?:/.test(element('#main').innerHTML.replace(/href="https:\/\/wa\.me\/\?text=[^"]*"/,'')),`external link on ${r}`)}
  for(const id of ['p-palmivora','fusarium','bacterial-wilt','papaya-dieback','pythium']){check(`openDetail('${id}')`);assert.ok(!/href="https?:/.test(element('#detail').innerHTML),`external link in ${id}`)}}
 check("lang='en';route='sources';shell()");assert.ok(element('#main').innerHTML.includes('Citations')&&element('#main').innerHTML.includes('cite-url'));
 assert.ok(check("allCitations().length")>150);assert.equal(check("allCitations().filter(c=>/extension reference/i.test(c.label)).length"),0,'every credit must name its publisher');check("openDetail('fusarium')");assert.ok(element('#detail').innerHTML.includes('UC IPM'));check("route='library'");
@@ -192,6 +192,8 @@ console.log('PASS: FRAC/IRAC group coverage, chemical control (EU/China screen),
  assert.ok(check("CHEM_PROFILES.every(p=>(p.doesNotWork||[]).every(x=>!x.only||x.only.every(r=>DB.some(d=>d.id===r))))"));}
 // Every record with a chemical block shows at least one sourced common mistake of its own or a general one.
 assert.deepEqual([...check("DB.filter(d=>d.chem).filter(d=>!(CHEM_PROFILES.find(p=>p.id===d.chem).doesNotWork||[]).some(x=>!x.only||x.only.includes(d.id))).map(d=>d.id)")],[]);
+// The one outside link allowed: the owner-requested "Share on WhatsApp" button in Settings (wa.me share, no source link).
+check("lang='en';route='settings';shell()");assert.equal((element('#main').innerHTML.match(/href="https?:/g)||[]).length,1);assert.ok(/href="https:\/\/wa\.me\/\?text=[^"]*agripathogenlibrary/.test(element('#main').innerHTML));assert.ok(fs.readFileSync('dist/sw.js','utf8').includes("'./qr-app.svg'"));
 // Shipped files carry no verbatim quotes; every reference resolves to audit/quotes, and the pre-rendered home screen is current.
 {const Q=require('../scripts/quotes.cjs');for(const f of Q.FILES){const raw=fs.readFileSync('dist/'+f,'utf8');assert.ok(!/"quote": "|"label": "[^"]*", "url"/.test(raw),f+' ships quotes or unpacked sources');const back=Q.unpack(f);assert.ok(!/\.\.\.S\(|"q": \d/.test(back),f+' has unresolved references');assert.equal((back.match(/"quote": "/g)||[]).length,(raw.match(/\.\.\.S\(/g)||[]).length)}
  // The packed files, run as shipped, give the app the same sources (label and link) as the full form.
