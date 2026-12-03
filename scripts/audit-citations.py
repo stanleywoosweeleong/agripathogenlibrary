@@ -119,6 +119,11 @@ MANUAL = {
     'lookalike-blossom-end-rot look-alike': 'Iowa State page: a link splits the word "disorder"',
     'banana-burrowing-nematode + blackpepper': 'UNIMAS BJRST PDF: a column break interrupts the sentence',
     'multiple-charcoal-rot source': 'Pacific Pests bean charcoal rot sheet: both quoted parts present, one is under three words',
+    'chem FRAC 13 | https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf': 'FRAC Code List 2026: table cells read across rows; quote confirmed with pdftotext -layout/-raw',
+    'chem FRAC 50 | https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf': 'FRAC Code List 2026: table cells read across rows; quote confirmed with pdftotext -layout/-raw',
+    'chem algal rotation | https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf': 'FRAC Code List 2026: table cells read across rows; quote confirmed with pdftotext -layout/-raw',
+    'chem oomycete-soil | https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf': 'FRAC Code List 2026: table cells read across rows; quote confirmed with pdftotext -layout/-raw',
+    'chem soilborne-fungal | https://www.frac.info/media/s1zfrjqa/frac-code-list-2026.pdf': 'FRAC Code List 2026: table cells read across rows; quote confirmed with pdftotext -layout/-raw',
     'papaya-dieback recognise': 'Mol Plant Pathol / PMC3039941: a reference number sits inside the sentence ("Maktar et al. [4]")',
     'shallot-onion-yellow-dwarf recognise': 'WSU onion virus card PDF: "straw-colored" loses its hyphen at a line break',
     'banana-bract-mosaic source': 'Confirmed by reading the article when added (allow list); full text not open to scripts',
@@ -144,7 +149,7 @@ def doi_check(url, quote):
 
 def audit(item):
     label, url, quote = item
-    if label in MANUAL:
+    if label in MANUAL or f'{label} | {url}' in MANUAL:   # a "label | url" key exempts only that source
         return 'MANUAL', label, url
     try:
         if 'doi.org/' in url:   # publisher pages block scripts: verify the DOI and the quote against Crossref
