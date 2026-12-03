@@ -112,11 +112,15 @@ const secCache=new Map();const secText=d=>{if(!secCache.has(d.id))secCache.set(d
 const nameCache=new Map();const nameText=d=>{if(!nameCache.has(d.id))nameCache.set(d.id,' '+words([d.name.en,d.name.zh,d.name.ms,d.sci||'',...(d.localNames||[]).map(n=>n.name),...(d.aliases||[]),...(d.formerName?[d.formerName.en,d.formerName.zh,d.formerName.ms]:[]),...(d.includes||[]).flatMap(m=>[m.name.en,m.name.zh,m.name.ms,m.sci])].join(' | '))+' ');return nameCache.get(d.id)};
 let sickness='';
 // Chemical control: groups (FRAC/IRAC), an example rotation, mistakes and non-chemical partners, for the record's profile.
-const riskKey=r=>({high:'riskHigh',medium:'riskMedium','medium-high':'riskHigh','low-medium':'riskLow',low:'riskLow'}[r]||'riskNA');
-function rotationExample(groups){const core=groups.filter(g=>g.role==='core'),partner=groups.filter(g=>g.role==='partner');
- const lbl=g=>`${g.system} ${g.code}`;if(!core.length&&!partner.length)return [];
+const riskKey=r=>({high:'riskHigh',medium:'riskMedium','medium-high':'riskHigh','low-medium':'riskMedium',low:'riskLow'}[r]||'riskNA');
+// Partners that are not applied as a spray alongside another product (soil fumigants) never appear in the example.
+const NO_MIX=new Set(['IRAC N-UNX']);
+function rotationExample(groups){const lbl=g=>`${g.system} ${g.code}`;const core=groups.filter(g=>g.role==='core'),partner=groups.filter(g=>g.role==='partner'&&!NO_MIX.has(lbl(g)));
+ if(!core.length&&!partner.length)return [];
  if(!core.length)return partner.slice(0,4).map(lbl).map(x=>[x]);
- const n=Math.min(4,Math.max(2,core.length));return Array.from({length:n},(_,i)=>[lbl(core[i%core.length]),...(partner[0]?[lbl(partner[0])]:[])])}
+ // One core group: alternate it with a partner rather than repeating it back to back.
+ if(core.length===1)return partner.length?[[lbl(core[0]),lbl(partner[0])],[lbl(partner[0])]]:[];
+ const n=Math.min(4,core.length);return Array.from({length:n},(_,i)=>[lbl(core[i]),...(partner[0]?[lbl(partner[0])]:[])])}
 function chemBlock(d){const p=CHEM_PROFILES.find(x=>x.id===d.chem);if(!p)return '';
  const cite=srcs=>[...new Map((srcs||[]).map(s=>[s.url,s])).values()].map(s=>` <span class="cite">[${esc(s.label.split(' · ')[0])}]</span>`).join('');
  const rows=p.groups.map(g=>{const ref=chemGroup(g.system,g.code)||{};return `<li><span class="moa">${esc(g.system)} ${esc(g.code)}</span> <strong>${esc(ref.name?t(ref.name):ref.chemicalGroup||'')}</strong> <span class="small muted">· ${t({core:'roleCore',partner:'rolePartner',limited:'roleLimited'}[g.role]||'roleCore')}${ref.risk?` · ${t('riskLbl')}: ${t(riskKey(ref.risk))}`:''}</span>${ref.examples?.length?`<br><span class="small">${t('chemExamples')} ${ref.examples.map(esc).join(', ')}</span>`:''}${ref.notIncluded?.length?`<br><span class="small muted">${t('chemNotIncluded')}: ${ref.notIncluded.map(esc).join(', ')}</span>`:''}${g.use?`<br>${esc(t(g.use))}${cite(g.sources)}`:''}</li>`}).join('');

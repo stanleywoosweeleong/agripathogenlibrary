@@ -173,3 +173,12 @@ assert.equal(check("['durian-fusarium-dieback','cocoa-vascular-streak-dieback'].
  assert.deepEqual(a.missingCrops,[],'crops with no reference list');
  for(const [k,d] of Object.entries(a.decisions)){assert.ok(['pending','excluded'].includes(d.status),k);if(d.status==='excluded')assert.ok(d.reason&&d.reason.length>8,'excluded without a reason: '+k)}}
 console.log('PASS: FRAC/IRAC group coverage, chemical control (EU/China screen), per-crop disease sections, coverage audit, catalogue integrity, all three language dictionaries, search and filters, five page renders, library-first lookup by name and sickness type, one entry per pathogen with sourced crop lists, plant-part filter, typo-tolerant search, translated management fields, deployment mirror parity, detail states, HTML escaping, backup record validation, PWA icon assets. Browser/offline behavior requires browser QA.');
+// Rotation example: never the same group twice in a row, and never a soil fumigant as a tank partner.
+{const ex=g=>JSON.parse(check(`JSON.stringify(rotationExample(${JSON.stringify(g)}))`));
+ const one=ex([{system:'FRAC',code:'3',role:'core'},{system:'FRAC',code:'M01',role:'partner'}]);
+ assert.deepEqual(one,[['FRAC 3','FRAC M01'],['FRAC M01']]);
+ assert.deepEqual(ex([{system:'FRAC',code:'3',role:'core'}]),[]);
+ const nem=ex(check("JSON.stringify(CHEM_PROFILES.find(p=>p.id==='nematode').groups)")?JSON.parse(check("JSON.stringify(CHEM_PROFILES.find(p=>p.id==='nematode').groups)")):[]);
+ assert.ok(nem.length>1&&nem.every(s=>!s.includes('IRAC N-UNX')),'nematode example has no fumigant partner');
+ for(const p of check("CHEM_PROFILES.map(p=>p.id)")){const s=JSON.parse(check(`JSON.stringify(rotationExample(CHEM_PROFILES.find(p=>p.id==='${p}').groups))`));for(let i=1;i<s.length;i++)assert.notEqual(s[i][0],s[i-1][0],p+': same group twice in a row')}
+ assert.equal(check("riskKey('low-medium')"),'riskMedium');}
