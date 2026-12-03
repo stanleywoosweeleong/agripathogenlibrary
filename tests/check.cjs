@@ -182,3 +182,11 @@ console.log('PASS: FRAC/IRAC group coverage, chemical control (EU/China screen),
  assert.ok(nem.length>1&&nem.every(s=>!s.includes('IRAC N-UNX')),'nematode example has no fumigant partner');
  for(const p of check("CHEM_PROFILES.map(p=>p.id)")){const s=JSON.parse(check(`JSON.stringify(rotationExample(CHEM_PROFILES.find(p=>p.id==='${p}').groups))`));for(let i=1;i<s.length;i++)assert.notEqual(s[i][0],s[i-1][0],p+': same group twice in a row')}
  assert.equal(check("riskKey('low-medium')"),'riskMedium');}
+// Common mistakes about one disease appear only on that disease's record.
+{const html=id=>check(`chemBlock(DB.find(d=>d.id==='${id}'))`);check("lang='en'");
+ const blood=html('banana-blood-disease');assert.ok(blood.length>0&&!/rice bacterial leaf blight|Ralstonia\)|soil fumigation/.test(blood),'banana blood disease shows no other crops\' mistakes');
+ assert.ok(/Copper cannot reach bacteria inside vessels/.test(blood),'general mistakes still shown');
+ assert.ok(/rice bacterial leaf blight/.test(html('rice-blight'))&&!/Ralstonia\)/.test(html('rice-blight')));
+ assert.ok(/soil fumigation/.test(html('bacterial-wilt')));
+ assert.ok(!/Durian Fusarium isolates were highly resistant/.test(html('cocoa-vascular-streak-dieback'))&&/Durian Fusarium isolates were highly resistant/.test(html('durian-fusarium-dieback'))&&/vascular-streak dieback, and soil drenches/.test(html('cocoa-vascular-streak-dieback')));
+ assert.ok(check("CHEM_PROFILES.every(p=>(p.doesNotWork||[]).every(x=>!x.only||x.only.every(r=>DB.some(d=>d.id===r))))"));}
