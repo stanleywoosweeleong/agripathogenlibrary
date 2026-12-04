@@ -4,9 +4,10 @@ var th=get('fw-theme'),sc={standard:1,large:1.15,xlarge:1.3}[get('fw-scale')]||1
 h.setAttribute('data-mode',dark?'dark':'light');h.style.setProperty('--text-scale',sc);var m=d.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#0b1f19':'#143f35');
 h.classList.add('booting');
 function fill(l){var p=P[l];if(!p||w.FW_READY)return;h.lang=l==='zh'?'zh-Hans':l;['sidebar','topbar','main','footer'].forEach(function(id,i){var e=d.getElementById(id);if(e)e.innerHTML=p[i]});d.getElementById('main').setAttribute('data-loading',p[4])}
-var l=get('fw-lang'),pick=d.getElementById('langpick');
+var u=(location.search.match(/[?&]lang=(en|zh|ms)/)||[])[1],l=u||get('fw-lang'),pick=d.getElementById('langpick');
 if(P[l])fill(l);else{fill('en');if(pick){pick.hidden=false;d.body.classList.add('picking')}}
 d.addEventListener('click',function(e){if(w.FW_READY)return;var b=e.target.closest&&e.target.closest('button');if(!b)return;
 if(b.dataset.pickLang&&P[b.dataset.pickLang]){try{localStorage.setItem('fw-lang',JSON.stringify(b.dataset.pickLang))}catch(x){}if(pick)pick.hidden=true;d.body.classList.remove('picking');fill(b.dataset.pickLang)}
-else if(b.dataset.route)location.hash=b.dataset.route});
+else if(b.dataset.route)location.hash=b.dataset.route;
+else if(b.hasAttribute('data-share-app')){try{sessionStorage.setItem('fw-share','1')}catch(x){}location.hash='settings'}});
 })();</script><!--/PRERENDER--><script src="./data.js"></script><script src="./tropical.js"></script><script src="./malaysia.js"></script><script src="./sickness.js"></script><script src="./pathogens.js"></script><script src="./enrich.js"></script><script src="./oncrop.js"></script><script src="./chem.js"></script><script src="./app.js"></script></body></html>

@@ -17,6 +17,8 @@ srv.listen(0,async()=>{const U=`http://localhost:${srv.address().port}/app/`;con
   await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(async()=>{const k=await caches.keys();for(const n of k){const c=await caches.open(n);if(await c.match('./app.js'))return true}return false},null,{timeout:20000});
   await p.goto(U+'d/en/p-palmivora/');await p.waitForFunction(()=>window.FW_READY&&document.querySelector('#detail')?.open,null,{timeout:15000}).catch(()=>{});
   ok('with app: record page opens the record in the app',p.url().endsWith('#pathogen/p-palmivora')&&await p.evaluate(()=>document.querySelector('#detail').open&&document.querySelector('#detail-title').textContent.includes('Phytophthora palmivora')));
+  await p.goto(U+'d/zh/p-palmivora/');await p.waitForFunction(()=>window.FW_READY&&document.querySelector('#detail')?.open,null,{timeout:15000}).catch(()=>{});
+  ok('with app: a Chinese page opens the record in Chinese, for this visit only',await p.evaluate(()=>document.documentElement.lang==='zh-Hans'&&!location.search&&JSON.parse(localStorage.getItem('fw-lang'))==='en'));
   await p.goto(U+'d/en/');ok('with app: A-Z list still opens as a page',(await p.locator('.sp-list a').count())>=200);
   await p.click('.sp-list a >> nth=0');await p.waitForFunction(()=>window.FW_READY,null,{timeout:15000}).catch(()=>{});ok('with app: a link on the list opens the record in the app',/#pathogen\//.test(p.url()));
   await ctx.close()}

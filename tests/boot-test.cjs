@@ -18,6 +18,11 @@ srv.listen(0,async()=>{const U=`http://localhost:${srv.address().port}/`;const b
   hold=false;held.forEach(f=>f());await p.waitForFunction(()=>window.FW_READY===true,null,{timeout:15000});
   const after=await p.evaluate(()=>({booting:document.documentElement.classList.contains('booting'),leaf:document.querySelector('#main').innerHTML.includes('data-route="part/leaf/')}));
   ok(lang+': app takes over on the tapped page',!after.booting&&after.leaf);ok(lang+': no page errors',!errs.length);await ctx.close()}
+ // A tap on the pre-rendered "Share this app" button while loading opens the share section once the app is ready.
+ {held=[];hold=true;const ctx=await b.newContext({serviceWorkers:'block'});const p=await ctx.newPage();await p.addInitScript(()=>localStorage.setItem('fw-lang','"en"'));p.goto(U).catch(()=>{});
+  await p.waitForSelector('#main [data-share-app]',{timeout:10000});await p.click('#main [data-share-app]');hold=false;held.forEach(f=>f());
+  await p.waitForFunction(()=>window.FW_READY&&document.querySelector('#share-app'),null,{timeout:15000});await p.waitForTimeout(300);
+  ok('share tap while loading: opens the share section',await p.evaluate(()=>location.hash==='#settings'&&document.querySelector('#share-app').getBoundingClientRect().top<innerHeight));await ctx.close()}
  // First visit: the language picker shows at once; choosing a language fills the home screen in that language.
  held=[];hold=true;const ctx=await b.newContext({serviceWorkers:'block'});const p=await ctx.newPage();p.goto(U).catch(()=>{});
  await p.waitForSelector('#langpick:not([hidden])',{timeout:10000});ok('first visit: language picker shown before scripts',await p.evaluate(()=>!window.FW_READY));

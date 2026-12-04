@@ -146,8 +146,9 @@ self.addEventListener('fetch', e => {
   // the app, which works offline. The A-Z lists and visitors without the app get the page itself from the network.
   if (req.mode === 'navigate') {
     const rel = url.pathname.slice(new URL(self.registration.scope).pathname.length);
-    const m = rel.match(/^d\/(?:en|zh|ms)\/([^/]+)\/(?:index\.html)?$/);
-    if (m) { e.respondWith((async () => (await getCurrent()) ? Response.redirect(new URL('./#pathogen/' + m[1], self.registration.scope).href, 302) : fetch(req))()); return; }
+    const m = rel.match(/^d\/(en|zh|ms)\/([^/]+)\/(?:index\.html)?$/);
+    // The page's language travels with the redirect (?lang=, for this visit only).
+    if (m) { e.respondWith((async () => (await getCurrent()) ? Response.redirect(new URL('./?lang=' + m[1] + '#pathogen/' + m[2], self.registration.scope).href, 302) : fetch(req))()); return; }
     if (/^d\//.test(rel)) return;
   }
   e.respondWith((async () => {
