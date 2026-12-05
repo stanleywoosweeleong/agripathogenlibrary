@@ -7,7 +7,10 @@ check("q='疫霉';group=review=''");assert.ok(check("filterRecords().length>0&&f
 assert.equal(check(`esc('<img src=x onerror=alert(1)>')`),'&lt;img src=x onerror=alert(1)&gt;');
 for(const route of ['library','methods','sources','settings']){check(`route='${route}';shell()`);assert.ok(element('#main').innerHTML.length>100)}
 check("openDetail('p-palmivora')");assert.equal(element('#detail').open,true);assert.ok(element('#detail').innerHTML.includes('Phytophthora palmivora'));{const cat=check("DB.find(d=>d.review!=='summary')?.id||''");if(cat){check(`lang='en';openDetail('${cat}')`);assert.ok(element('#detail').innerHTML.includes('not a reviewed management guide'))}}
-const manifest=JSON.parse(fs.readFileSync('dist/manifest.webmanifest'));for(const icon of manifest.icons)assert.ok(fs.existsSync('dist/'+icon.src));assert.equal(manifest.display,'standalone');
+const manifest=JSON.parse(fs.readFileSync('dist/manifest.webmanifest'));
+// Chrome resolves the manifest id against the site root, not this folder: a relative id such as './' would give
+// every app on stanleywoosweeleong.github.io that does the same one shared identity (and icon).
+assert.equal(manifest.id,'/agripathogenlibrary/','manifest id must be this app\'s own absolute path');for(const icon of manifest.icons)assert.ok(fs.existsSync('dist/'+icon.src));assert.equal(manifest.display,'standalone');
 check("DB.forEach(d=>{if(!SOURCES[d.source]||!GROUPS[d.group]||!d.crops.every(c=>CROPS[c])||!d.symptoms.every(s=>SYMPTOMS[s]))throw Error(d.id)})");
 
 // Citation integrity for the Malaysian expansion: every record and added host carries a URL and a supporting quote.
